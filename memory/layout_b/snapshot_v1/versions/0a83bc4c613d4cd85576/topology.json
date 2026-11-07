@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "layout_id": "layout_b",
+  "edges": [
+    {
+      "id": "d0",
+      "rooms": [
+        "r0",
+        "r3"
+      ],
+      "center": [
+        -7,
+        -6.45
+      ],
+      "width": 1.3,
+      "status": "open",
+      "traversability": "geometry_checked_pending_live_nav"
+    },
+    {
+      "id": "d1",
+      "rooms": [
+        "r1",
+        "r3"
+      ],
+      "center": [
+        -1.9,
+        -6.45
+      ],
+      "width": 1.3,
+      "status": "open",
+      "traversability": "geometry_checked_pending_live_nav"
+    },
+    {
+      "id": "d2",
+      "rooms": [
+        "r2",
+        "r3"
+      ],
+      "center": [
+        -7.7,
+        -8.58
+      ],
+      "width": 1.3,
+      "status": "open",
+      "traversability": "geometry_checked_pending_live_nav"
+    }
+  ]
+}

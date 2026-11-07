@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-11-06",
+  "scope": "robot_navigation_experiment_vlm",
+  "allowed_base_models": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next"
+  ],
+  "proposed_primary_models": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "Qwen/Qwen3.8-27B"
+  ],
+  "supplementary_candidate": "Qwen/Qwen3.8-Flash-Next",
+  "selection_status": "pending_local_pilot",
+  "deployment_identity_required": [
+    "base_model_id",
+    "checkpoint_id",
+    "checkpoint_revision",
+    "weight_manifest_sha256",
+    "quantization",
+    "structural_modifications",
+    "runtime_version",
+    "served_model_id"
+  ],
+  "runtime_enforcement_status": "base_whitelist_and_served_identity_marker_implemented",
+  "deployment_identity_verification_status": "partial_metadata_smoke_only; formal weights manifest pending"
+}

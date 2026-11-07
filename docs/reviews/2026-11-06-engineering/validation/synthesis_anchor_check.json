@@ -1,0 +1,97 @@
+{
+  "exact_quote_check": "FAIL",
+  "failures": [
+    {
+      "path": "revision_roadmap.json.items[3].evidence_anchor",
+      "quote": "取 pilot 累计在线推理成本 P90 的 1.25 倍；该公式、分位数口径和失败 pilot 的处理尚未验证"
+    },
+    {
+      "path": "revision_roadmap.json.items[7].evidence_anchor",
+      "quote": "当前相机能看到正确实例，无碰撞且未超预算；独立评分器检查实例、距离、视野和遮挡"
+    },
+    {
+      "path": "revision_roadmap.json.items[8].evidence_anchor",
+      "quote": "当前相机能看到正确实例，无碰撞且未超预算；独立评分器检查实例、距离、视野和遮挡"
+    },
+    {
+      "path": "revision_roadmap.json.items[9].evidence_anchor",
+      "quote": "单列共同成功任务上的配对成本差异；不能据此直接宣称统计等价。"
+    },
+    {
+      "path": "revision_roadmap.json.items[12].corroborating_sources[1].evidence_anchor",
+      "quote": "首版按标签/别名匹配、属性/关系词法排序，默认前两个候选房间；另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。"
+    },
+    {
+      "path": "revision_roadmap.json.items[13].evidence_anchor",
+      "quote": "默认前两个候选房间；Layout A：三房间受控场景"
+    },
+    {
+      "path": "revision_roadmap.json.items[13].corroborating_sources[0].evidence_anchor",
+      "quote": "Layout A：三房间受控场景；当前房间、检索候选房间及必要连接"
+    },
+    {
+      "path": "revision_roadmap.json.items[14].evidence_anchor",
+      "quote": "默认前两个候选房间；Layout A：三房间受控场景"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[3].evidence_anchor",
+      "quote": "取 pilot 累计在线推理成本 P90 的 1.25 倍；该公式、分位数口径和失败 pilot 的处理尚未验证"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[5].evidence_anchor",
+      "quote": "当前相机能看到正确实例，无碰撞且未超预算；独立评分器检查实例、距离、视野和遮挡"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[6].evidence_anchor",
+      "quote": "单列共同成功任务上的配对成本差异；不能据此直接宣称统计等价。"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[12].evidence_anchor",
+      "quote": "默认前两个候选房间；Layout A：三房间受控场景"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[21].evidence_anchor",
+      "quote": "Layout A：三房间受控场景；当前房间、检索候选房间及必要连接"
+    },
+    {
+      "path": "subclaim_inventory.json.finding_register[22].evidence_anchor",
+      "quote": "首版按标签/别名匹配、属性/关系词法排序，默认前两个候选房间；另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[3].positions[1].evidence_anchor",
+      "quote": "取 pilot 累计在线推理成本 P90 的 1.25 倍；该公式、分位数口径和失败 pilot 的处理尚未验证"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[4].positions[1].evidence_anchor",
+      "quote": "取 pilot 累计在线推理成本 P90 的 1.25 倍；该公式、分位数口径和失败 pilot 的处理尚未验证"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[8].positions[1].evidence_anchor",
+      "quote": "当前相机能看到正确实例，无碰撞且未超预算；独立评分器检查实例、距离、视野和遮挡"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[9].positions[1].evidence_anchor",
+      "quote": "当前相机能看到正确实例，无碰撞且未超预算；独立评分器检查实例、距离、视野和遮挡"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[10].positions[1].evidence_anchor",
+      "quote": "单列共同成功任务上的配对成本差异；不能据此直接宣称统计等价。"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[13].positions[4].evidence_anchor",
+      "quote": "首版按标签/别名匹配、属性/关系词法排序，默认前两个候选房间；另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[14].positions[2].evidence_anchor",
+      "quote": "默认前两个候选房间；Layout A：三房间受控场景"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[14].positions[4].evidence_anchor",
+      "quote": "Layout A：三房间受控场景；当前房间、检索候选房间及必要连接"
+    },
+    {
+      "path": "subclaim_inventory.json.subclaims[15].positions[2].evidence_anchor",
+      "quote": "默认前两个候选房间；Layout A：三房间受控场景"
+    }
+  ]
+}

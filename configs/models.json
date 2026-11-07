@@ -1,0 +1,32 @@
+{
+  "existing_flash": {
+    "base_model_id": "Qwen/Qwen3.8-Flash-Next",
+    "served_model_id": "qwen3.8-flash-next",
+    "endpoint": "http://127.0.0.1:18300/v1",
+    "identity_marker": "Qwen3.8-Flash-Next",
+    "quantization": "existing NVIDIA NVFP4 with local fp8hybrid preparation; smoke only",
+    "formal_ready": false,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 60
+  },
+  "qwen36_35b": {
+    "base_model_id": "Qwen/Qwen3.6-35B-A3B",
+    "served_model_id": "qwen3.6-35b-a3b",
+    "endpoint": "http://127.0.0.1:8011/v1",
+    "identity_marker": "Qwen3.6-35B-A3B",
+    "quantization": "pending deployment validation",
+    "formal_ready": false,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 60
+  },
+  "qwen38_27b": {
+    "base_model_id": "Qwen/Qwen3.8-27B",
+    "served_model_id": "qwen3.8-27b",
+    "endpoint": "http://127.0.0.1:8011/v1",
+    "identity_marker": "Qwen3.8-27B",
+    "quantization": "pending checkpoint acquisition and validation",
+    "formal_ready": false,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 60
+  }
+}

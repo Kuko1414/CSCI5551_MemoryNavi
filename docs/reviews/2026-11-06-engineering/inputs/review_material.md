@@ -1,0 +1,359 @@
+# Source: docs/ENGINEERING_PLAN.md
+
+# Selective Room Memory 工程计划：模型约束修订稿
+
+版本：2026-11-06 / v1.1。状态：待 ARS 审查，尚未实现。
+
+本文件整理上一轮对话中的工程计划，并应用用户本轮指定的模型白名单；不是原回复的逐字存档，也不是审查结果。研究意图以 [PROJECT_INTENT.md](../PROJECT_INTENT.md) 为入口。A 类为用户明确选择；B 类为原方案中的工程默认或本轮必要适配，须经审查和独立 pilot 后冻结。
+
+## A. 已确认范围
+
+- CSCI5551 研究生课程项目；按原 deadline 冲刺，阶段报告只报告已取得证据。
+- ROS 2、Webots、Ubuntu 22.04 机器人容器；Spark 宿主机保留现状。
+- JSON 历史记忆＋当前 RGB；已知几何地图＋仿真真值定位。
+- 跨房间单目标，直接目标＋适量消歧；使用 Nav2 连续执行指标。
+- 机器人 VLM 只能从 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next 中选择。
+- 允许模型实验时暂停并恢复 `qwen38-flash`；云端参考先留接口。
+
+## B1. 研究假设与实验角色
+
+检验：同一模型和执行器下，Selective-memory 相比 Complete-memory 能否减少在线成本，并维持可比成功率和执行效率；同一推理预算下是否存在效果差异。Task-only 用于衡量整体先验语义记忆收益。
+
+保持任务、初始条件、世界和记忆快照匹配。跨模型只比较已测试部署配置，不把代际、架构和精度差异解释为纯模型规模效应。80% 观测成功率是目标，不是验收时应当调参保证的结果。
+
+## B2. 环境与复用
+
+- 建立独立课程容器，首版以已核实的本地 `memorynavi:humble-uv-20260812` 镜像为基础，记录 image ID，补装 Humble Nav2 并冻结依赖清单；覆盖原项目启动入口。
+- 宿主机运行 ARM64 Webots R2025a，容器通过外部控制器连接。默认 `ROS_DOMAIN_ID=55`、Webots 端口 `1235`、模型端口 `8011`；启动前检查占用。
+- 新工作区不通过运行时绝对路径导入原 MemoryNavi。只按文件白名单移植驱动、传感器、坐标变换和适用的记忆工具，记录来源与改动。
+- 参考快照：MemoryNavi `8544617987c375fad5e077ca2540d5a03dd3cc06`；RoboMaster 资产 `492f92642f42b89c6e42982c539e91a1605f71ec`。此前只读核查发现旧执行链尚有待重新验证环节，不继承其成功标签。
+- 正式计时使用单模型、单请求，记录背景负载。实验服务只操作项目自有进程；暂停旧模型服务时保存并恢复其原运行状态。
+
+此前环境检查记录：Spark 为 Ubuntu 24.04 / aarch64 / GB10，既有容器为 Ubuntu 22.04 / Humble；Nav2 当时未安装，但 apt 显示 ARM64 候选包。该记录不是新课程环境的运行验收。
+
+## B3. 地图与模块
+
+Layout A：三房间受控场景，采用宽门口，复用家具和 RoboMaster 资产，用于闭环调试。
+
+Layout B：从现有 apartment 裁剪客厅、厨房、卧室及连接走廊，用于不同布局验证。两张地图均不少于三个实际房间，主实验门固定开启、物体静态；设置重复类别、属性差异及少量非典型摆放。
+
+| 包或模块 | 职责 |
+|---|---|
+| `room_memory_sim` | Webots 驱动、时钟、真值位姿、复位、离线导出 |
+| `room_memory_memory` | 快照加载、索引、检索、三策略上下文 |
+| `room_memory_agent` | 指令、模型请求、输出解析、任务内历史 |
+| `room_memory_navigation` | 接地、连接验证、Nav2 调用、停止和失败处理 |
+| `room_memory_interfaces` | ROS service/action 与共享类型 |
+| `room_memory_bringup` | 启动文件、地图和节点配置 |
+| `evaluation` | 任务编排、隐藏答案、独立评分、统计绘图 |
+
+主要接口：`RunNavigationTask.action` 接受自然语言指令及配置、输出阶段反馈和终止原因；`QueryMemory.srv` 返回策略限定的记忆视图、snapshot ID 和检索时间；底层使用标准 Nav2 `NavigateToPose`。
+
+补齐 `map → odom → base_link`、相机/激光 TF 和里程计；不直接照搬旧 `map → base_link` 链。模型选择合法对象/观察点 ID，或标记当前图像中的目标区域；代码用深度、TF 和可达性检查生成接近位置。目标位置和机器人可停靠位置分别表示。
+
+## B4. 记忆与策略
+
+快照由 `manifest.json`、`topology.json`、`rooms/<room_id>.json`、`evidence/` 组成。记录稳定 ID、标签、别名、属性、关系、位置、尺寸、时间、证据与来源；所有位置绑定同一个 `map` 坐标系。
+
+拓扑记录两端房间、门口、两侧接近位置、方向、通行检查；快照通过临时目录完整写入、验证后发布。正式实验只读，每次任务从同一冻结版本开始。
+
+| 策略 | 先验语义记忆 |
+|---|---|
+| Task-only | 不提供；仍有统一当前观察、位姿和几何导航能力 |
+| Complete-memory | 提供全部房间对象与完整拓扑 |
+| Selective-memory | 当前房间、检索候选房间及必要连接 |
+
+首版按标签/别名匹配、属性/关系词法排序，默认前两个候选房间；显式房间约束优先，中间房间只给连接信息。候选不足可请求下一批，未命中进入几何探索。检索过程不得调用 evaluator。
+
+模型输出最多修复一次，每个导航目标最多重试一次；额外调用均计费计时。停止、取消、超时与传感器失效时终止运动。正式真值对象表不得通过无记忆组的候选名称、工具结果或错误消息泄漏。
+
+## B5. 模型范围与部署修订
+
+机器可读白名单见 [model_allowlist.json](../configs/model_allowlist.json)。上一轮 4B/9B 主实验方案已经作废，运行配置不得再使用它们。
+
+候选主实验模型为 `Qwen/Qwen3.6-35B-A3B` 和 `Qwen/Qwen3.8-27B`；Flash-Next 为白名单内的候选补充或部署不兼容时的替补。白名单不意味着三款全部进入主实验，也不意味着现有权重已满足身份要求。尤其不能用本机 Qwen3.6-27B 冒充 Qwen3.8-27B。
+
+工程预筛选先测三个候选的真实可部署配置，覆盖 JSON 输出、当前图像、短/全量上下文和峰值资源。主实验优先保留上述两款；若其中一款在完成兼容修复后仍无法部署，允许以 Flash-Next 替补，并在正式任务开放前记录原因和冻结组合。若不足两款可运行，记录未满足双模型目标，不扩展白名单、不按正式集表现换模型。
+
+原计划对 4B/9B 统一 BF16 的假设不直接转用。先核实可用 BF16、FP8 或 NVFP4 checkpoint 的视觉能力、资源与身份，冻结每个模型的实际精度和后端。同一模型的三种记忆策略必须使用同一部署配置。若模型之间精度不同，结论标为部署配置比较，保留量化混杂。
+
+原方案中的其他起始参数保留为待审查默认：16K 上下文、输出上限 512 tokens、关闭 thinking、640×480 当前图像、最近四轮文字历史、单请求运行、固定解码参数。正式实验关闭跨任务提示缓存，初始化/预热成本单列；完整输入必须实际容纳，不能偷偷截断 Complete-memory。
+
+参数规模依据：[35B-A3B 模型卡](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)、[27B 模型卡](https://huggingface.co/Qwen/Qwen3.8-27B)、[Flash-Next 模型卡](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)。官方通用 benchmark 不能替代 Spark 导航实测。
+
+## B6. Pilot、预算与正式矩阵
+
+四个独立 pilot 任务，每图两个，不进入正式集。主实验两模型 × 三策略 × 四任务 = 24 次。记录格式有效性、目标选择、确认、延迟、tokens 和内存。
+
+上一轮提出的预算规则保留给审查：取 pilot 累计在线推理成本 P90 的 1.25 倍，向上取整到 30 秒，限制在 120–360 秒；检索、上下文处理、失败请求和重试计入，运动另计。每任务另限 10 分钟墙钟与 20 次请求。该公式、分位数口径和失败 pilot 的处理尚未验证，不是已预注册的测量事实。
+
+主实验：2 布局 × 5 任务 × 2 重复 × 3 策略 × 2 模型 = 120 次。每图五类任务为直接名称、同义词、房间限定同名物体、属性/关系消歧、非典型摆放。固定任务、初始条件、快照与重复条件；每次重置环境和历史。
+
+另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。第三个白名单模型如果开展补充实验，必须单列数量、配置和结果，不能把新增运行混入 120 次分母。云端仅留接口，新的模型和收费调用不在本轮安排中。
+
+## B7. 成功、成本与分析
+
+候选成功定义：主动停止，机器人基座到正确目标水平投影边界距离 ≤0.75 m，当前相机能看到正确实例，无碰撞且未超预算。独立评分器检查实例、距离、视野和遮挡；不把模型自述作为最终评分。
+
+指标：成功/耗尽/目标错误；文本与视觉输入、输出 tokens、调用数；检索与累计推理时间、进程及系统峰值内存；路径长度、导航尝试、失败/恢复次数、完成时间。构建记忆的成本另列。
+
+目标为各配置 20 次中至少 16 次成功。报告所有失败，并单列共同成功任务上的配对成本差异。上一轮建议的描述性“相近表现”容差为成功数差不超过一次、共同成功任务路径差不超过 10%，仍待审查；不能据此直接宣称统计等价。
+
+统计以十个任务为分组单位，保留两次重复相关性。报告每图结果与不确定性，不将同一任务重复当新任务。原 proposal 的“最小测试模型”目标修订为白名单内已测试部署配置的成功率—成本权衡，不按 MoE 激活参数对稠密总参数进行排序。
+
+## B8. 验收与阶段目标
+
+必须验证 JSON 与引用、重启/中断写入、坐标和门口、可达接近点、当前视觉确认、信息隔离、模型失败、堵路、取消停止及日志重评分。先用确定性目标通过两图所有正式目标的 Nav2 到达检查，再开展模型正式实验。
+
+| 目标窗口（2026 年） | 拟完成内容 | 验收证据 |
+|---|---|---|
+| 11 月 6–8 日 | 文档、容器、Layout A、基础 Nav2 | 可复现启动和无模型跨房间到达 |
+| 11 月 9–11 日 | Layout B、JSON、三策略、模型 pilot | 真模型闭环与冻结配置 |
+| 11 月 12–14 日 | 配对实验与 partial report | 真实完成数量、初步结果与失败原因 |
+| 11 月 15 日起 | 主实验补齐、对照、分析 | 原始日志与汇总图 |
+| 最后一课前 | 附加案例、演示、报告 | 代码、视频、presentation、10–20 页报告 |
+
+这是一份待审的目标排期，不是完成承诺或已达成记录。前置验收延迟时调整执行顺序并如实提交 partial report；不得用一次演示替代完整实验。实际状态只在 [PROGRESS.md](../PROGRESS.md) 中登记。
+
+
+# Source: PROJECT_INTENT.md
+
+# 项目思想：Selective Room Memory for Low-Cost Indoor Robot Navigation
+
+最后更新：2026-11-06（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
+
+## 1. 一句话目标
+
+利用已知的、按房间组织的语义记忆，让本地模型仅接收与当前任务有关的信息，通过 ROS 2 和 Webots 中的实际运动完成室内跨房间导航，并测量这种选择性记忆是否降低推理成本。
+
+## 2. 核心直觉
+
+机器人已经知道一个房子时，不应每次执行新任务都重新观察所有房间，也不必把整栋房子的记忆反复送进模型。房间是自然的记忆单元：每个房间独立保存物体、属性、位置和证据；房间之间通过有几何依据的门口与连接关系组成拓扑。
+
+执行任务时，机器人需要详细理解当前房间和目标候选房间；经过中间房间时，通常只需要足以安全通行的连接与路标信息。到达目标附近后，再用当前观察确认目标。这个过程可概括为“查找相关记忆 → 接近 → 观察确认 → 必要时补充检索”。
+
+例如，从卧室出发寻找厨房的冰箱，模型不需要读取其他卧室中每把椅子的完整记录。系统可以提供当前位置、厨房中的相关对象和经过走廊的连接关系。路径和门口能否通过由代码检查；到达后依据当前图像确认是否找到正确目标。
+
+这个例子只解释机制，不是固定测试任务，也不能成为按任务编号查答案的实现。
+
+## 3. 研究对象和分工
+
+研究对象是“如何使用已有记忆”，重点比较完整记忆与选择性记忆。无记忆组用于测量先验语义信息的整体收益。
+
+| 层 | 负责什么 | 不得暗中替代什么 |
+|---|---|---|
+| 几何地图与定位 | 所有策略共用的占据地图、机器人位姿、障碍信息 | 不向无记忆组附带远处物体标签 |
+| 语义记忆 | 房间、物体、属性、关系、位置、证据、拓扑 | 不保存任务答案、任务专用最优路线 |
+| 检索与上下文组装 | 根据指令和当前状态选择房间及必要连接 | 不通过评分器预先确定正确实例 |
+| 本地 VLM | 理解指令、选择候选目标、消歧、请求观察、判断是否停止 | 不直接输出电机命令或未经验证的米制运动目标 |
+| ROS 2 / Nav2 | 接地、规划、避障、执行、停止和反馈 | 不以“文本回答正确”替代物理到达 |
+| 独立评分器 | 用隐藏答案和仿真状态判定结果 | 不给运行中的模型或检索器提供答案反馈 |
+
+拓扑边代表经检查的连接，不等于任意时刻都可安全通过。执行时仍须检查可达性和当前障碍。中间房间的语义总结只能来自已有记忆及几何信息，不要求引入云端规划者。
+
+## 4. 与 MemoryNavi、SENT-Map 的关系
+
+MemoryNavi 是思想和部分实现的来源：按房间组织 JSON 记忆、拓扑连接、受限语义决策、确定性几何执行。课程项目从中提取执行闭环，避免把原项目的探索、补全、云端协调、历史实验框架全部迁入。
+
+SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到已有节点；其论文也讨论了地图规模和长 JSON 的限制。本项目据此研究房间级选择带来的成本与效果，不把“使用 JSON”本身声明为新方法。[SENT-Map，所引 v1](https://arxiv.org/html/2511.03165v1)
+
+可主张的贡献取决于后续证据：一个可重载的选择性房间记忆导航原型，以及在受控任务上对成功率、上下文、推理成本和执行效率的实证比较。尚未做穷尽的新颖性检索，不能声称首次提出该思想。
+
+## 5. 已由用户确定的边界
+
+- 课程：CSCI5551 研究生项目；保留根目录 proposal，不覆盖原始 PDF。
+- ROS 2 为核心，Webots 为仿真器；机器人运行环境为 Ubuntu 22.04 容器，现有 Spark 宿主机不要求降级。
+- 主实验输入为“JSON 历史记忆＋当前相机图像”；历史证据图片保留，但不默认输入模型。
+- 使用已知几何地图和仿真真值定位；自动语义建图、SLAM、操作抓取、实机部署不属于核心必做范围。
+- 任务为跨房间单目标导航，包含直接目标、同义词和适量对象消歧；间接意图不是主任务。
+- Nav2 连续执行；指标采用实际路径长度、导航尝试/恢复次数和完成时间，不把速度消息数当动作数。
+- 沿用原 deadline 冲刺；partial report 如实报告当时证据，不能填充尚未完成的结果。
+- 后续 benchmark 与正式实验允许暂时停止 `qwen38-flash`，结束恢复；该授权不扩展到无关服务。
+- 云端先保留接口，服务、身份和预算以后确定；当前不安排收费调用。
+
+## 6. 模型白名单：用户硬约束
+
+机器人实验使用的 VLM 只能从以下三款中选择：
+
+1. `Qwen/Qwen3.6-35B-A3B`
+2. `Qwen/Qwen3.8-27B`
+3. `Qwen/Qwen3.8-Flash-Next`
+
+上一轮提出的 Qwen3.5-4B / Qwen3.5-9B 方案已作废；不得作为默认、替补、资源不足时的降级选项或新增主实验组。正式模型组合仍须依据这三款的本地 pilot 冻结；候选主实验组合为前两款，Flash-Next 可用于白名单内替补或单列的补充对照。
+
+部署可评估这些基座的可追溯量化版本，但必须记录真实 checkpoint、revision、量化方式、图像处理、推理配置及服务返回身份。目录名或 API 别名不证明模型身份；本机已有 Qwen3.6-27B 不等于用户指定的 Qwen3.8-27B，不得混用。经剪枝或其他架构改造的版本必须明确标识，不能自动视为仅改变数值精度。
+
+Qwen3.6-35B-A3B 的官方说明区分 35B 总参数与 3B 激活参数；Qwen3.8-27B 为稠密模型。因此本项目比较具体部署配置的测量成本，不按“3B 对 27B”直接推出模型大小、占用或速度排序。[35B-A3B 官方模型卡](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)、[27B 官方模型卡](https://huggingface.co/Qwen/Qwen3.8-27B)、[Flash-Next 官方模型卡](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+
+“低成本”首先指同一模型、同一执行系统下，选择性记忆相对于完整记忆的在线成本。跨模型结论只描述白名单内已测试配置；允许没有配置达到目标，不能预设选择性记忆必然更好。
+
+## 7. 必须保持的实验解释
+
+- Task-only、Complete-memory、Selective-memory 共享当前观察处理、有限任务历史和执行器；主要自变量为先验语义记忆的可用范围。
+- 优先比较同一模型内部的完整与选择性记忆，避免把模型代际、架构、量化与记忆收益混在一起。
+- 检索失败、漏选房间、额外观察、格式修复、重试和预算耗尽都是真实成本，不得从结果中删除。
+- 规则检索对照用于检查模型在目标选择和消歧中的实际作用；其额外预算仍是工程草案，不是已完成实验。
+- 理想记忆和真值定位只隔离部分误差；当前图像理解、深度接地、碰撞与控制仍可能失败。
+- 正式结果必须来自实际导航与独立评分；mock、单元测试、离线目标选择正确、历史 MemoryNavi 成功都不能代替本项目成功证据。
+- 小样本和重复运行不支持无限外推；Spark 上测得的成本不代表嵌入式设备性能。
+
+## 8. 未来 AI 的恢复顺序与变更规则
+
+恢复工作先读本文件、[PROGRESS.md](PROGRESS.md)、[工程计划](docs/ENGINEERING_PLAN.md)，再看当前任务需要的代码。首先分清“用户已确定”“工程候选”“已经执行”“已经验证”。
+
+允许调整模块划分和参数以解决实际问题，但涉及研究问题、模型白名单、记忆输入、实验对照或结论范围的改变必须有新的用户依据。不能因为实现某条路线困难，就悄悄把跨房间导航改成静态问答，或只保留成功案例。
+
+每个阶段留下简短记录：做了什么、验证了什么、证据在哪里、还缺什么。保持本文件精简稳定；调试日志和日常过程写入进度或结果目录，不堆进核心思想。
+
+
+# Source: configs/model_allowlist.json
+
+{
+  "schema_version": 1,
+  "updated_on": "2026-11-06",
+  "scope": "robot_navigation_experiment_vlm",
+  "allowed_base_models": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next"
+  ],
+  "proposed_primary_models": [
+    "Qwen/Qwen3.6-35B-A3B",
+    "Qwen/Qwen3.8-27B"
+  ],
+  "supplementary_candidate": "Qwen/Qwen3.8-Flash-Next",
+  "selection_status": "pending_local_pilot",
+  "deployment_identity_required": [
+    "base_model_id",
+    "checkpoint_id",
+    "checkpoint_revision",
+    "weight_manifest_sha256",
+    "quantization",
+    "structural_modifications",
+    "runtime_version",
+    "served_model_id"
+  ],
+  "runtime_enforcement_status": "not_implemented"
+}
+
+
+# Source: CSCI_5551_RoomMemory_Proposal.pdf (historical proposal; current user choices supersede conflicting details)
+
+                                                                                                                                      1
+
+
+                Selective Room Memory for Low-Cost
+                       Indoor Robot Navigation
+                                                    YiLin Wang       FeiYu Chen
+                                              wan04036@umn.edu       che00482@umn.edu
+
+
+                                                               Abstract
+         Indoor robots without persistent semantic memory may repeat exploration and visual reasoning for previously visited rooms.
+     However, inserting all memories into a vision-language model (VLM) can increase context usage and inference cost. This project
+     investigates whether selective room memory supports efficient navigation with smaller models. We will export ideal scene
+     memory from a simulator into separate room files in JavaScript Object Notation (JSON), connected by a semantic topology with
+     traversability checks. We will compare task-only, complete-memory, and selective-memory inputs across two local model sizes on
+     matched cross-room tasks, with a cloud model as a supplementary reference. Evaluation will measure success, execution actions,
+     context usage, and inference cost, testing cost at comparable performance and performance under a shared inference budget.
+     Deliverables will include a reloadable navigation prototype, memory stability tests, and empirical comparisons identifying the
+     smallest tested model meeting a predefined success target. Findings will inform resource-constrained indoor robot deployment
+     decisions.
+
+
+                                                      I. PROBLEM DESCRIPTION
+
+P     ractical problem. A robot revisiting an indoor environment should reuse previously observed object locations and room
+      connections. Without reusable semantic memory, each new goal can require additional search and recognition. In GOAT-
+Bench [1], removing cross-task memory approximately halved the Modular GOAT baseline's success-weighted path efficiency.
+Yet feeding the entire observation history to a vision-language model (VLM) can make memory expensive to use. The project
+therefore studies the cost of accessing useful memory during navigation.
+   Evidence and research focus. Text retrieval experiments show sensitivity to where relevant information appears in long
+contexts [2]. MMNeedle [3] likewise reports visual retrieval difficulties as image collections become larger and more densely
+packed. Their relevance to navigation will be tested here. Language-indexed maps [4], object graphs [5], hierarchical reasoning
+[6], and incremental visual memory [7] provide foundations. In a 50-image ablation, visual compression reduced inference from
+10.3 to 2.2 seconds per instruction, while reported accuracy fell from 60.2 to 56.6 [8]. Our focus is a simple room-based
+retrieval design and its effect on the model size and inference resources needed for indoor tasks.
+   Memory and execution. The simulator will export ground-truth rooms, objects, and passages, with rendered evidence images.
+This idealized memory will isolate memory use from perception errors. Independent room_id.json files in JavaScript Object
+Notation (JSON) will store object identifiers, labels, aliases, positions, evidence images, and timestamps. A topology.json file
+will connect rooms through checked passages, following guided semantic-map construction ideas [9]. A local label/alias index
+will retrieve candidate rooms from the instruction; only their records and relevant connections will enter the VLM context. A
+locally or cloud-hosted VLM will select a target or exploration waypoint, or request more evidence. Local navigation [10] will
+execute validated waypoints in a shared geometric frame [11], requesting fresh perception at arrival or when evidence is
+insufficient.
+   Reliable memory may reduce reasoning over distant, ambiguous observations while retaining necessary approach and
+confirmation actions. All three policies receive the current instruction, current observation, and the same bounded within-task
+history. Task-only input has no prior semantic memory; complete-memory input adds every record, representative image, and
+connection; selective-memory input adds a retrieved subset of that same snapshot. All policies share the geometric map,
+controller, action interface, and sensor configuration. Complete versus selective memory is the main comparison for memory-
+use efficiency; task-only input measures the overall benefit of prior semantic information.
+   Research questions and expected outcomes. Can room selection reduce inference cost at comparable success and action
+efficiency, or improve performance under the same inference budget? We will deliver a reloadable navigation prototype and
+cost-performance comparisons using Qwen3.6-35B-A3B and Qwen3.8-27B [12]. For each input policy, we will identify the
+smallest tested model reaching 80% observed success (16 of 20 runs) under the fixed budget, or report that none qualifies.
+Lower cost and successful execution remain hypotheses to test.
+
+                                                         II. TASKS/TIMELINE
+  October 6-18: Baselines and scope. Initial-report deadline: first week of October. Discuss scope with the instructors; establish
+two simulated layouts with at least three rooms each and reproduce local navigation by October 18.
+                                                                                                                                                            2
+
+
+   October 19-28: Memory construction. Export room JSON files and topology from the simulator; check coordinates, schemas,
+cross-file references, restart reloads, and interrupted writes. Implement room retrieval without task-specific answer annotations.
+Deliver memory files and stability logs.
+   October 29-November 7: Integration and pilot. Implement three input policies on Spark. Pilot both local models; freeze
+checkpoints, image resolution, precision, decoding, action limits, and a shared local inference budget. Select one vision-capable
+cloud reference.
+   November 8-14: Evaluation and partial report. Run 120 local trials: two layouts, five cross-room single-goal tasks per layout,
+two repeats, three input policies, and two model sizes. Use matched starts, memory snapshots, and repeat conditions. All runs
+use the same pilot-fixed cumulative inference-time cap, including retrieval overhead. Success requires stopping within 0.75 m
+of the correct visible target. Count fixed translation/rotation attempts, including failures and recovery. Measure input tokens,
+calls, peak memory usage, and cumulative inference time; report memory-construction costs separately. Compare success and
+action efficiency at the fixed budget. Report conditional cost/action differences on jointly successful tasks alongside all failures
+and budget exhaustion. Compare costs between configurations with similar performance using pilot-fixed tolerances; report
+paired differences and variation. Submit the partial report in the second week of November.
+   November 15-last class: Analysis and delivery. Run the cloud reference on the same ten tasks under three policies (30
+supplementary trials); report fees and request latency. Add a small distractor test and sequential-goal demonstration. Deliver
+plots, code, JSON files, logs, the presentation, and the 10-20-page final report (maximum 12 pt).
+
+                                                                III. RISK MANAGEMENT
+   Memory quality and scope. Simulator ground truth assumes complete, correct memory; conclusions will be limited to this
+controlled setting. Preserve evidence and coordinate frames, and exclude evaluator answers or optimal routes from retrieval. A
+small moved-target check will test re-observation; autonomous memory construction and manipulation remain outside the core
+evaluation.
+   Topology and cloud execution. Room adjacency alone does not establish a safe route. Attach direction, passage status, and
+locally verified traversability to connections; recheck reachability during execution. Reject unknown targets and blocked routes.
+Use bounded retries, fresh sensor data, and a local stop/watchdog. Retrieve another candidate room when evidence is
+insufficient, and count every added model call.
+   Resources and validity. Freeze local checkpoints, inference settings, and Spark hardware; keep full-memory inputs within
+model context limits. Compare local compute costs separately from cloud fees and request latency. Log cloud versions and
+caching; do not infer hidden model sizes or server compute. Freeze comparison tolerances on separate pilot tasks and report
+unmatched cases. Hardware deployment is optional; Spark results alone will not establish embedded performance.
+
+                                                                       REFERENCES
+[1] M. Khanna et al., “GOAT-Bench: A benchmark for multi-modal lifelong navigation,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR),
+     2024, pp. 16373–16383.
+[2] N. F. Liu et al., “Lost in the middle: How language models use long contexts,” Trans. Assoc. Comput. Linguistics, vol. 12, pp. 157–173, 2023, doi:
+     10.1162/tacl_a_00638.
+[3] H. Wang et al., “Multimodal needle in a haystack: Benchmarking long-context capability of multimodal large language models,” in Proc. NAACL-HLT,
+     vol. 1, 2025, pp. 3221–3241, doi: 10.18653/v1/2025.naacl-long.166.
+[4] C. Huang, O. Mees, A. Zeng, and W. Burgard, “Visual language maps for robot navigation,” in Proc. IEEE Int. Conf. Robot. Autom. (ICRA), 2023, doi:
+     10.1109/ICRA48891.2023.10160969.
+[5] Q. Gu et al., “ConceptGraphs: Open-vocabulary 3D scene graphs for perception and planning,” in Proc. IEEE Int. Conf. Robot. Autom. (ICRA), 2024, pp.
+     5021–5028.
+[6] H. Yin, X. Xu, Z. Wu, J. Zhou, and J. Lu, “SG-Nav: Online 3D scene graph prompting for LLM-based zero-shot object navigation,” in Adv. Neural Inf.
+     Process. Syst., vol. 37, 2024, doi: 10.52202/079017-0171.
+[7] Y. Yang et al., “3D-Mem: 3D scene memory for embodied exploration and reasoning,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR),
+     2025, pp. 17294–17303.
+[8] B. Ren et al., “AstraNav-Memory: Contexts compression for long memory,” 2025, arXiv:2512.21627v1. [Online]. Available:
+     https://arxiv.org/abs/2512.21627v1
+[9] R. S. R. Kathirvel, Z. A. Chavis, S. J. Guy, and K. Desingh, “SENT Map—Semantically enhanced topological maps with foundation models,” presented at
+     the ICRA Workshop on Foundation Models and Neuro-Symbolic AI for Robotics, 2025. [Online]. Available: https://arxiv.org/abs/2511.03165
+[10] S. Macenski, F. Martín, R. White, and J. Ginés Clavero, “The Marathon 2: A navigation system,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS),
+     2020, doi: 10.1109/IROS45743.2020.9341207.
+[11] S. Macenski and I. Jambrecic, “SLAM Toolbox: SLAM for the dynamic world,” J. Open Source Softw., vol. 6, no. 61, Art. no. 2783, 2021, doi:
+     10.21105/joss.02783.
+[12] Qwen Team, “Qwen3.5.” Hugging Face. Accessed: Oct. 12, 2026. [Online]. Available: https://huggingface.co/collections/Qwen/qwen35
+

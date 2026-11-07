@@ -1,0 +1,1457 @@
+{
+  "schema_version": "revision-roadmap/1.0",
+  "revision_round": 1,
+  "base_draft_sha256": "3dc58a1a0c3d0c9654343b1265b803d1b970ef2ba0df033c3cc59249be6a1c90",
+  "block_manifest_sha256": "7a5f3af987ec553b919cc0f6fb49b04296bc9ae95b34750e730c49d50fb0e075",
+  "items": [
+    {
+      "id": "REV-001",
+      "source_refs": [
+        {
+          "seat": "EIC",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "低成本主结论的主要量与冲突指标表述未明确",
+      "reviewer": "EIC W1",
+      "sub_claim_ids": [
+        "SC-01"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "minor",
+      "severity_source": "phase2/eic.md W1 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md §B1、§B6、§B7",
+        "absence_scope": "用于低成本主结论的首要成本量及指标冲突时的结论规则",
+        "check_performed": "研究假设、预算规则、指标与分析段落，以及 PROJECT_INTENT.md §6–7"
+      },
+      "confidence": 5,
+      "competence_basis": "可直接核对所给文本的指标与贡献表述。",
+      "confidence_source": "phase2/eic.md W1 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B1、§B6–B7"
+      },
+      "consequence_if_unaddressed": {
+        "code": "claim_scope_unsupported",
+        "target": {
+          "kind": "claim",
+          "locator": "B1 低成本主结论"
+        }
+      },
+      "target_section": "§B1、§B6–B7",
+      "suggested_action": "在正式实验冻结前指定主要成本量、单位和比较范围，并说明相反指标变化时逐项、有限表述；与预算口径核对。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "两组相反方向的指标示例可唯一确定允许的结论；示例单列为口径检查，不计入实验结果。",
+      "proposed_targets": [
+        {
+          "block_id": "B0007",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0038",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-002",
+      "source_refs": [
+        {
+          "seat": "EIC",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "延期时的里程碑退出和补充项范围处理未明确",
+      "reviewer": "EIC W2",
+      "sub_claim_ids": [
+        "SC-02"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/eic.md W2 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md §B8",
+        "absence_scope": "延期时保护核心比较的里程碑退出条件与附加项推迟顺序",
+        "check_performed": "阶段目标表及延期说明，并交叉检查 §B5 的模型筛选和 §B6 的主实验、规则对照与补充实验安排"
+      },
+      "confidence": 4,
+      "competence_basis": "材料给出窗口和工作量，但没有提供实际可用工时或完整课程日历。",
+      "confidence_source": "phase2/eic.md W2 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B8"
+      },
+      "consequence_if_unaddressed": {
+        "code": "interpretive_ambiguity_remains",
+        "target": {
+          "kind": "section",
+          "locator": "B8 延期与未完成交付"
+        }
+      },
+      "target_section": "§B8",
+      "suggested_action": "补充里程碑退出条件、补充项目暂缓规则和未完成配对矩阵的披露方式；改变已确定研究范围仍需用户依据。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "基础导航延期和模型部署失败两种情形均能给出明确的报告边界，不把演示或部分矩阵记为全部完成。",
+      "proposed_targets": [
+        {
+          "block_id": "B0044",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-003",
+      "source_refs": [
+        {
+          "seat": "EIC",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "24 次 pilot 被局部误称为主实验",
+      "reviewer": "EIC W3",
+      "sub_claim_ids": [
+        "SC-03"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/eic.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B6 首段",
+        "quote": "主实验两模型 × 三策略 × 四任务 = 24 次。"
+      },
+      "confidence": 5,
+      "competence_basis": "与同节明确排除 pilot 的说明及 120 次正式矩阵直接对照。",
+      "confidence_source": "phase2/eic.md W3 per-finding Confidence",
+      "cost_scope": {
+        "kind": "sentence",
+        "locator": "docs/ENGINEERING_PLAN.md §B6 首段"
+      },
+      "consequence_if_unaddressed": {
+        "code": "reader_traceability_reduced",
+        "target": {
+          "kind": "section",
+          "locator": "B6 pilot 与正式分母"
+        }
+      },
+      "target_section": "§B6 首段",
+      "suggested_action": "将 24 次表述为两候选主实验模型的 pilot，保持数量不变。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "pilot 24 次、正式 120 次和补充对照分别列示；pilot 不进入正式成功率分母。",
+      "proposed_targets": [
+        {
+          "block_id": "B0032",
+          "allowed_operations": [
+            "replace_block"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-004",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "pilot 预算样本池、分位数和失败记录处理未唯一确定；预算计时、在途请求与终止优先级未唯一确定",
+      "reviewer": "R1 W1",
+      "sub_claim_ids": [
+        "SC-04",
+        "SC-05"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W1 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B6，第 2 段",
+        "quote": "取 pilot 累计在线推理成本 P90 的 1.25 倍"
+      },
+      "confidence": 5,
+      "competence_basis": "预算定义缺口由计划明确标出，直接影响公平比较。",
+      "confidence_source": "phase2/methodology.md W1 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B6 预算段"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B6 共享预算"
+        }
+      },
+      "target_section": "§B6 预算段",
+      "suggested_action": "在正式冻结前明确样本池、P90 算法、取整及截断顺序、失败／耗尽 pilot、计时范围、在途取消和终止优先级；预算共享范围须与跨配置主张一致。最终数值可在独立 pilot 后冻结。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "同一组正常、失败和临界超时记录唯一重算预算上限；失败不静默剔除，在途请求超限处置确定且可回放。",
+      "proposed_targets": [
+        {
+          "block_id": "B0033",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-005",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "DA",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "三策略共享的无语义观察点来源与探索入口未明确",
+      "reviewer": "R1 W2；R2 W1；R3 W1；DA M2",
+      "sub_claim_ids": [
+        "SC-06"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W2 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md B3–B4 的策略与动作接口说明",
+        "absence_scope": "三策略可读字段、候选 ID 来源、工具响应及探索和观察权限的对应表",
+        "check_performed": "B3 接口与接地段、B4 策略表及回退段、PROJECT_INTENT.md §3 和 §7"
+      },
+      "confidence": 4,
+      "competence_basis": "可确认材料缺少操作定义，不能据此断定实现已经泄漏。",
+      "confidence_source": "phase2/methodology.md W2 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "R2 W1",
+          "severity": "major",
+          "severity_source": "phase2/domain.md W1 Severity",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §B3–B4 的三策略动作接口",
+            "absence_scope": "无先验语义记忆时观察点候选的生成规则，以及当前图像目标与合法动作的绑定规则",
+            "check_performed": "§B3 的 ID/图像区域输出说明、§B4 策略表与几何探索回退、§B7 停止判据、PROJECT_INTENT.md §3 与 §7"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/domain.md W1 per-finding Confidence",
+          "competence_basis": "对照所提供的完整接口与信息隔离说明"
+        },
+        {
+          "reviewer": "R3 W1",
+          "severity": "major",
+          "severity_source": "phase2/perspective.md W1 Severity",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §B3–B4 的模型动作与探索分支",
+            "absence_scope": "无先验语义情况下的观察点来源、合法动作及探索终止规则",
+            "check_performed": "工程计划 §B3、§B4、§B8，PROJECT_INTENT.md §3、§7"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/perspective.md W1 per-finding Confidence",
+          "competence_basis": "可直接核对动作接口与无记忆输入的说明缺口。"
+        },
+        {
+          "reviewer": "DA M2",
+          "severity": "major",
+          "severity_source": "phase2/da.md MAJOR 表的原始严重度",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §§B3–B4 的无记忆探索接口",
+            "absence_scope": "无语义观察点候选的生成及访问契约、Task-only 与记忆缺失分支的共同探索规则",
+            "check_performed": "B3 模型输出接口、B4 三策略表与未命中处理、PROJECT_INTENT.md §§3、7 的共同执行与信息隔离约束"
+          },
+          "confidence": 4,
+          "confidence_source": "phase2/da.md M2 per-finding Confidence",
+          "competence_basis": "所供接口和共同执行约束未覆盖探索候选契约，实际实现尚不存在。"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3–B4"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B3–B4 共同几何探索"
+        }
+      },
+      "target_section": "§B3–B4",
+      "suggested_action": "补共享观察点来源与探索入口契约；观察点由已知几何和当前公开观察产生，Task-only 与记忆未命中分支共用，不按任务提供正确目标观察点。",
+      "consensus_level": "CONSENSUS-3",
+      "verification_criteria": "目标初始不可见时 Task-only 可合法跨房间搜索；未命中分支使用同一几何能力；仅更换隐藏答案不改变候选或探索逻辑。",
+      "proposed_targets": [
+        {
+          "block_id": "B0016",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0021",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0022",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-006",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 2
+        },
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 2
+        },
+        {
+          "seat": "DA",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "语义对象 ID、工具返回与错误反馈的策略权限未明确",
+      "reviewer": "R1 W2；R2 W1；DA M2",
+      "sub_claim_ids": [
+        "SC-07"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W2 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md B3–B4 的策略与动作接口说明",
+        "absence_scope": "三策略可读字段、候选 ID 来源、工具响应及探索和观察权限的对应表",
+        "check_performed": "B3 接口与接地段、B4 策略表及回退段、PROJECT_INTENT.md §3 和 §7"
+      },
+      "confidence": 4,
+      "competence_basis": "可确认材料缺少操作定义，不能据此断定实现已经泄漏。",
+      "confidence_source": "phase2/methodology.md W2 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "R2 W1",
+          "severity": "major",
+          "severity_source": "phase2/domain.md W1 Severity",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §B3–B4 的三策略动作接口",
+            "absence_scope": "无先验语义记忆时观察点候选的生成规则，以及当前图像目标与合法动作的绑定规则",
+            "check_performed": "§B3 的 ID/图像区域输出说明、§B4 策略表与几何探索回退、§B7 停止判据、PROJECT_INTENT.md §3 与 §7"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/domain.md W1 per-finding Confidence",
+          "competence_basis": "对照所提供的完整接口与信息隔离说明"
+        },
+        {
+          "reviewer": "DA M2",
+          "severity": "major",
+          "severity_source": "phase2/da.md MAJOR 表的原始严重度",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §§B3–B4 的无记忆探索接口",
+            "absence_scope": "无语义观察点候选的生成及访问契约、Task-only 与记忆缺失分支的共同探索规则",
+            "check_performed": "B3 模型输出接口、B4 三策略表与未命中处理、PROJECT_INTENT.md §§3、7 的共同执行与信息隔离约束"
+          },
+          "confidence": 4,
+          "confidence_source": "phase2/da.md M2 per-finding Confidence",
+          "competence_basis": "所供接口和共同执行约束未覆盖探索候选契约，实际实现尚不存在。"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3–B4"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B3–B4 信息权限"
+        }
+      },
+      "target_section": "§B3–B4",
+      "suggested_action": "列出三策略可读字段、语义对象 ID 的授权来源、工具响应与错误反馈；保留公共几何能力与合法语义记忆差异，固定公共观察和有限历史规则。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "同一任务三策略的脱敏请求和响应可追溯字段来源；隐藏对象表／评分答案的标记不出现在模型、检索器或在线工具／错误输出中。",
+      "proposed_targets": [
+        {
+          "block_id": "B0016",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0021",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0023",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-007",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 3
+        },
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 3
+        }
+      ],
+      "description": "当前视觉目标的公共表达及观察记录绑定未明确",
+      "reviewer": "R1 W2；R2 W1",
+      "sub_claim_ids": [
+        "SC-08"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W2 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md B3–B4 的策略与动作接口说明",
+        "absence_scope": "三策略可读字段、候选 ID 来源、工具响应及探索和观察权限的对应表",
+        "check_performed": "B3 接口与接地段、B4 策略表及回退段、PROJECT_INTENT.md §3 和 §7"
+      },
+      "confidence": 4,
+      "competence_basis": "可确认材料缺少操作定义，不能据此断定实现已经泄漏。",
+      "confidence_source": "phase2/methodology.md W2 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "R2 W1",
+          "severity": "major",
+          "severity_source": "phase2/domain.md W1 Severity",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "docs/ENGINEERING_PLAN.md §B3–B4 的三策略动作接口",
+            "absence_scope": "无先验语义记忆时观察点候选的生成规则，以及当前图像目标与合法动作的绑定规则",
+            "check_performed": "§B3 的 ID/图像区域输出说明、§B4 策略表与几何探索回退、§B7 停止判据、PROJECT_INTENT.md §3 与 §7"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/domain.md W1 per-finding Confidence",
+          "competence_basis": "对照所提供的完整接口与信息隔离说明"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3 当前观察接口"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B3 当前视觉目标表达"
+        }
+      },
+      "target_section": "§B3 当前观察接口",
+      "suggested_action": "定义未建档当前目标的区域表达，以 observation ID 和时间戳绑定图像及动作；三策略采用共同观察取得和几何接地入口，允许不同轨迹得到不同帧。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "同一图像区域经三策略走同一接地路径，日志能对应合法观察记录；Task-only 无须获得远处对象表即可表达当前目标。",
+      "proposed_targets": [
+        {
+          "block_id": "B0017",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-008",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "主动停止、距离几何、碰撞时段与预算边界的成功谓词未闭合",
+      "reviewer": "R1 W3",
+      "sub_claim_ids": [
+        "SC-09"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B7，第 1 段",
+        "quote": "当前相机能看到正确实例，无碰撞且未超预算"
+      },
+      "confidence": 5,
+      "competence_basis": "成功谓词已列出，但关键判定边界没有操作定义。",
+      "confidence_source": "phase2/methodology.md W3 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 成功定义"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B7 成功标签"
+        }
+      },
+      "target_section": "§B7 成功定义",
+      "suggested_action": "在正式冻结前把主动停止、距离边界几何、全程或指定时段碰撞事件、预算边界及终止状态写成可重评分布尔规则，并保存必要事件。与 REV-009 共同形成单一评分契约。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "距离边界、错误同名实例、未主动停止、途中碰撞和临界超时案例的预期标签明确，同一保存记录重复评分一致；验收案例不计正式成绩。",
+      "proposed_targets": [
+        {
+          "block_id": "B0037",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-009",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 2
+        },
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 4,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "可见性与停止帧／位姿时间对应缺少操作定义",
+      "reviewer": "R1 W3；R2 W4",
+      "sub_claim_ids": [
+        "SC-10"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/methodology.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B7，第 1 段",
+        "quote": "当前相机能看到正确实例，无碰撞且未超预算"
+      },
+      "confidence": 5,
+      "competence_basis": "成功谓词已列出，但关键判定边界没有操作定义。",
+      "confidence_source": "phase2/methodology.md W3 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "R2 W4",
+          "severity": "minor",
+          "severity_source": "phase2/domain.md W4 Severity",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "docs/ENGINEERING_PLAN.md §B7",
+            "quote": "当前相机能看到正确实例"
+          },
+          "confidence": 4,
+          "confidence_source": "phase2/domain.md W4 per-finding Confidence",
+          "competence_basis": "基于仿真可见性与对象目标导航评分的定义审查"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 可见性与时间对应"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B7 可见目标标签"
+        }
+      },
+      "target_section": "§B7 可见性与时间对应",
+      "suggested_action": "依 EIC 仲裁，在独立 pilot 上冻结停止帧／位姿对应及可见性方法和阈值；实例真值仅供评分器，实例掩码面积只是一种可选实现。保留 R1 Major 与 R2 Minor 的原始差异。",
+      "consensus_level": "SPLIT",
+      "verification_criteria": "完全遮挡、边缘微露及清晰可见案例标签可复核；图像与终止位姿对应；模型输入保持普通 RGB，阈值不按正式成功率选择。",
+      "proposed_targets": [
+        {
+          "block_id": "B0037",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-010",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 4,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "共同成功成本与全部运行结论的范围和配对报告需明确",
+      "reviewer": "R1 W4",
+      "sub_claim_ids": [
+        "SC-11"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/methodology.md W4 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B7，第 3 段",
+        "quote": "单列共同成功任务上的配对成本差异"
+      },
+      "confidence": 4,
+      "competence_basis": "已有防止过度解释的限制，但主分析输出仍可进一步固定。",
+      "confidence_source": "phase2/methodology.md W4 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 分析"
+      },
+      "consequence_if_unaddressed": {
+        "code": "claim_scope_unsupported",
+        "target": {
+          "kind": "claim",
+          "locator": "B7 共同成功成本结论"
+        }
+      },
+      "target_section": "§B7 分析",
+      "suggested_action": "按任务与重复编号配对，列双方成功、仅一方成功、双方失败；共同成功成本与全运行成功／耗尽并列，明确条件性结论。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "输出覆盖所有配对及失败；失败短耗时不解释为效率收益，终止时间不冒充完成时间，共同成功结果不外推全部任务。",
+      "proposed_targets": [
+        {
+          "block_id": "B0039",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-011",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 5,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "策略运行顺序及共同预热／负载异常处理未固定",
+      "reviewer": "R1 W5",
+      "sub_claim_ids": [
+        "SC-12"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/methodology.md W5 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md B2、B5–B6 的运行与计时说明",
+        "absence_scope": "同模型内策略顺序安排及一致的预热和任务边界状态规则",
+        "check_performed": "B2 单模型单请求与背景负载段、B5 提示缓存和预热段、B6 正式矩阵"
+      },
+      "confidence": 4,
+      "competence_basis": "单请求和背景负载控制已有承诺，剩余顺序控制未写明。",
+      "confidence_source": "phase2/methodology.md W5 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B2、§B5–B6"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B6 策略运行顺序"
+        }
+      },
+      "target_section": "§B2、§B5–B6",
+      "suggested_action": "同模型内按任务和重复使用随机或平衡策略顺序，保存种子、统一预热及异常负载处置；无需每次切换模型。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "运行表不存在某策略总先运行的固定绑定；预热一致，异常和重跑保留原始记录与原因。",
+      "proposed_targets": [
+        {
+          "block_id": "B0029",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0034",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-012",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 6,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "重复种子、任务内汇总与小样本不确定性报告未固定",
+      "reviewer": "R1 W6",
+      "sub_claim_ids": [
+        "SC-13"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/methodology.md W6 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B7，第 4 段",
+        "quote": "统计以十个任务为分组单位，保留两次重复相关性。报告每图结果与不确定性"
+      },
+      "confidence": 5,
+      "competence_basis": "分组原则正确，具体汇总与区间程序尚未给出。",
+      "confidence_source": "phase2/methodology.md W6 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 统计段"
+      },
+      "consequence_if_unaddressed": {
+        "code": "interpretive_ambiguity_remains",
+        "target": {
+          "kind": "section",
+          "locator": "B7 小样本不确定性"
+        }
+      },
+      "target_section": "§B7 统计段",
+      "suggested_action": "明确两次重复的解码／环境种子、任务内汇总及一种保留相关性的报告办法；可用透明描述性汇总；若重抽样，将任务配对及两次重复整体处理并说明布局分层。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "分析输入保留任务 ID、重复 ID、布局和全部失败；不把 20 次视为 20 个独立任务，区间解释限于小型任务集。",
+      "proposed_targets": [
+        {
+          "block_id": "B0040",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-013",
+      "source_refs": [
+        {
+          "seat": "R1",
+          "channel": "finding",
+          "ordinal": 7,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "DA",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "规则对照未界定被替换的语义职责和可归因结论",
+      "reviewer": "R1 W7；R2 W2；DA M1",
+      "sub_claim_ids": [
+        "SC-14"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "minor",
+      "severity_source": "phase2/methodology.md W7 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md B6，第 4 段",
+        "quote": "另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。"
+      },
+      "confidence": 4,
+      "competence_basis": "对照目的明确，但算法、覆盖配置与职责边界尚未定义。",
+      "confidence_source": "phase2/methodology.md W7 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "R2 W2",
+          "severity": "major",
+          "severity_source": "phase2/domain.md W2 Severity",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "docs/ENGINEERING_PLAN.md §B6",
+            "quote": "另拟 20 次规则检索对照，以同一记忆和执行器检查 VLM 的额外作用。"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/domain.md W2 per-finding Confidence",
+          "competence_basis": "基于 §B4 的既有词法检索与 §B6 对照定义逐项比较"
+        },
+        {
+          "reviewer": "DA M1",
+          "severity": "major",
+          "severity_source": "phase2/da.md MAJOR 表的原始严重度",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "docs/ENGINEERING_PLAN.md §B4 ；§B6",
+            "quote": "首版按标签/别名匹配、属性/关系词法排序，默认前两个候选房间"
+          },
+          "confidence": 5,
+          "confidence_source": "phase2/da.md M1 per-finding Confidence",
+          "competence_basis": "检索职责和对照目的均有直接文本，缺失的是二者之间的操作区分。"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B6 补充规则对照"
+      },
+      "consequence_if_unaddressed": {
+        "code": "claim_scope_unsupported",
+        "target": {
+          "kind": "claim",
+          "locator": "B6 VLM 额外作用"
+        }
+      },
+      "target_section": "§B6 补充规则对照",
+      "suggested_action": "正式冻结前记录是否保留该补充比较及对应结论。保留时，在既定 20 次内定义被替换环节、输入输出、任务／重复配对、排序和平局、回退及共同确认／停止；暂缓时撤去依赖它的结论，不阻断主记忆比较。",
+      "consensus_level": "SPLIT",
+      "verification_criteria": "若保留，一条配对任务轨迹能指出唯一目标选择变化并保留误选／确认失败；若比较整条无 VLM 管线，结论限于系统差异。若暂缓，未运行数量与不可作出的结论明确。",
+      "proposed_targets": [
+        {
+          "block_id": "B0035",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-014",
+      "source_refs": [
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "DA",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "三房间加前两候选可能退化为全量输入且缺少覆盖诊断",
+      "reviewer": "R2 W3；DA Minor",
+      "sub_claim_ids": [
+        "SC-15"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/domain.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B4；§B3",
+        "quote": "默认前两个候选房间"
+      },
+      "confidence": 5,
+      "competence_basis": "由房间集合的直接关系推得，是否发生取决于具体检索结果",
+      "confidence_source": "phase2/domain.md W3 per-finding Confidence",
+      "corroborating_sources": [
+        {
+          "reviewer": "DA Minor",
+          "severity": "minor",
+          "severity_source": "phase2/da.md 补充问题（Minor）显式标签",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "docs/ENGINEERING_PLAN.md §B3 ；§B4 策略表",
+            "quote": "Layout A：三房间受控场景"
+          },
+          "confidence": 4,
+          "confidence_source": "phase2/da.md Minor per-finding Confidence",
+          "competence_basis": "房间集合关系可直接推导，实际覆盖率尚无运行证据。"
+        }
+      ],
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3–B4、§B6"
+      },
+      "consequence_if_unaddressed": {
+        "code": "interpretive_ambiguity_remains",
+        "target": {
+          "kind": "section",
+          "locator": "B4 全量退化诊断"
+        }
+      },
+      "target_section": "§B3–B4、§B6",
+      "suggested_action": "pilot 与正式日志记录实际注入房间、对象、拓扑边、tokens 及相对全量比例；独立 pilot 冻结配置，保留可能退化为全量的任务。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "能区分没有信息删减与删减后无收益；未按正式成功结果替换任务，不强制扩图或要求收益为正。",
+      "proposed_targets": [
+        {
+          "block_id": "B0022",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0032",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-015",
+      "source_refs": [
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "必要连接的确定性选择规则需明确且不得依赖正确实例",
+      "reviewer": "R2 W3",
+      "sub_claim_ids": [
+        "SC-16"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/domain.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B4；§B3",
+        "quote": "默认前两个候选房间"
+      },
+      "confidence": 5,
+      "competence_basis": "由房间集合的直接关系推得，是否发生取决于具体检索结果",
+      "confidence_source": "phase2/domain.md W3 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B4 必要连接"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B4 连接选择"
+        }
+      },
+      "target_section": "§B4 必要连接",
+      "suggested_action": "给出必要连接的确定性规则，可由当前位置与所有候选之间的共享几何图计算；不得先读取隐藏正确实例确定唯一通路。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "相同公开当前位置、候选与几何图得到相同连接；改变隐藏正确实例不改变连接选择，日志记录选中边。",
+      "proposed_targets": [
+        {
+          "block_id": "B0022",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-016",
+      "source_refs": [
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 5,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "历史 proposal 的 TACL 引文年份应在后续文档纠正",
+      "reviewer": "R2 W5",
+      "sub_claim_ids": [
+        "SC-17"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/domain.md W5 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "CSCI_5551_RoomMemory_Proposal.pdf，References [2]",
+        "quote": "vol. 12, pp. 157–173, 2023"
+      },
+      "confidence": 5,
+      "competence_basis": "已核对出版方索引中的年份、卷页和 DOI",
+      "confidence_source": "phase2/domain.md W5 per-finding Confidence",
+      "cost_scope": {
+        "kind": "sentence",
+        "locator": "docs/ENGINEERING_PLAN.md §B8 后续报告／勘误说明"
+      },
+      "consequence_if_unaddressed": {
+        "code": "reader_traceability_reduced",
+        "target": {
+          "kind": "section",
+          "locator": "历史 References [2] 的后续纠错"
+        }
+      },
+      "target_section": "§B8 后续报告／勘误说明",
+      "suggested_action": "在计划追加后续报告／勘误说明：保留原 PDF，在纠错记录和后续报告将该 TACL 第 12 卷 157–173 页论文年份改为 2024，并核对 DOI。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "后续书目与 https://aclanthology.org/2024.tacl-1.9/ 一致；原始 proposal PDF 不改写。",
+      "proposed_targets": [
+        {
+          "block_id": "B0044",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-017",
+      "source_refs": [
+        {
+          "seat": "R2",
+          "channel": "finding",
+          "ordinal": 6,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "历史 Qwen3.5 集合引用不能支持现指定模型身份",
+      "reviewer": "R2 W6",
+      "sub_claim_ids": [
+        "SC-18"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/domain.md W6 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "CSCI_5551_RoomMemory_Proposal.pdf，References [12]",
+        "quote": "Qwen3.5."
+      },
+      "confidence": 5,
+      "competence_basis": "引文条目与正文模型身份直接不一致，当前模型卡已核对",
+      "confidence_source": "phase2/domain.md W6 per-finding Confidence",
+      "cost_scope": {
+        "kind": "sentence",
+        "locator": "docs/ENGINEERING_PLAN.md §B5 模型来源及后续报告说明"
+      },
+      "consequence_if_unaddressed": {
+        "code": "reader_traceability_reduced",
+        "target": {
+          "kind": "section",
+          "locator": "历史 References [12] 的后续纠错"
+        }
+      },
+      "target_section": "§B5 模型来源及后续报告说明",
+      "suggested_action": "追加后续报告引用说明：保留原 PDF，分别引用当前两款官方模型卡，并把真实 checkpoint revision、量化与服务身份关联至运行 manifest，不恢复 Qwen3.5 方案。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "报告引用与运行 manifest 中基座名称一一对应；Qwen3.6-27B 不被当作 Qwen3.8-27B；历史 PDF 保持原样。",
+      "proposed_targets": [
+        {
+          "block_id": "B0030",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-018",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 1,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "几何搜索排序、访问状态、不可达及耗尽终态未固定",
+      "reviewer": "R3 W1",
+      "sub_claim_ids": [
+        "SC-19"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/perspective.md W1 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md §B3–B4 的模型动作与探索分支",
+        "absence_scope": "无先验语义情况下的观察点来源、合法动作及探索终止规则",
+        "check_performed": "工程计划 §B3、§B4、§B8，PROJECT_INTENT.md §3、§7"
+      },
+      "confidence": 5,
+      "competence_basis": "可直接核对动作接口与无记忆输入的说明缺口。",
+      "confidence_source": "phase2/perspective.md W1 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B4 几何探索状态"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B4 探索终态"
+        }
+      },
+      "target_section": "§B4 几何探索状态",
+      "suggested_action": "在共同几何动作契约内固定搜索点排序、访问记录、不可达点处理和探索耗尽终态，不新增学习式探索器。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "无记忆、检索命中和完全未命中三个调试回合均由合法状态进入明确终态，完整请求／响应可解释每个观察点来源。",
+      "proposed_targets": [
+        {
+          "block_id": "B0022",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-019",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 2,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "RGB 与深度、相机参数及位姿的配准数据契约未定义；区域深度无效处理和可达基座接近姿态规则未定义",
+      "reviewer": "R3 W2",
+      "sub_claim_ids": [
+        "SC-20",
+        "SC-21"
+      ],
+      "obligation_class": "must_fix",
+      "severity": "major",
+      "severity_source": "phase2/perspective.md W2 Severity",
+      "evidence_anchor": {
+        "anchor_type": "absence",
+        "locator": "docs/ENGINEERING_PLAN.md §B3 的图像目标接地路径",
+        "absence_scope": "深度来源、RGB 配准与时间对应、无效深度处理及接近姿态生成规则",
+        "check_performed": "工程计划 §A、§B3、§B7、§B8，PROJECT_INTENT.md §3、§7"
+      },
+      "confidence": 5,
+      "competence_basis": "材料声明使用深度接地但未给出其数据契约。",
+      "confidence_source": "phase2/perspective.md W2 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3 图像区域接地"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B3 RGB 区域至可达接近姿态"
+        }
+      },
+      "target_section": "§B3 图像区域接地",
+      "suggested_action": "定义实际深度来源、相机内外参、单位、像素对应及时间戳，将 RGB／深度／位姿绑定为观察记录；明确区域深度选择、无效拒绝／再观察和可达基座位置及朝向规则。深度只给几何代码。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "独立调试中检查多距离／朝向投影与接地误差、可达性和视野；错位深度、过期图像和遮挡会触发拒绝或新观察。容差冻结，在线接地不读取评分器实例坐标。",
+      "proposed_targets": [
+        {
+          "block_id": "B0017",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-020",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 1
+        },
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 3,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "真值定位 TF 与传感器／时钟的唯一发布者未确定；复位事务、时间回跳与旧回合缓存处理未确定",
+      "reviewer": "R3 W3",
+      "sub_claim_ids": [
+        "SC-22",
+        "SC-23"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/perspective.md W3 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B3",
+        "quote": "补齐 `map → odom → base_link`、相机/激光 TF 和里程计"
+      },
+      "confidence": 4,
+      "competence_basis": "已知集成接口要求，未检查实际节点配置。",
+      "confidence_source": "phase2/perspective.md W3 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B3 TF、传感器与复位"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B3 定位及回合重置"
+        }
+      },
+      "target_section": "§B3 TF、传感器与复位",
+      "suggested_action": "补 TF、里程计、相机／深度、障碍观测和时钟的唯一发布者／坐标／更新表；定义取消旧任务、复位、时间回跳与缓存处理、等待新观测和定位就绪的事务。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "连续两次复位及一次容器重启保持同一位置到地图坐标的一致映射；无旧回合观测复用、TF 重复发布者或持续查询失败。",
+      "proposed_targets": [
+        {
+          "block_id": "B0017",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        },
+        {
+          "block_id": "B0034",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-021",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 4,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "在线与导航计时器、分项归属和聚合范围不足以复算",
+      "reviewer": "R3 W4",
+      "sub_claim_ids": [
+        "SC-24"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/perspective.md W4 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B7",
+        "quote": "检索与累计推理时间、进程及系统峰值内存"
+      },
+      "confidence": 4,
+      "competence_basis": "系统计量边界审查，未实施性能测量。",
+      "confidence_source": "phase2/perspective.md W4 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 计时口径"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B7 时间测量"
+        }
+      },
+      "target_section": "§B7 计时口径",
+      "suggested_action": "定义成本项起止事件、计时器、单位与聚合；预算用固定单调墙钟，分项不重复计入；导航同时保留墙钟／仿真时间及实时比例。区分客户端等待、服务端处理、上下文／图像处理和序列化。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "可控延迟、失败重试及模型切换的原始事件能重算累计成本；冷启动／预热单列。计量检查不算真实导航结果。",
+      "proposed_targets": [
+        {
+          "block_id": "B0038",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-022",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 4,
+          "subclaim_ordinal": 2
+        }
+      ],
+      "description": "内存采样范围和视觉 tokens 等 usage 来源未固定",
+      "reviewer": "R3 W4",
+      "sub_claim_ids": [
+        "SC-25"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/perspective.md W4 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B7",
+        "quote": "检索与累计推理时间、进程及系统峰值内存"
+      },
+      "confidence": 4,
+      "competence_basis": "系统计量边界审查，未实施性能测量。",
+      "confidence_source": "phase2/perspective.md W4 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B7 内存与 usage 来源"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B7 资源测量"
+        }
+      },
+      "target_section": "§B7 内存与 usage 来源",
+      "suggested_action": "说明内存采样对象、工具、间隔及是否包含 Webots／服务；保留服务端 usage 来源，视觉 tokens 无法可靠取得时标为未测。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "峰值记录可对应进程和采样范围；文本／视觉 token 来源可核查，缺失值不猜补。",
+      "proposed_targets": [
+        {
+          "block_id": "B0038",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REV-023",
+      "source_refs": [
+        {
+          "seat": "R3",
+          "channel": "finding",
+          "ordinal": 5,
+          "subclaim_ordinal": 1
+        }
+      ],
+      "description": "终态停止、在途取消和迟到结果的动作隔离未明确",
+      "reviewer": "R3 W5",
+      "sub_claim_ids": [
+        "SC-26"
+      ],
+      "obligation_class": "should_fix",
+      "severity": "minor",
+      "severity_source": "phase2/perspective.md W5 Severity",
+      "evidence_anchor": {
+        "anchor_type": "text",
+        "locator": "docs/ENGINEERING_PLAN.md §B4",
+        "quote": "停止、取消、超时与传感器失效时终止运动。"
+      },
+      "confidence": 4,
+      "competence_basis": "异步动作生命周期审查，未观察到实际失停。",
+      "confidence_source": "phase2/perspective.md W5 per-finding Confidence",
+      "cost_scope": {
+        "kind": "section",
+        "locator": "docs/ENGINEERING_PLAN.md §B4 停止与取消"
+      },
+      "consequence_if_unaddressed": {
+        "code": "method_reproducibility_unresolved",
+        "target": {
+          "kind": "section",
+          "locator": "B4 异步终态"
+        }
+      },
+      "target_section": "§B4 停止与取消",
+      "suggested_action": "以回合标识关联任务、观察及 Nav2 目标，终态不可复活；定义取消、速度超时／看门狗、停止确认与新任务解锁，迟到结果丢弃或仅记录；停止等待不依赖仿真继续前进。",
+      "consensus_level": "SINGLE-VERIFIER",
+      "verification_criteria": "导航取消、模型挂起、传感器中断和旧响应迟到时检查速度与活动目标；冻结停止延迟，终止后无新非零运动命令，保留失败注入记录。",
+      "proposed_targets": [
+        {
+          "block_id": "B0023",
+          "allowed_operations": [
+            "insert_after"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_items": 23,
+  "obligation_counts": {
+    "must_fix": 10,
+    "should_fix": 13,
+    "consider": 0
+  },
+  "editorial_decision": "Major Revision",
+  "consensus_summary": "26 个子主张以四个非 DA 席位为分母：1 个 CONSENSUS-3（R1/R2/R3；EIC 沉默），2 个 2/4 corroborated，2 个 SPLIT，其余 21 个为 1/4 单席意见。DA 单列、不加入共识计数。schema 无 2/4 枚举，故两项以 SINGLE-VERIFIER 传输；它表示低于共识门槛，并不抹去两席佐证。原始严重度和置信度不参与投票或重评分。",
+  "dissenting_opinions": [
+    "SC-10 / REV-009：R1 W3 的完整成功契约为 Major，R2 W4 的局部可见性为 Minor；synthesis/eic_arbitration.md §1 保留双方严重度，要求正式冻结前解决共同定义，不据此否定任何基础编码。",
+    "SC-14 / REV-013：R1 W7 为 Minor，R2 W2 和 DA M1 为 Major。synthesis/eic_arbitration.md §2 将阻断限定到拟保留的 VLM 额外作用主张；补充对照可暂缓，但须撤去依赖它的结论。",
+    "EIC W1 的主要成本指标与 R1 W1 的预算执行是两个不同问题；synthesis/eic_arbitration.md §3 要求分别验证，不把 Minor 当成对 Major 的反对票。",
+    "R1 在 D3 给 warn，DA 在 D3 给 repairable block。仅按原合约角色资格与量词计算；不修改源评分、不平均，也不把 DA 当第五个共识席。"
+  ]
+}

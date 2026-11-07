@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "layout_a-v1-a081bc139d20",
+  "layout_id": "layout_a",
+  "frame_id": "map",
+  "world_sha256": "a081bc139d20f9cb799ade52a8d5ad3609e52d56320d0ba5305ed08836eb6fed",
+  "files": {
+    "rooms/r0.json": "4e5f1a2236e08c09374e582f8b9d881123ba7a434f949ecf7cd8d0915358d5f4",
+    "rooms/r1.json": "6422b1710c50606e5a2b30cd94decb2c456495a3763974a83589b2384979be82",
+    "rooms/r2.json": "cacaca00ec2c4342daa64791c4760038f42ce7500af71b7b516b57598ebd7b41",
+    "topology.json": "541712515ec66d9f5299de93ef042a31e46443ba538fe6015f7d67c6fe585af8"
+  }
+}

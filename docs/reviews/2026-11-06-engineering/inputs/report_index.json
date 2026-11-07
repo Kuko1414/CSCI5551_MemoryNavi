@@ -1,0 +1,42 @@
+{
+  "reports": [
+    {
+      "role": "eic",
+      "path": "phase2/eic.md",
+      "sha256": "910780487ab3087eb277732c757f9d22018c2d1f2276d6b05a23c262382982d1",
+      "phase1_validation": "validation/eic.phase1.txt",
+      "phase2_validation": "validation/eic.phase2.txt"
+    },
+    {
+      "role": "methodology",
+      "path": "phase2/methodology.md",
+      "sha256": "aa3f14f0964d1337fc688343f8fdf15c3c04966f17d626588146bf307b6f2c60",
+      "phase1_validation": "validation/methodology.phase1.txt",
+      "phase2_validation": "validation/methodology.phase2.txt"
+    },
+    {
+      "role": "domain",
+      "path": "phase2/domain.md",
+      "sha256": "436d0318d05ade8918cb8019f5877889ac462dbd501c4e0daf78f1440982efbc",
+      "phase1_validation": "validation/domain.phase1.txt",
+      "phase2_validation": "validation/domain.phase2.txt"
+    },
+    {
+      "role": "perspective",
+      "path": "phase2/perspective.md",
+      "sha256": "00547071b49f21d0197625c7df656c58386aef53514fed5bfc61ad456bc8a46d",
+      "phase1_validation": "validation/perspective.phase1.txt",
+      "phase2_validation": "validation/perspective.phase2.txt"
+    },
+    {
+      "role": "da",
+      "path": "phase2/da.md",
+      "sha256": "898e7fe476a4ea0f6633d689e0dd25364433ce7552df799ffab53d61c9713dc6",
+      "phase1_validation": "validation/da.phase1.txt",
+      "phase2_validation": "validation/da.phase2.txt"
+    }
+  ],
+  "panel_cardinality": 5,
+  "layer1_check": "PASS (native tool receipt; before synthesis)",
+  "arbitration": "synthesis/eic_arbitration.md"
+}

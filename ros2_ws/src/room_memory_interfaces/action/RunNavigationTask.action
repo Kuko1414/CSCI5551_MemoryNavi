@@ -1,0 +1,15 @@
+string instruction
+string policy
+string run_id
+float64 inference_budget_seconds
+---
+string status
+string reason
+string log_path
+float64 inference_seconds
+uint32 model_calls
+uint32 navigation_attempts
+---
+string stage
+uint32 step
+string detail

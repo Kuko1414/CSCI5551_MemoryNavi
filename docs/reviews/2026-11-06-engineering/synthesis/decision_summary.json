@@ -1,0 +1,191 @@
+{
+  "schema_version": "engineering-review-decision-summary/1.0",
+  "review_id": "memorynavi-engineering-2026-11-06-round1",
+  "editorial_decision": "major_revision",
+  "display_decision": "Major Revision",
+  "decision_scope": "Pre-implementation course engineering-plan formal-experiment readiness; no journal acceptance or course grade.",
+  "criteria_binding": "criteria_binding_unavailable",
+  "calibration_status": "NOT_CALIBRATED",
+  "contract_id": "reviewer/reviewer_full/v2",
+  "eligible_scoring_matrix": {
+    "D1": [
+      {
+        "seat": "R1",
+        "score": "block",
+        "block_class": "repairable"
+      }
+    ],
+    "D2": [
+      {
+        "seat": "R2",
+        "score": "block",
+        "block_class": "repairable"
+      }
+    ],
+    "D3": [
+      {
+        "seat": "R1",
+        "score": "warn"
+      },
+      {
+        "seat": "DA",
+        "score": "block",
+        "block_class": "repairable"
+      }
+    ],
+    "D4": [
+      {
+        "seat": "R3",
+        "score": "warn"
+      }
+    ],
+    "D5": [
+      {
+        "seat": "EIC",
+        "score": "warn"
+      }
+    ],
+    "D6": [
+      {
+        "seat": "EIC",
+        "score": "warn"
+      }
+    ]
+  },
+  "dimension_verdicts": {
+    "D1": "block",
+    "D2": "block",
+    "D3": "block",
+    "D4": "warn",
+    "D5": "warn",
+    "D6": "warn"
+  },
+  "condition_evaluations": [
+    {
+      "condition_id": "F1",
+      "fired": false,
+      "reason": "No mandatory eligible seat declared fatal block."
+    },
+    {
+      "condition_id": "F2",
+      "fired": true,
+      "reason": "D1 R1, D2 R2, D3 DA each supply an eligible mandatory block."
+    },
+    {
+      "condition_id": "F3",
+      "fired": true,
+      "reason": "D1, D2, D3 and D6 each satisfy their eligible-seat majority at warn-or-worse; D3 has two eligible seats and both meet the threshold."
+    },
+    {
+      "condition_id": "F4",
+      "fired": false,
+      "reason": "Only high-priority D4 is warn, not block."
+    },
+    {
+      "condition_id": "F5",
+      "fired": true,
+      "reason": "At least one eligible dimension score is warn-or-worse."
+    },
+    {
+      "condition_id": "F0",
+      "fired": false,
+      "reason": "Not every eligible score is pass."
+    }
+  ],
+  "fired_conditions": [
+    "F2",
+    "F3",
+    "F5"
+  ],
+  "selected_condition": {
+    "condition_id": "F2",
+    "severity": 90,
+    "action": "editorial_decision=major_revision"
+  },
+  "da_critical_adjudications": [],
+  "drivers": [
+    {
+      "dimension": "D1",
+      "source": "R1 W1–W3",
+      "items": [
+        "REV-004",
+        "REV-005",
+        "REV-006",
+        "REV-007",
+        "REV-008",
+        "REV-009"
+      ],
+      "scope": "Shared budget, strategy interface and reproducible scoring before formal freeze."
+    },
+    {
+      "dimension": "D2",
+      "source": "R2 W1–W2",
+      "items": [
+        "REV-005",
+        "REV-006",
+        "REV-007",
+        "REV-013"
+      ],
+      "scope": "Close Task-only interfaces; resolve the scope of any retained rule-control claim."
+    },
+    {
+      "dimension": "D3",
+      "source": "DA M1–M2; R1 D3 warn preserved",
+      "items": [
+        "REV-005",
+        "REV-006",
+        "REV-013"
+      ],
+      "scope": "Separate memory-information effects from exploration-controller differences, and target-selection contribution from whole-pipeline changes."
+    }
+  ],
+  "consensus_label": "MIXED_SUBCLAIM_DISPOSITIONS",
+  "consensus_summary": "26 个子主张以四个非 DA 席位为分母：1 个 CONSENSUS-3（R1/R2/R3；EIC 沉默），2 个 2/4 corroborated，2 个 SPLIT，其余 21 个为 1/4 单席意见。DA 单列、不加入共识计数。schema 无 2/4 枚举，故两项以 SINGLE-VERIFIER 传输；它表示低于共识门槛，并不抹去两席佐证。原始严重度和置信度不参与投票或重评分。",
+  "representative_blocking_items": [
+    "REV-004",
+    "REV-005",
+    "REV-008"
+  ],
+  "roadmap_counts": {
+    "must_fix": 10,
+    "should_fix": 13,
+    "consider": 0
+  },
+  "decision_does_not_prohibit_all_infrastructure_coding": true,
+  "current_authorized_work": "Documentation and review only; this review grants no implementation or author-triage consent.",
+  "limitations": [
+    "No formal course rubric or venue target is bound; no venue-alignment or calibrated quality claim.",
+    "No new container, map, node, model benchmark or navigation run was performed; missing future results are expected.",
+    "Review is not evidence that answer leakage, bad labels, stop failure or resource bias has occurred.",
+    "Native model requests selected gpt-6-astra; exact served model identity is not independently attested, so model_family_distinct remains unknown.",
+    "No cross-provider or cross-model decision verification is enabled.",
+    "Same-provider model reviews retain correlated-error risk; fresh_context is only within_panel_attempt_only.",
+    "External checks are inherited from committed reviewer reports; synthesis performed no browsing or independent citation replication.",
+    "Roadmap is a reviewer proposal in source order, without author acceptance, work ranking, deadline or automatic plan edits.",
+    "Historical PDF citations are addressed prospectively in errata/future reports; original plan and PDF bytes remain unchanged."
+  ],
+  "review_panel_provenance": {
+    "artifact_path": "panel_provenance.json",
+    "artifact_sha256": "7e2f1cdcde55f4c1b1a99537cd02b3999381392c81a4a767497da9de388cbaa9",
+    "axes": {
+      "blind_to_peer_outputs": true,
+      "fresh_context": true,
+      "human_distinct": false,
+      "model_family_distinct": "unknown",
+      "provider_distinct": false,
+      "role_separated": true
+    },
+    "execution_topology_sha256": "f6e240f80f7ad352a2d1e12e6b476ab5a15a4b95376f79499a9a1eedbc585dea",
+    "fresh_context_scope": "within_panel_attempt_only",
+    "normalized_manifest_sha256": "93d532afd60ec2ee5b1ad416edb04f8a7332446513fc25362c298b63eeed0b07",
+    "review_mode": "reviewer_full",
+    "schema_version": "review-panel-provenance-carrier/1.0",
+    "status": "valid"
+  },
+  "output_files": [
+    "EDITORIAL_DECISION.md",
+    "revision_roadmap.json",
+    "subclaim_inventory.json",
+    "decision_summary.json"
+  ]
+}

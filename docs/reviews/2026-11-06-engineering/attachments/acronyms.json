@@ -1,0 +1,159 @@
+{
+  "checker": "ars-acronym-check/1.0",
+  "input": "docs/ENGINEERING_PLAN.md",
+  "input_sha256": "e791b447e53af440174949b68abb6a2cc6ff8a3f7fed2e46968a1077b17535c5",
+  "status": "partial",
+  "allowlist": {
+    "default": 29,
+    "user": []
+  },
+  "coverage": {
+    "body": "checked",
+    "abstract_en": "not_in_input",
+    "abstract_zh": "not_in_input"
+  },
+  "scope_lines": {
+    "body": [
+      [
+        2,
+        6
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        17,
+        21
+      ],
+      [
+        23,
+        31
+      ],
+      [
+        33,
+        51
+      ],
+      [
+        53,
+        67
+      ],
+      [
+        69,
+        81
+      ],
+      [
+        83,
+        91
+      ],
+      [
+        93,
+        101
+      ],
+      [
+        103,
+        114
+      ]
+    ]
+  },
+  "unread_sections": [],
+  "coverage_limits": [],
+  "findings": [
+    {
+      "scope": "body",
+      "line": 3,
+      "rule": "undefined",
+      "acronym": "ARS",
+      "expansion": null,
+      "occurrences": 1
+    },
+    {
+      "scope": "body",
+      "line": 5,
+      "rule": "undefined",
+      "acronym": "INTENT",
+      "expansion": null,
+      "occurrences": 1
+    },
+    {
+      "scope": "body",
+      "line": 10,
+      "rule": "undefined",
+      "acronym": "ROS",
+      "expansion": null,
+      "occurrences": 1
+    },
+    {
+      "scope": "body",
+      "line": 11,
+      "rule": "undefined",
+      "acronym": "JSON",
+      "expansion": null,
+      "occurrences": 3
+    },
+    {
+      "scope": "body",
+      "line": 11,
+      "rule": "undefined",
+      "acronym": "RGB",
+      "expansion": null,
+      "occurrences": 1
+    },
+    {
+      "scope": "body",
+      "line": 13,
+      "rule": "undefined",
+      "acronym": "A3B",
+      "expansion": null,
+      "occurrences": 2
+    },
+    {
+      "scope": "body",
+      "line": 13,
+      "rule": "undefined",
+      "acronym": "VLM",
+      "expansion": null,
+      "occurrences": 2
+    },
+    {
+      "scope": "body",
+      "line": 24,
+      "rule": "undefined",
+      "acronym": "ID",
+      "expansion": null,
+      "occurrences": 4
+    },
+    {
+      "scope": "body",
+      "line": 25,
+      "rule": "undefined",
+      "acronym": "ARM64",
+      "expansion": null,
+      "occurrences": 2
+    },
+    {
+      "scope": "body",
+      "line": 30,
+      "rule": "undefined",
+      "acronym": "GB10",
+      "expansion": null,
+      "occurrences": 1
+    },
+    {
+      "scope": "body",
+      "line": 50,
+      "rule": "undefined",
+      "acronym": "TF",
+      "expansion": null,
+      "occurrences": 2
+    },
+    {
+      "scope": "body",
+      "line": 100,
+      "rule": "undefined",
+      "acronym": "MoE",
+      "expansion": null,
+      "occurrences": 1
+    }
+  ]
+}
