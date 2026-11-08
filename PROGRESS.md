@@ -1,12 +1,18 @@
 # 项目进度
 
-更新：2026-11-06（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+更新：2026-11-07（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+
+## 2026-11-07 GitHub 源码基线准备
+
+用户要求将项目源码和文档提交到新 GitHub 仓库，再拆分组员的 MCP／AI 工具计划与本方的 ROS 2／仿真计划。当前整理 Qwen3.6 部署、两人模型 API、客户端、已有接口说明及原型源码为共享基线；原 proposal 和已有审查材料保留。补充忽略任意层级的 credentials/ 与 tokens.json；.env、.runtime、results 原始工件、模型权重、venv 与 ROS 构建产物继续排除。
+
+验证：候选 204 个文件约 1.5 MB，无大于 5 MiB 的文件；公开配置中的 key 为占位符，凭据模式检查未发现匹配。`make test-local` 本轮 28 项通过。GitHub CLI 原登录失效，已发起 Kuko1414 设备授权；此时仅准备本地提交，远程创建与推送状态将在完成后更新。尚未实施 MCP 或新增 ROS 接口。
 
 ## 当前状态
 
-基础闭环已实现并实测：Webots → ROS 2 / Nav2 → 按房间 JSON 记忆 → 本地 VLM → 物理导航 → 独立评分。当前 Layout B 的项目服务和原 Flash-Next API 均在运行，机器人已停止。
+基础闭环此前已实现并实测。2026-11-07 驱动修复并重启后，内核 7.0.0-1025-nvidia 已加载 NVIDIA 580.178.04，Qwen systemd 服务 active/running；本机四项模型验收及 192.168.8.140:8012 LAN API 均已复测通过。组员通过 GL.iNet 的 Tailscale 子网路由访问该地址；本轮未从组员电脑测试入站连接。课程 ROS 容器仍停止，Flash 保持关闭。共享盘 /mnt/glinet 仍未挂载，交接目录更新待同步。
 
-两张地图共 10 个固定目标通过几何导航、实例可见性、距离、静止和零接触检查。三种记忆策略都有实际模型运行，Task-only 的图像框接地也已成功。当前仅使用 Flash-Next 做开发 smoke；双模型 pilot、预算冻结及 120 次主实验尚未执行。
+两张地图共 10 个固定目标通过几何导航、实例可见性、距离、静止和零接触检查。三种记忆策略都有 Flash-Next 的实际物理闭环运行，Task-only 图像框接地已成功；35B 已完成 API 图文验收。双模型完整 pilot、预算冻结及 120 次主实验尚未执行。两人 Tailscale API 已部署，工作区 venv 与组员客户端已就绪。
 
 ## 任务表
 
@@ -17,12 +23,13 @@
 | D03 | 工作区结构与运行入口 | 完成 | structure.md、README.md、Makefile、scripts/ |
 | R01 | ARS 五席位审查 | 完成：Major Revision | docs/reviews/；保留原始材料 |
 | R02 | 落实影响闭环和实验的修订 | 核心接口已落地 | docs/IMPLEMENTATION_SCOPE.md、RUNTIME_CONTRACT.md；不影响运行的报告细节暂缓 |
-| E01 | 独立 Humble / Nav2 容器 | 完成并运行 | csci5551-room-memory；configs/environment_inventory.json |
+| E01 | 独立 Humble / Nav2 容器 | 完成；当前停止 | csci5551-room-memory；configs/environment_inventory.json |
 | E02 | 两图、传感器、TF、导航、复位与停止 | 完成基础验收 | A v6 5/5、B v5 5/5；实际取消和迟到命令测试通过 |
 | E03 | 原子记忆、三策略、检索、bbox 接地与任务 action | 完成原型 | 10 项纯测试；真实模型闭环通过 |
-| E04 | 白名单模型正式部署与 pilot | 部分完成 | Flash-Next smoke 通过；35B/27B 尚未部署验证；所有 profile formal_ready=false |
+| E04 | 白名单模型正式部署与 pilot | 部分完成 | NVIDIA 35B NVFP4 已部署，256K/单请求/4 GiB KV，真实图文、工具调用及 261888-token 输入通过；3.8-27B 权重缺失；完整 pilot 未执行，formal_ready=false |
 | E05 | 正式矩阵和预算 | 算法/计划已生成，未执行 | results/planned_matrix.json 为 120 行计划；没有正式结果 |
 | E06 | 规则对照、云端参考、干扰物/移动目标、最终报告 | 延后 | 不作依赖这些未执行工作的结论 |
+| E07 | 两人路由 API、venv 与远程适配器 | LAN API 已恢复并复测 | 每人独立 key，192.168.8.140:8012；两份凭据文字生成、组员图像/SSE 通过；组员端入站连接待对方确认 |
 
 ## 验证入口
 
@@ -34,20 +41,104 @@
 - `results/evaluation/smoke_b_selective_plant_v2/report.json`、`smoke_b_selective_tv_v1/report.json`：第二地图植物与电视 pilot 成功。
 - `results/safety/stop_and_late_command.json`：机器人实际运动后取消，迟到速度命令未使它恢复运动。
 - `results/development_summary.csv`：保留全部开发尝试，包括失败和取消，不计算正式研究成功率。
-- `make test`：10 项测试通过；三个 ROS 包构建和 Python 3.10 编译检查通过。
+- `make test-local`：当前 28 项通过（15 项项目逻辑＋13 项客户端回归）；`make test` 在 Humble 容器中复核其中 15 项通过。原三个 ROS 包构建和 Python 3.10 编译检查通过。
 
 不同开发版本的 smoke 不合并成正式配对成本比较。早期路径累计、转向摩擦、单束激光异常、bbox 格式、图形资源、长方形接近点和切图命令 flush 问题已记录并修复；原始失败证据未删除。
 
 ## 环境管理事实
 
 - 机器人容器 Ubuntu 22.04 / ROS 2 Humble；宿主 Ubuntu 24.04 / aarch64 / GB10。
-- ROS 域 55，Webots 控制器端口 1235，现有模型 API 127.0.0.1:18300。
+- ROS 域 55，Webots 控制器端口 1235；模型本机 API 127.0.0.1:8011，小组 API 192.168.8.140:8012（经 GL.iNet 子网路由）。旧 Flash 18300 入口已关闭。
 - 模型暂停后的原容器遇到陈旧 NVIDIA CDI 路径，已保留文件系统和原配置，通过显式 nvidia runtime 恢复。API 与实际推理均验证成功；旧容器保留为 qwen38-flash-cdi-backup-20261106。
 - 恢复细节和资源限制见 docs/OPERATIONS.md；完整私有备份在 .runtime/，不进入 Git。
 - 切图使用 `python3 scripts/project.py switch --layout ...`，避免重复创建 OpenGL 上下文。停止本项目用 `make stop`，不会停止原模型或原 MemoryNavi 容器。
 
 ## 已有授权与下一阶段
 
-用户已明确授权执行，并要求不影响闭环和实验的报告细节不阻塞实现。模型仍只允许 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next。实验窗口可暂停并恢复现有 Flash-Next，无须重复询问这项授权；不得改动其他无关服务。
+用户已明确授权执行，并要求不影响闭环和实验的报告细节不阻塞实现。模型仍只允许 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next。新要求已授权部署 Spark 优化的 35B：256K、单 agent、适量 KV，优先速度与能力；Flash 的停止意图仍有效，不改动其他无关服务。
 
 下一阶段是核实并部署 35B/27B 的真实 checkpoint、精度及资源配置，完成独立 24 次 pilot，冻结共同预算/版本，再执行主矩阵。当前共享 Flash-Next 的缓存、并发和上下文配置没有按正式实验冻结。云端服务与费用仍未确定，不启动收费调用。
+
+## 最新模型库存
+
+[MODEL_INVENTORY.md](docs/MODEL_INVENTORY.md) 与 configs/local_model_inventory.json 保存检查结果。35B 有 FP8、ModelOpt NVFP4、Fast、RedHatAI、kyaky 五套候选；权重约 20.97–34.89 GiB，均通过头部/索引和离线图文前处理检查。后续仅 NVIDIA ModelOpt NVFP4 完成全权重校验和 GPU 推理验证并启用，其余仍待测。现有 27B 是 Qwen3.6-27B，不能替代缺少的 Qwen3.8-27B。
+
+## 模型优先级建议（部署前记录）
+
+结合官方 benchmark、资源与项目范围，当前建议先验证 Qwen3.6-35B-A3B，再以 Qwen3.8-27B 作为第二主实验模型，Flash-Next 作为补充能力参照。详见 [MODEL_PRIORITY.md](docs/MODEL_PRIORITY.md)。这是部署/实验投入顺序，不是已实测的本机性能排名；Flash 的旧高内存配置也不是它的最低资源需求。本轮未启动、切换或下载模型，Flash 继续保持停止。
+
+## Spark 专用 35B MoE 调研（部署前记录）
+
+已找到 vLLM 官方 GB10 recipe、NVIDIA NVFP4 playbook，以及 agenticmarc、kelnei、MiaAI 等社区部署方案，记录于 [SPARK_QWEN36_OPTIONS.md](docs/SPARK_QWEN36_OPTIONS.md)。建议优先验证 NVIDIA ModelOpt NVFP4＋官方 vLLM 配置，社区 B12X 等路线作为后续对照。已核对视觉入口、默认模型及 benchmark 口径；公开文本速度不作为本机导航结果。本轮仅调研和文档更新，没有下载或启动模型，Flash 保持停止；35B GPU 验证仍待执行。
+
+## 35B 单 agent 服务部署
+
+NVIDIA NVFP4 三个权重分片及配置与官方 revision 1355db6a052410cfd62085d94b58866fd0f2c3c5 校验一致。最终服务 csci5551-qwen36 使用独立 Docker 容器，vLLM 0.28.0 / PyTorch 2.13 / CUDA 13 / FlashInfer 0.6.17，Marlin＋MTP3，固定 4 GiB FP8 KV、262144 上下文、单并发。引擎报告 KV 可容纳 336228 token，启动最低主机可用内存 74.16 GiB。Makefile、启动默认值和当前 task_server 已切到 qwen36_35b；Flash 保持停止。
+
+基础验收 4 项通过：目标选择 JSON、思考推理、真实 Webots 图像分类/框格式、工具调用，见 results/model_validation/20261107T051918Z。首次宽泛图像探针返回 bbox_2d，保留为输出契约失败；明确 JSON 模板后通过。10 项项目测试仍通过。261888-token 输入实际完成并正确召回中间键值，耗时 159.10 秒，见 results/model_validation/20261107T051923Z；这是合成容量探针，不是通用长上下文能力 benchmark。
+
+首次宿主环境预热发生 OOM；第二次由内存保护停止，随后发现宿主 vllm028 环境混用 PyTorch 2.11 与要求 2.13 的 vLLM wheel。隔离镜像已解决该组件混用，且避免了单独降级 FlashInfer Python 与 cubin 不一致的问题。过程证据保存在 .runtime/qwen36_deployment/。详见 [部署说明](docs/QWEN36_SPARK_DEPLOYMENT.md)。
+
+最终检查：两次预热后的短文本请求各输出 512 token，端到端吞吐 86.33 / 79.37 token/s，首 token 0.170 / 0.177 秒；项目真实 ModelClient 的 approach＋bbox 契约通过。GPU 进程快照 29106 MiB（28.42 GiB），主机可用约 73.49 GiB；服务零重启、Flash 停止。证据见 results/model_validation/serving_measurement/。这是服务验收，35B 的完整物理导航 pilot 尚未执行。
+
+## 两人协作 API 与 venv
+
+用户确认组员已能通过 Tailscale 连接 Spark。已部署独立 Nginx 网关 csci5551-qwen-api，仅监听 100.100.1.71:8012，转发到现有 35B 后端；为 owner/teammate 分别生成凭据，不扩大推理并发或 KV。工作区 .venv、直接依赖和锁定文件、VS Code 解释器配置、文本/图像/SSE 客户端及客户端包已完成，见 [TEAM_API.md](docs/TEAM_API.md)。
+
+Flash 两个容器和旧 qwen-lan-api 已停止且 restart=no，旧 Tailscale Serve HTTPS 转发已清除。没有发现额外 Flash systemd 单元；旧 vllm.service 实际是 35B FP8，原已 inactive/disabled，未误停其他项目服务。
+
+实际验证：两份 key 的模型发现和同时提交的生成请求通过；无 key、错误 key、大小写变化被拒绝，后台管理接口不暴露；组员 key 的图像 SSE 通过。项目 ModelClient 通过鉴权入口返回合法 approach/bbox；venv 与 Humble 容器各 15 项测试通过，pip check 通过。证据在 results/team_api/，不把 Spark 访问自身 Tailscale IP 的测试当作组员电脑的入站 ACL 测试。已将连接确认命令交给组员使用说明，未自动发送凭据。
+
+## 2026-11-07 交付前试运行
+
+按组员收包流程，在隔离目录从 ZIP 创建全新 venv 并安装锁定依赖，模型发现与真实文本/中文 SSE/思考/图像/工具调用通过。受控故障注入复现并修复了三处客户端问题：提前 EOF 被当作成功、读取首事件前取消未关闭响应、未填写的环境变量触发 AttributeError。已补充明确错误退出、参数校验和流内错误处理。
+
+修复后再次验证实际取消及后续请求，工作区 28 项、独立包内 13 项、Humble 中原有 15 项均通过。已增加可重复打包入口和 MANIFEST.json，更新 qwen-client.zip，凭据未改动且未进入包。当前模型/网关运行，Flash 和旧代理继续停止。完整记录见 [CLIENT_HANDOFF_CHECK.md](docs/CLIENT_HANDOFF_CHECK.md)，原始证据在 results/team_api/handoff_20261107/。组员电脑的入站 ACL、Windows/macOS 执行和正式导航 pilot 不属于本次已验证结果。
+
+## 2026-11-07 本地仿真图像与 topic 实测
+
+实际检查当前 Layout B、ROS_DOMAIN_ID=55。发现导航栈遗留此前心跳中断状态：bt_navigator 为 inactive，生命周期管理服务未及时返回。复用现有 Webots 进程，重启课程 ROS 容器并执行 resume 后，controller_server、planner_server、bt_navigator 均为 active，导航生命周期管理服务返回 success=true。机器人保持停止；本轮没有新增业务逻辑。
+
+恢复后的 12 秒固定窗口采样结果：RGB topic 收到 8 帧、深度 26 帧、LaserScan 143 条、clock/odom/动态 TF 各 430 条；地图和静态 TF 使用发布器的 RELIABLE＋TRANSIENT_LOCAL QoS 后各收到锁存消息。地图为 220×284，共 62480 个栅格；局部和全局 costmap 均持续更新。静态 topic 不持续刷新属于预期，空闲时 cmd_vel 和 plan 没有新消息也属于预期。
+
+RGB 为 640×480 rgb8，每帧 921600 字节，像素范围 41–217，已实际查看画面（当前正对电视）。深度为 640×480 32FC1，每帧 1228800 字节，有限像素占 95.62%，有限距离约 0.47–4.43 m。/observe 两次返回 ready=true，observation_id 从 730 增至 734，RGB/深度时间戳同步推进 0.64 秒。
+
+保留现象：RGB 原始 topic 的订阅接收率偏低，单独 ros2 topic hz 约 1.6 Hz，同时采样多个 topic 时约 0.76 Hz，未达到相机设定的仿真时间 6.25 Hz；本轮没有定位其根因或调整传输配置。观察服务可返回完整的新帧，因此不把该现象误报为相机无图像，也不声称原始图像传输已经正常满帧。后续需要高帧率 topic 消费时再处理。
+
+当前画面：[rgb.png](results/simulation_check/20261107/rgb.png)；固定窗口数据：[topics.json](results/simulation_check/20261107/topics.json)。同目录保留恢复前后日志。初次诊断的计数在服务采样期间继续更新，已注明统计窗口局限，频率以 topics.json 为准。本轮仅检查传感器和运行状态，没有执行正式导航 pilot。
+
+## 2026-11-07 工作区与 ROS 接口结构文档
+
+已按用户要求扩展 [structure.md](structure.md)，同时包含文件树、节点与源码映射、数据流、主要 topic 的消息类型/发布订阅关系/QoS、TF 坐标树、service/action 和模型 HTTP 入口。发布订阅关系已对照实际 ROS 图核对，特别注明相机由任务通过 /observe 取帧、/plan 主要用于展示、静态 topic 锁存以及空闲控制 topic 无消息的含义。本轮仅修改文档。
+
+## 2026-11-07 项目源码与文档交接包
+
+此前 qwen-client.zip 仅用于 API 客户端，不含 structure.md、PROGRESS.md 等项目文档。已另行准备 csci5551-room-memory-project.zip，包含当前源码、结构与 ROS 接口说明、进度、项目思想、AGENTS、README、docs/、地图、语义记忆、实验定义及 proposal。凭据继续单独交付，环境产物、模型权重和原始运行结果留在 Spark。交接说明见 [PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)。本轮未修改运行逻辑，也未自动向组员发送文件。
+
+## 2026-11-07 集中交接目录
+
+按用户要求将交接材料集中到 `/mnt/glinet/spark/Project/CSCI5551/`：当前项目源码与文档 ZIP、API 客户端 ZIP、已解压源码目录、交接 README，以及单独的组员凭据文件。源码包已包含本轮更新后的 structure.md、PROGRESS.md 和交接说明；凭据位于独立 credentials/ 目录，不嵌入源码或 ZIP。复制前目标目录为空，本轮不修改模型或仿真服务。
+
+## 2026-11-07 开机服务与 GL.iNet LAN 地址修正
+
+根据用户说明，将访问路径修正为组员经 GL.iNet 的 Tailscale 子网路由访问 Spark LAN IP。网关已从 100.100.1.71:8012 改到 192.168.8.140:8012；移除了启动脚本对 Spark Tailscale CLI 和 100.64/10 地址的依赖。配置、允许的远程 endpoint、客户端样例及两位成员凭据文件中的 base URL 已更新，API key 保持原值。
+
+已安装并 enable 用户级 csci5551-qwen36.service，用户 Linger=yes；模型容器 restart=no，由 systemd 启动、停止和自动重试。已有 make model-start/model-stop/model-status 转交给该单元，首次容器创建可使用 --direct。
+
+当前实际阻塞：运行内核为 7.0.0-1025-nvidia，modinfo 找不到 nvidia，nvidia-smi 失败；GPU 模块只安装在 6.17.0-1029-nvidia 下。服务已启用但无法加载模型，正确鉴权的 LAN 请求返回 502。sudo 需要密码，未安装驱动或重启整机。本轮不能声称推理恢复，也未做新的生成性能验证。
+
+验证：systemd 单元语法通过、is-enabled=enabled、Docker 已 enable、用户 Linger=yes；28 项现有测试通过。新 LAN 监听已生效，无 key 返回 401，两份有效 key 均因后端不可用返回 502，证据见 results/team_api/lan_service_20261107/status.json。
+
+交接同步受另一项重启状态影响：/mnt/glinet 当前未挂载，系统中未找到对应 fstab 或 mount 单元，原共享路径不可见。新版两个 ZIP 和已更新地址的组员凭据已在本地 .runtime/team_api/ 准备好；没有把文件写入未挂载的本地目录冒充共享盘同步。共享目录待挂载恢复后更新。
+
+驱动修复进一步检查：官方 Ubuntu 软件源提供 linux-modules-nvidia-580-open-7.0.0-1025-nvidia；与 HWE 模块元包、nvidia-driver-580-open 一起模拟安装可解。计划会更新 15 个包、新装 2 个包，并移除旧 6.17 GPU 模块，将驱动更新到 580.178.04。具体原因、变更范围及需要管理员执行的步骤见 [GPU_DRIVER_RECOVERY.md](docs/GPU_DRIVER_RECOVERY.md)。目前只完成查询和模拟，没有实际安装驱动或重启。
+
+## 2026-11-07 驱动恢复后的真实推理复测
+
+用户完成修复并反馈服务运行后，实际检查确认内核仍为 7.0.0-1025-nvidia，匹配的 nvidia.ko 已存在，nvidia-smi 正常识别 GB10 / 580.178.04。Qwen 服务自 Chicago 20:02:36 起 active/running，enabled、Linger=yes、NRestarts=0；模型容器 OOMKilled=false。GPU 进程快照为 28876 MiB，systemd status 中的约 33 MiB 属于 docker attach 进程，不能用作模型占用。
+
+本机 /health 和 /v1/models 均返回 200，上下文仍为 262144。运行现有 scripts/check_model_service.py，JSON 目标选择、带思考的路径推理、保存的 Webots 图像分类/框格式、工具调用四项通过；证据见 results/model_validation/20261108T023252Z/summary.json（目录使用 UTC，用户日期为 11 月 7 日）。本轮没有重复近 256K 容量探针。
+
+从 Spark 访问 192.168.8.140:8012，两份成员凭据均完成模型发现及文字生成。组员凭据的图像 SSE 正常结束；首个宽泛提示返回泛化标签和 Markdown 数组，未满足所要求的对象格式，保留原响应。随后沿用已有明确类别及 JSON 模板，正确返回 television 和 bbox=[129,0,781,1000]。这验证保存图像的分类与输出格式，不替代实时仿真或导航 pilot。证据见 results/team_api/recovery_20261107/api.json、system.json、model.log。
+
+已更新当前状态说明与模型库存，并刷新本地项目源码 ZIP；文档相对链接、JSON 和 diff 检查通过。未修改业务代码、模型参数或凭据。Flash 继续停止；课程 ROS 容器仍未启动；/mnt/glinet 仍未挂载，交接材料尚未同步到共享目录。组员电脑经 GL.iNet 的实际入站链路仍需从对方设备确认。

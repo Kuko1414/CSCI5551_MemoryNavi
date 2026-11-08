@@ -26,7 +26,8 @@ def owned_container(allow_missing=False):
 
 def container_command(args,detach=False):
     owned_container()
-    cmd=['docker','exec']+(['-d'] if detach else [])+['-e',f'ROOM_MEMORY_HOST_ROOT={ROOT}',CONTAINER,'/usr/local/bin/room-memory-entrypoint']+args
+    forwarded=[item for key in ('QWEN_BASE_URL','QWEN_API_KEY') if key in os.environ for item in ('-e',key)]
+    cmd=['docker','exec']+(['-d'] if detach else [])+forwarded+['-e',f'ROOM_MEMORY_HOST_ROOT={ROOT}',CONTAINER,'/usr/local/bin/room-memory-entrypoint']+args
     return run(cmd)
 
 
@@ -86,7 +87,7 @@ def bridge(layout):
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['start','up','resume','switch','stop','build','status','shell','nav','agent'])
     p.add_argument('--layout',choices=['layout_a','layout_b'],default='layout_a')
-    p.add_argument('--profile',default='existing_flash');a=p.parse_args()
+    p.add_argument('--profile',default='qwen36_35b');a=p.parse_args()
     if a.command=='start':start(a.layout)
     elif a.command=='up':
         start(a.layout)

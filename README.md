@@ -6,6 +6,8 @@ CSCI5551 课程项目。核心思想见 [PROJECT_INTENT.md](PROJECT_INTENT.md)�
 
 已完成的物理检查、模型 smoke 和保留失败见 [VALIDATION.md](docs/VALIDATION.md)。若项目已经运行，先用 `make status` 查看状态，不必重复 bootstrap 或 up。
 
+两人协作入口已配置：经 GL.iNet 的 Tailscale 子网路由访问 Spark LAN API `http://192.168.8.140:8012/v1`，每人独立 key；工作区 `.venv` 运行客户端与 CPU 实验。组员从 [clients/README.md](clients/README.md) 开始，所有者的管理和凭据交付步骤见 [TEAM_API.md](docs/TEAM_API.md)。
+
 ## 当前运行方式
 
 宿主机运行 Webots R2025a；独立 Ubuntu 22.04 / ROS 2 Humble 容器运行控制、导航、记忆和实验脚本。默认 `ROS_DOMAIN_ID=55`、Webots 外部控制器端口 `1235`。已有 MemoryNavi 工作树与容器不作为运行时导入来源。
@@ -55,7 +57,9 @@ python3 scripts/qualify.py --layout layout_a --tag my_check
 
 ## 真实模型闭环
 
-默认 profile `existing_flash` 使用本机已存在的 `http://127.0.0.1:18300/v1`。允许的模型只有 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next；运行时校验基座白名单与服务身份标记。当前共享 Flash-Next 服务的缓存、量化与资源尚未按实验冻结，因此 `formal_ready=false`。
+默认 profile `qwen36_35b` 使用 `http://127.0.0.1:8011/v1`，以 `make model-start` 启动 Spark 优化的 NVFP4 服务：256K 上下文、单请求、固定 4 GiB FP8 KV。启动和验证说明见 [QWEN36_SPARK_DEPLOYMENT.md](docs/QWEN36_SPARK_DEPLOYMENT.md)。Flash 保持停止。允许的模型只有 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next；运行时校验基座白名单与服务身份标记。完整 pilot 尚未完成，所有 profile 保持 `formal_ready=false`。
+
+最新状态：2026-11-07 驱动恢复后，35B systemd 开机服务运行正常，本机模型验收及 192.168.8.140:8012 的成员 API 图文复测通过。课程 ROS 容器当前停止，Flash 继续停用。本地候选权重见 [MODEL_INVENTORY.md](docs/MODEL_INVENTORY.md)，服务管理见 [部署说明](docs/QWEN36_SPARK_DEPLOYMENT.md)。
 
 ```bash
 python3 scripts/inside.py python3 /project/evaluation/run_episode.py \
@@ -84,6 +88,15 @@ python3 scripts/inside.py python3 /project/evaluation/run_episode.py \
 | 独立 evaluator | 只读 `/evaluation/telemetry`，不向模型反馈答案 |
 
 完整接口与实验口径见 [RUNTIME_CONTRACT.md](docs/RUNTIME_CONTRACT.md)，实际目录见 [structure.md](structure.md)。
+
+在工作区查看实际 ROS topic 和相机消息，使用容器入口以继承 ROS 域 55：
+
+```bash
+python3 scripts/inside.py ros2 topic list
+python3 scripts/inside.py ros2 topic echo /camera/image_raw --qos-reliability best_effort --once --field width
+```
+
+相机实际 topic 为 `/camera/image_raw`，深度为 `/camera/depth`；相机和激光使用 BEST_EFFORT。地图和静态 TF 使用 RELIABLE＋TRANSIENT_LOCAL，晚加入的订阅者需使用相应 QoS 读取锁存数据。Webots 主视图默认关闭渲染并最小化，相机传感器仍提供 RGB 图像。导航空闲时 `/plan`、`/cmd_vel` 没有新消息不表示传感器故障。
 
 ## 验证与复现边界
 

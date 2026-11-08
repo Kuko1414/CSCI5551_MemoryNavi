@@ -20,12 +20,14 @@
 
 - 用户后续明确指示优先于项目文档；发现冲突时更新核心说明和进度，保留变更依据。不要将工程草案中的默认值写成用户已经确认的结论。
 - 先完成最小导航闭环，再增加记忆策略和实验功能；不复制 MemoryNavi 的完整历史框架。
-- 复用代码和地图时记录来源 commit、文件哈希、修改与许可证。原 MemoryNavi 工作树只作为参考，不在本项目任务中修改。
 - 保存原始 proposal；审查输出单独成文，不能在审查中替作者自动改写被审材料。
 - 不编造结果；mock、历史日志、单元测试和真实仿真分别记录。正式实验失败、重试和预算耗尽必须保留。
 - 不把密钥、模型权重、构建缓存和大量原始运行工件提交到源码仓库。
 - 用户现已明确授权执行计划，并要求不影响闭环和实验的报告细节不阻塞实现。当前以 [IMPLEMENTATION_SCOPE.md](docs/IMPLEMENTATION_SCOPE.md) 和真实进度为准；不要重新要求评审卡或一般实施许可。
-- 未来实验允许暂时暂停 `qwen38-flash` 并在结束时恢复；不要据此停止其他服务。云端收费调用尚未确定。
+- 用户现已授权选择并启动 Spark 优化的 Qwen3.6-35B-A3B，要求 256K 上下文、单 agent、适量 KV，优先速度与能力。服务配置见 configs/qwen36_spark.json；这是新的 35B 启动授权，不恢复 Flash。
+- 用户已明确网络路径为组员经 GL.iNet 的 Tailscale 子网路由访问 Spark LAN 地址。独立网关 csci5551-qwen-api 监听 192.168.8.140:8012，使用两份 Bearer key；本机后端为 127.0.0.1:8011。API 启动不依赖 Spark 的 Tailscale 客户端。客户端/CPU 实验使用工作区 .venv，ROS 和 GPU 使用各自容器。详细入口见 docs/TEAM_API.md；不要把 .env、tokens.json 或 credentials/ 内容加入 Git 或打印到日志。
+- Qwen 使用用户级 systemd 单元 csci5551-qwen36.service，已 enable，用户 Linger=yes；通过 systemctl --user 或 make model-start/model-stop/model-status 管理。原 Docker 自动重启已交由 systemd 管理。2026-11-07 驱动恢复后，内核 7.0.0-1025-nvidia 已加载匹配的 NVIDIA 580.178.04 模块，服务 active/running，实际图文与 LAN API 复测通过。
+- 禁止写入任何防御性，校验性，安全性代码。一些代码都已能跑通为基础，在项目未进入多轮实验验证之前不需要过渡修改妨碍进度的bug，不论是长程任务还是单次任务，只要能跑通且代码最小化即可进行报告
 
 ## 当前 ARS 审查状态
 
@@ -43,6 +45,8 @@ Phase 0 配置见 [审查准备](docs/reviews/2026-11-06-engineering/PHASE0_REVI
 
 构建：`python3 scripts/bootstrap.py`；启动：`make up LAYOUT=layout_a`；切图：`python3 scripts/project.py switch --layout layout_b`；测试：`make test`。命令在 README 中有完整说明。
 
-当前使用共享 Flash-Next 做开发 smoke，不把它当作正式双模型比较。两图 10 个几何目标、三策略接口及真实模型导航已验证，详见 VALIDATION。所有正式 profile 仍未冻结。
+此前使用共享 Flash-Next 做开发 smoke，不把它当作正式双模型比较；目前服务按用户指示已停用。两图 10 个几何目标、三策略接口及真实模型导航已验证，详见 VALIDATION。所有正式 profile 仍未冻结，最新可用权重见 MODEL_INVENTORY。
+
+目标模型为独立容器 csci5551-qwen36，默认 profile qwen36_35b，127.0.0.1:8011/v1，256K/单请求/4 GiB FP8 KV；由 csci5551-qwen36.service 开机启动，说明见 docs/QWEN36_SPARK_DEPLOYMENT.md。此前近 256K 请求通过；驱动修复并重启后，本机四项模型验收及两份成员凭据的 LAN API 已复测通过，完整导航 pilot 仍未执行。课程 ROS 容器当前停止，不能把保存图像的模型测试当作实时仿真。宿主旧 vllm028 虚拟环境存在 PyTorch 混用，不用于 GPU 服务。
 
 大模型常驻时重新创建 OpenGL 上下文可能失败，优先复用既有 Webots 进程切图。模型服务的 NVIDIA runtime 恢复与备份见 OPERATIONS，不重复停服处理已经修复的历史问题。不要把 .runtime 的私有配置备份或 results 的大规模原始工件加入源码提交。

@@ -1,15 +1,24 @@
 # 环境管理与恢复记录
 
+最新状态：Qwen3.6 systemd 开机服务已运行，本机后端地址为 127.0.0.1:8011，GL.iNet 路由入口为 192.168.8.140:8012。2026-11-07 已确认 7.0 内核的 NVIDIA 580.178.04 驱动正常，本机与 LAN API 真实推理复测通过。Flash 保持关闭，课程 ROS 容器当前停止。下文“模型服务恢复”是历史记录，当前操作见 [QWEN36_SPARK_DEPLOYMENT.md](QWEN36_SPARK_DEPLOYMENT.md)。
+
 ## 项目组件
 
 | 组件 | 所在位置 | 管理入口 |
 |---|---|---|
 | Webots R2025a | 宿主 Flatpak，外部控制器端口 1235 | `scripts/project.py up/stop/switch` |
 | ROS 2 Humble / Nav2 | `csci5551-room-memory` 专用容器，ROS 域 55 | `scripts/bootstrap.py`、`scripts/inside.py` |
-| 既有 Flash-Next | `qwen38-flash`，127.0.0.1:18300 | 保持既有服务；项目只调用本地 API |
-| 课程候选 35B/27B | 预留 127.0.0.1:8011 | 尚未部署/冻结 |
+| 既有 Flash-Next | `qwen38-flash`，原 127.0.0.1:18300 | 按用户指示保持停止 |
+| Qwen3.6-35B-A3B NVFP4 | `csci5551-qwen36.service` 管理同名容器，127.0.0.1:8011 | `systemctl --user` 或 `make model-start/model-stop/model-status` |
+| 小组远程 API | `csci5551-qwen-api`，192.168.8.140:8012 | `make api-start/api-stop/api-status`，见 [TEAM_API.md](TEAM_API.md) |
+| 客户端 / CPU 实验 | 工作区 `.venv` | `make venv`、`make api-check`、`make test-local` |
+| Qwen3.8-27B | 尚无本地权重 | 未部署 |
 
-默认模型服务仍是共享开发服务，因此不能将其 smoke 延迟当作正式性能基准。数据、日志和失败证据保存在当前工作区，不写入原 MemoryNavi 工作树。
+当前默认模型为专用单请求开发服务，正式 pilot 尚未完成，不能将功能探针延迟当作正式性能基准。数据、日志和失败证据保存在当前工作区，不写入原 MemoryNavi 工作树。
+
+已解除的驱动阻塞：此前内核 7.0.0-1025-nvidia 缺少匹配 GPU 模块，导致 nvidia-smi 和模型启动失败。用户修复并重启后，modinfo 已指向当前内核的 nvidia.ko，nvidia-smi 报告 580.178.04；服务与真实图文生成均恢复。原因与修复记录见 [GPU_DRIVER_RECOVERY.md](GPU_DRIVER_RECOVERY.md)。
+
+Flash 两个容器与旧 LAN 代理均已取消 Docker 自动重启，旧 Tailscale Serve 转发已清除。新 API 和模型分别管理；api-stop 只停止小组远程入口。两个客户端共用一份单请求模型，正式实验期间需协调独占时段。
 
 ## 显存与地图切换
 
@@ -21,7 +30,7 @@ python3 scripts/project.py switch --layout layout_b
 
 该入口让既有 Webots 进程加载另一个受限 world，并重启项目 ROS 容器，清除旧 TF、动作及回合状态；不会重建整个图形进程。控制器检查实际对象坐标与所选 scene 是否一致，错误绑定不会进入运动。
 
-如果首次图形启动资源不足，用户已允许在实验窗口暂停并恢复 `qwen38-flash`。先启动仿真再恢复模型，且必须检查 `/v1/models` 和实际推理，不能仅据 Docker 的 running 状态声称恢复。不得停止其他服务。
+此前首次图形启动使用过暂停 Flash 的方法；当前 Flash 已按用户要求保持停止，不执行旧的恢复流程。当前 35B 模型由独立入口管理；启动结果必须检查 `/v1/models` 和实际推理，不能只看 Docker running 状态。不得停止其他服务。
 
 ## 2026-11-06 模型服务恢复
 

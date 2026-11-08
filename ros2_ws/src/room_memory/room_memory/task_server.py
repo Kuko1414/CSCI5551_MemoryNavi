@@ -34,9 +34,10 @@ class TaskServer(Node):
     def __init__(self):
         super().__init__('task_server');self.root=Path(self.declare_parameter('project_root','/project').value)
         self.layout=self.declare_parameter('layout','layout_a').value
-        self.profile_name=self.declare_parameter('profile','existing_flash').value
+        self.profile_name=self.declare_parameter('profile','qwen36_35b').value
         profiles=json.loads((self.root/'configs/models.json').read_text());self.profile=profiles[self.profile_name]
         self.model=ModelClient(self.profile,json.loads((self.root/'configs/model_allowlist.json').read_text()))
+        self.profile=self.model.profile  # Record the resolved endpoint, never the API key.
         self.geom=Geometry(self.root/'assets/maps'/f'{self.layout}.geometry.json')
         self.source_manifest={str(p.relative_to(self.root)):hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in sorted(Path(__file__).resolve().parent.glob('*.py'))}

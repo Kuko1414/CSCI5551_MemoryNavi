@@ -1,5 +1,6 @@
 """Whitelist-enforced local VLM requests with retained usage and identity evidence."""
-import base64,json,re
+import base64,json,os,re
+from urllib.parse import urlsplit
 import requests
 
 SYSTEM='''You control an indoor mobile robot. Follow the user's navigation goal.
@@ -28,10 +29,18 @@ valid action instead of repeating a rejected ID. Never claim evaluation results.
 
 class ModelClient:
     def __init__(self,profile,allowlist):
-        self.profile=profile;self.session=requests.Session()
+        self.profile=dict(profile);self.session=requests.Session();self.session.trust_env=False
         if profile['base_model_id'] not in allowlist['allowed_base_models']:raise ValueError('model_not_allowed')
-        endpoint=profile['endpoint']
-        if not endpoint.startswith(('http://127.0.0.1:','http://localhost:')):raise ValueError('local_endpoint_required')
+        endpoint=(os.environ.get(profile.get('endpoint_env','')) or profile['endpoint']).rstrip('/')
+        parsed=urlsplit(endpoint)
+        local=parsed.scheme=='http' and parsed.hostname in ('127.0.0.1','localhost') and parsed.path=='/v1'
+        remote=endpoint in profile.get('allowed_remote_endpoints',[])
+        if parsed.username or parsed.password or parsed.query or parsed.fragment or not (local or remote):
+            raise ValueError('trusted_endpoint_required')
+        key=os.environ.get(profile.get('api_key_env',''),'')
+        if not local and not key:raise ValueError('remote_api_key_required')
+        if not local:self.session.headers['Authorization']='Bearer '+key
+        self.profile['endpoint']=endpoint
         self.identity=None
 
     def verify(self):

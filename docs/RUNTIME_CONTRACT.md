@@ -34,6 +34,8 @@ bbox 公共接口明确使用 0–1000 整数归一化坐标，统一转换成 0
 
 单个 task_server 同时只接受一个任务。动作采用 `navigate`、`explore`、`approach`、`look`、`retrieve_more`、`stop`；未知动作、无权限 ID 和无效目标均拒绝，最多一次决策修复。
 
+两人协作 API 的推理并发仍为 1。ModelClient 默认使用本机 8011，也允许配置中明确列出的 192.168.8.140:8012 LAN 入口，组员经 GL.iNet 的 Tailscale 子网路由访问；远程请求必须提供 API key，记录实际 endpoint，但不把 key 放入 profile/事件日志。远程请求墙钟包括网络和排队，正式计时须协调独占。连接与 venv 说明见 [TEAM_API.md](TEAM_API.md)。
+
 导航经标准 NavigateToPose，先等待生命周期 active。结束或取消会撤销活动目标、发零速并关闭 simulator motion latch。控制器另有 0.5 s 指令超时。模型推理时机器人保持停止；收到取消后的模型回复不得触发新运动。
 
 每次 episode：停止旧任务 → teleport/resetPhysics → 增加 episode ID → 等待新传感器 → 清除两级 costmap → 开始新任务。仿真时钟不因单次 episode 复位而回跳；世界切换则重启项目栈。路径长度和碰撞计数忽略复位的前两个物理步，避免把 teleport 算作移动。
