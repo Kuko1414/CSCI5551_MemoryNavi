@@ -2,6 +2,15 @@
 
 CSCI5551 课程项目。核心思想见 [PROJECT_INTENT.md](PROJECT_INTENT.md)，真实状态见 [PROGRESS.md](PROGRESS.md)。
 
+源码仓库：[Kuko1414/CSCI5551_MemoryNavi](https://github.com/Kuko1414/CSCI5551_MemoryNavi)（私有，主分支 main）。第一阶段按两人分工实施：
+
+| 负责人 | 开发计划 | 完成标准 |
+|---|---|---|
+| 组员 | [Plan A：MCP／AI tools／Qwen agent](docs/plans/MCP_AI_PLAN.md) | 十个 MCP 封装、六个模型工具、原生调用循环、实际 ROS 接入与远程客户端证据 |
+| 本方 | [Plan B：ROS 2／仿真基础设施](docs/plans/ROS2_SIM_PLAN.md) | 同步传感器、参数、五个任务服务、几何／Nav2 执行、真实运动与停止证据 |
+
+双方统一遵循 [共同接口契约 v1](docs/plans/INTERFACE_CONTRACT.md)。其中 `/agent/*` 和 MCP `9015` 是待实现接口；下文仍描述当前已实现的直接 ROS 原型。计划文档已交付不表示基础设施已验收。
+
 本工作区提供可运行的 Webots → ROS 2 / Nav2 → JSON 记忆 → 本地 VLM → 实际导航 → 独立评分链路。当前属于开发验证阶段；两模型正式配置、共享预算和 120 次主实验尚未完成冻结。
 
 已完成的物理检查、模型 smoke 和保留失败见 [VALIDATION.md](docs/VALIDATION.md)。若项目已经运行，先用 `make status` 查看状态，不必重复 bootstrap 或 up。

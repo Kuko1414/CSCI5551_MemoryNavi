@@ -1,5 +1,7 @@
 # 项目源码与文档交接
 
+2026-11-07 已建立私有源码仓库 [Kuko1414/CSCI5551_MemoryNavi](https://github.com/Kuko1414/CSCI5551_MemoryNavi)。后续协作以仓库 main 和各自功能分支为准，ZIP 是历史交接快照。组员开始开发前阅读 [MCP／AI 计划](plans/MCP_AI_PLAN.md) 与 [共同接口契约](plans/INTERFACE_CONTRACT.md)；本方任务见 [ROS／仿真计划](plans/ROS2_SIM_PLAN.md)。
+
 两种包用途不同：
 
 | 文件 | 用途 | 内容 |
@@ -28,4 +30,4 @@
 
 包中不附带 `.env`、私有运行目录、模型权重、现成 venv、Docker 镜像或原始运行结果。PROGRESS 中指向历史 results 的链接对应 Spark 上的证据文件。完整 ROS/Webots 仿真仍依赖已验证的基础镜像和环境，参见 [README.md](../README.md)；仅使用 Qwen API 不需要在组员电脑部署这些组件。
 
-项目包保存生成时的当前工作区内容，包含尚未提交的源码与文档更新；不是完整磁盘或 Git 历史备份。
+历史项目包保存生成时的工作区内容，当时包含尚未提交的源码与文档；目前源码基线已提交到 GitHub。ZIP 尚未随本轮计划重新生成，不是最新 Git 历史的替代品。

@@ -52,6 +52,7 @@ SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到�
 - 云端先保留接口，服务、身份和预算以后确定；当前不安排收费调用。
 - 当前模型部署按用户新要求采用 Spark 优化方案，支持 262,144 token 上下文，面向单 agent、单请求实验；速度与任务能力优先，不为多人并发预留大量 KV。具体缓存配额和内核由本机验证确定，Flash 保持停止。
 - 项目由两人协作：Spark 集中运行 Qwen，并作为 systemd 服务开机启动。组员经 GL.iNet 的 Tailscale 子网路由访问 Spark 的 192.168.8.140:8012 API，使用各自凭据及工作区 venv；API 不依赖 Spark 自身的 Tailscale 地址。共享访问保持模型单请求配置，正式计时实验约定独占时段，并记录实际 endpoint、网络与排队开销。
+- 2026-11-07 用户确认 MCP 进入导航主链路，采用 robotmcp/ros-mcp-server 和 Qwen 原生 tool_calls；组员电脑运行完整 agent，Spark 保留 ROS、传感器与几何执行。组员负责 MCP／AI tools，本方负责 ROS 2／仿真；具体分工与待实现接口见 [共同契约](docs/plans/INTERFACE_CONTRACT.md)。这一工程调整不改变三策略研究问题。
 
 ## 6. 模型白名单：用户硬约束
 

@@ -2,6 +2,8 @@
 
 入口：[PROJECT_INTENT.md](PROJECT_INTENT.md) 解释研究思想，[PROGRESS.md](PROGRESS.md) 记录真实进度，[README.md](README.md) 提供运行命令。当前工程契约见 [RUNTIME_CONTRACT.md](docs/RUNTIME_CONTRACT.md)。
 
+第一阶段待实施边界：组员负责 [MCP／AI tools／agent](docs/plans/MCP_AI_PLAN.md)，本方负责 [ROS 2／仿真](docs/plans/ROS2_SIM_PLAN.md)，共同名称见 [接口契约](docs/plans/INTERFACE_CONTRACT.md)。下方节点与接口表仍仅列已有原型；规划中的 agent/、mcp_server/、agent_executor 和 `/agent/*` 尚未创建。
+
 本文同时列出文件结构和实际 ROS 接口。接口名称、消息类型及主要发布／订阅关系已在 2026-11-07 对照源码与运行中的 ROS 图核对；临时查看工具会增加订阅者，运行频率以实际采样为准。
 
 ## 文件结构
@@ -59,6 +61,7 @@ CSCI5551_MemoryNavi/
 ├── configs/                             模型、白名单、Nav2、DDS 与环境版本
 ├── tests/                               必要的纯逻辑边界验证
 ├── docs/
+│   ├── plans/                          两份协作计划及共同接口契约（待实施）
 │   ├── ENGINEERING_PLAN.md              送审版本参考
 │   ├── IMPLEMENTATION_SCOPE.md          用户授权下的实现优先级
 │   ├── RUNTIME_CONTRACT.md              当前接口、时序、预算和评分定义
