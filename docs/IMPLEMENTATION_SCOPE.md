@@ -4,13 +4,16 @@
 
 本轮优先落实可运行环境和真实闭环，不再为审查标签、书目年份、缩略语或评审路线图格式增加前置工作。历史评审文件保留原样，下面是工程落实规则，不伪造逐项作者裁决。
 
-2026-11-07 新的优先顺序：先按 [Plan A：组员 MCP／AI](plans/MCP_AI_PLAN.md) 与 [Plan B：本方 ROS／仿真](plans/ROS2_SIM_PLAN.md) 完成第一阶段基础设施；共同名称和验收标准以 [接口契约 v1](plans/INTERFACE_CONTRACT.md) 为准，再进入完整 pilot。用户已确认原生 tool_calls、MCP 主链路及组员电脑运行 agent。本次只交付分工计划，新 `/agent/*` 服务尚未实施。
+2026-11-08 用户进一步收敛分工并要求实施：本方负责同尺寸压缩RGB／毫米depth、拍摄CameraInfo／TF、相对目标controller、停止与APF，队友负责start_task和AI工具编排。新接口见 [共同契约 v2](plans/INTERFACE_CONTRACT.md)。旧五个 /agent/* 服务没有实施，现已替换。必要的停止／APF实现已获得本轮明确授权。
+
+本阶段先验收真实传感器、相对运动、全周退避、急停和雷达中断；AI工具循环、三策略完整导航与正式pilot后续继续。
 
 ## 当前必要实现
 
 - 独立 Ubuntu 22.04 / Humble 容器，宿主 Webots R2025a，独立 ROS 域 55 与外部控制器端口 1235。
 - 三个 ROS 包：interfaces、room_memory、bringup。节点职责仍分开，暂不为六个逻辑模块各建一个包。
-- Layout A 三房间；Layout B 根据原 apartment 的房间地板边界裁剪，门洞加宽、家具简化。机器人沿用原 RoboMaster 的轮径/轮轴位置，使用简化可碰撞模型与非横移控制；不宣称与原实机动力学等价。
+- 当前默认采用用户指定的官方 Webots R2025a complete_apartment，完整环境、家具与门洞保留；只增加本项目机器人和接入配置。Nav2占据图从展开后的实际碰撞几何导出。简化Layout A/B仅保留历史回归，原世界不再作为当前默认运行图。
+- 官方地图先完成底层接入与实际运动／APF复测；官方地图的语义快照、评分任务和正式实验矩阵尚待重新定义，不能直接套用旧地图答案。
 - 当前 RGB、配准深度、激光、真值 odom/TF、停止、复位和 Nav2 物理导航。
 - 按房间的只读 JSON 记忆，三策略过滤，公共几何观察点，当前图像 bbox 接地，以及独立评分。
 - 本地模型只使用白名单。历史 Flash-Next 已验证过端到端原型，目前按用户指示停用；新 MCP 链路使用已部署 Qwen3.6-35B-A3B，开发 smoke 不当作正式模型比较。

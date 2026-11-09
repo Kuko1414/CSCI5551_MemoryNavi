@@ -1,6 +1,6 @@
 # 项目思想：Selective Room Memory for Low-Cost Indoor Robot Navigation
 
-最后更新：2026-11-06（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
+最后更新：2026-11-08（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
 
 ## 1. 一句话目标
 
@@ -43,6 +43,7 @@ SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到�
 
 - 课程：CSCI5551 研究生项目；保留根目录 proposal，不覆盖原始 PDF。
 - ROS 2 为核心，Webots 为仿真器；机器人运行环境为 Ubuntu 22.04 容器，现有 Spark 宿主机不要求降级。
+- 2026-11-08 用户明确改用官方 Webots R2025a `complete_apartment`，保留完整房间、家具和门洞几何。简化 layout_a/layout_b 只保留历史开发与回归用途；不能用其验收代替官方地图结果。
 - 主实验输入为“JSON 历史记忆＋当前相机图像”；历史证据图片保留，但不默认输入模型。
 - 使用已知几何地图和仿真真值定位；自动语义建图、SLAM、操作抓取、实机部署不属于核心必做范围。
 - 任务为跨房间单目标导航，包含直接目标、同义词和适量对象消歧；间接意图不是主任务。
@@ -53,6 +54,9 @@ SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到�
 - 当前模型部署按用户新要求采用 Spark 优化方案，支持 262,144 token 上下文，面向单 agent、单请求实验；速度与任务能力优先，不为多人并发预留大量 KV。具体缓存配额和内核由本机验证确定，Flash 保持停止。
 - 项目由两人协作：Spark 集中运行 Qwen，并作为 systemd 服务开机启动。组员经 GL.iNet 的 Tailscale 子网路由访问 Spark 的 192.168.8.140:8012 API，使用各自凭据及工作区 venv；API 不依赖 Spark 自身的 Tailscale 地址。共享访问保持模型单请求配置，正式计时实验约定独占时段，并记录实际 endpoint、网络与排队开销。
 - 2026-11-07 用户确认 MCP 进入导航主链路，采用 robotmcp/ros-mcp-server 和 Qwen 原生 tool_calls；组员电脑运行完整 agent，Spark 保留 ROS、传感器与几何执行。组员负责 MCP／AI tools，本方负责 ROS 2／仿真；具体分工与待实现接口见 [共同契约](docs/plans/INTERFACE_CONTRACT.md)。这一工程调整不改变三策略研究问题。
+
+2026-11-08 底层实施授权：本方提供同尺寸压缩 RGB／毫米深度、拍摄时 CameraInfo／位姿／TF、相对目标 controller 和统一 APF 速度出口；队友负责 start_task、prompt／skill／tools 及 AI 工具编排。APF 按 0.24 m 圆形轮廓计算净空，低于 0.30 m 触发、达到 0.40 m 后允许新动作；主动急停保持零速。本轮安全底层授权替代此前冲突的代码限制。
+
 
 ## 6. 模型白名单：用户硬约束
 

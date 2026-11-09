@@ -1,6 +1,6 @@
 """Blocking task-facing adapters; ROS callbacks run on a dedicated executor."""
 from __future__ import annotations
-import math,threading,time
+import json,math,threading,time
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import MultiThreadedExecutor
@@ -9,7 +9,9 @@ from rclpy.parameter import Parameter
 from nav2_msgs.action import NavigateToPose
 from nav2_msgs.srv import ClearEntireCostmap
 from lifecycle_msgs.srv import GetState
-from std_srvs.srv import SetBool
+from std_srvs.srv import SetBool,Trigger
+from std_msgs.msg import String
+from rclpy.qos import QoSProfile,DurabilityPolicy
 from geometry_msgs.msg import Twist
 from room_memory_interfaces.srv import Observation,ResetEpisode,QueryMemory
 
@@ -27,9 +29,13 @@ class RosClient(Node):
         super().__init__(name,parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.obs=self.create_client(Observation,'/observe');self.reset_srv=self.create_client(ResetEpisode,'/reset_episode')
         self.memory=self.create_client(QueryMemory,'/query_memory');self.motion=self.create_client(SetBool,'/set_motion_enabled')
+        self.stop_srv=self.create_client(SetBool,'/robot/stop')
+        self.prepare_srv=self.create_client(Trigger,'/robot/prepare_motion')
+        self.safety={}
+        self.create_subscription(String,'/safety/state',self.on_safety,QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.nav=ActionClient(self,NavigateToPose,'/navigate_to_pose');self.active_nav=None
         self.nav_state=self.create_client(GetState,'/bt_navigator/get_state')
-        self.zero=self.create_publisher(Twist,'/cmd_vel',10)
+        self.zero=self.create_publisher(Twist,'/cmd_vel_nominal',10)
         self._runner_executor=MultiThreadedExecutor(num_threads=2);self._runner_executor.add_node(self)
         self.thread=threading.Thread(target=self._runner_executor.spin,daemon=True);self.thread.start()
 
@@ -50,9 +56,11 @@ class RosClient(Node):
         result=self.service(self.motion,req,3.)
         if not result.success:raise RuntimeError('motion_gate_failed')
 
-    def stop(self):
+    def on_safety(self,msg):self.safety=json.loads(msg.data)
+
+    def stop(self,emergency=False):
         self.zero.publish(Twist())
-        self.set_motion(False)
+        self.service(self.stop_srv,SetBool.Request(data=emergency),3.)
         if self.active_nav is not None:
             handle=self.active_nav;self.active_nav=None
             self.wait(handle.cancel_goal_async(),3.)
@@ -97,7 +105,8 @@ class RosClient(Node):
         if not self.nav.wait_for_server(timeout_sec=20.):raise TimeoutError('nav2_unavailable')
         goal=NavigateToPose.Goal();goal.pose.header.frame_id='map';goal.pose.header.stamp=self.get_clock().now().to_msg()
         goal.pose.pose.position.x=float(pose[0]);goal.pose.pose.position.y=float(pose[1]);goal.pose.pose.orientation.z=math.sin(pose[2]/2);goal.pose.pose.orientation.w=math.cos(pose[2]/2)
-        self.set_motion(True)
+        admission=self.service(self.prepare_srv,Trigger.Request(),5.,cancelled)
+        if not admission.success:raise RuntimeError('motion_unavailable:'+admission.message)
         try:
             handle=self.wait(self.nav.send_goal_async(goal),5.,cancelled)
             if not handle.accepted:raise RuntimeError('nav_goal_rejected')
@@ -106,7 +115,8 @@ class RosClient(Node):
             return dict(status=result.status,arrived=result.status==4)
         finally:
             self.stop()
-            self.await_stationary(self.get_clock().now().nanoseconds)
+            if not self.safety.get('recovering',False):
+                self.await_stationary(self.get_clock().now().nanoseconds)
 
     def close(self):
         self._runner_executor.shutdown(timeout_sec=3.);self.thread.join(timeout=3.);self.destroy_node()

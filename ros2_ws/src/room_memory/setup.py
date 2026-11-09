@@ -8,6 +8,8 @@ setup(name='room_memory', version='0.1.0', packages=['room_memory'],
       description='Selective room memory course prototype', license='Apache-2.0',
       entry_points={'console_scripts':[
           'sim_bridge = room_memory.sim_bridge:main',
+          'apf_controller = room_memory.apf_controller:main',
+          'relative_motion_controller = room_memory.relative_motion_controller:main',
           'memory_server = room_memory.memory_server:main',
           'task_server = room_memory.task_server:main',
           'navigate = room_memory.cli:main']})

@@ -45,3 +45,14 @@ python3 scripts/project.py switch --layout layout_b
 - 私有完整配置备份和恢复收据在 `.runtime/qwen_flash_recovery/`，不进入 Git；不在文档中复制完整环境变量。
 
 主机 CDI 清单仍有陈旧路径。管理员后续可按 [NVIDIA 官方 CDI 文档](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html) 刷新；本项目不自动索取密码、不创建伪造的旧版库文件，也不改写既有模型权重或服务启动参数。
+
+
+## 2026-11-08 Webots Flatpak GLX 恢复
+
+宿主NVIDIA驱动已是580.178.04，但Flatpak只安装了580.173.02图形扩展，Webots新建GLX上下文失败。本轮只安装用户级匹配运行库，没有改宿主驱动，也没有为此停止模型：
+
+```bash
+flatpak install --user --noninteractive -y flathub org.freedesktop.Platform.GL.nvidia-580-178-04//1.4
+```
+
+安装commit为85f323e0955a43d3a2d4cb1d3dba40cfc87c3647498be8ca25e1f28afcaee9e4，随后Webots真实图像及运动验收通过。测试期间始终复用同一Webots进程，只重启课程ROS容器。生产启动使用make robot-up；--test-obstacles仅启用验收夹具，测试完切回普通resume --robot-only。

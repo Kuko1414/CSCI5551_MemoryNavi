@@ -5,6 +5,7 @@ find_package(rosidl_default_generators REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/RelativeGoal.msg"
   "srv/Observation.srv" "srv/ResetEpisode.srv" "srv/QueryMemory.srv" "srv/LoadWorld.srv"
   "action/RunNavigationTask.action"
   DEPENDENCIES geometry_msgs sensor_msgs)

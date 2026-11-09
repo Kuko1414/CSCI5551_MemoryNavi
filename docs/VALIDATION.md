@@ -2,6 +2,35 @@
 
 验证对象：可运行课程原型。以下记录不是两模型正式性能比较。
 
+## 2026-11-08 官方 complete_apartment
+
+当前默认地图已切为官方R2025a完整公寓，环境保真测试验证Viewpoint之后的官方环境节点未改写。只附加当前机器人和必要运行配置；原文件、来源哈希与运行副本均保留。
+
+[真实报告](../results/complete_apartment/qualification_v1/report.json) **3/3通过、零接触**：压缩图像与帧信息、0.4m前进及±60°转向、原有家具附近APF／主动急停。[状态读回](../results/complete_apartment/qualification_v1/readback.json)确认实际layout为complete_apartment，Nav2地图与780个碰撞轮廓导出的栅格一致。[相机画面](../results/complete_apartment/qualification_v1/rgb.jpg)来自完整公寓。
+
+官方地图专项测试与原回归共本地40项通过，ROS容器29项通过。地图导出首次遇到内部PROTO的getId限制，已改为递归组合变换；原日志位于results/complete_apartment/initial。官方语义记忆、评分任务和跨房间完整导航尚未验证；默认门状态保持官方配置，当前APF净空参数未为门洞放宽。
+
+## 2026-11-08 新 ROS 底层
+
+[最终实测报告](../results/infrastructure/20261108_live_v3/report.json) **9/9通过**；[汇总与源码指纹](../results/infrastructure/20261108_live_v3/summary.json)记录整轮零接触。场景是实际Layout A，动态障碍通过显式测试控制器插入可碰撞Webots Solid；雷达中断是暂停真实发布。
+
+| 验收 | 结果 |
+|---|---|
+| 压缩RGB／depth／元数据 | 640×480、时间配对；毫米PNG最大误差约0.50mm；cmd_vel唯一发布者为apf_controller |
+| 三个相对目标 | 前进、60°转向、组合目标均完成并停稳；最大位置误差0.1176m、航向误差0.0868rad |
+| 前方突现障碍 | 正常导航中断，拒绝新动作，反向退离到释放净空，旧正常速度未覆盖APF |
+| 前后夹障 | 只作允许的有限退避，最终blocked且无接触 |
+| 侧墙／墙角 | 全周雷达参与，实际退离后释放 |
+| 有出口的窄通道 | 沿可行方向退出，再保持停车 |
+| 主动急停 | APF和旧速度均被压制；显式解除后才恢复退避 |
+| scan中断 | 超时零速、取消正常动作；数据恢复后等待新命令 |
+
+本地38项测试通过；宿主venv缺cv2跳过的图像测试已在Humble执行，容器共27项通过。三个ROS包构建通过。正常模式重新启动后，[RGB-D样例](../results/infrastructure/20261108_normal_start/rgbd/frame_info.json)再次取得；测试夹具未加入生产sim_bridge。
+
+[上一轮v2](../results/infrastructure/20261108_live_v2/report.json)的失败保留：速度队列积压造成实际停车延迟，改为收发深度1后修复；有限窄通道存在出口，原测试过早期待blocked，改为验证实际退出或无解停车。此前启动错误与修正见PROGRESS。
+
+以下两图几何导航和模型smoke为先前执行链的历史证据；本轮没有重跑正式模型导航或Layout B新APF验收。
+
 ## 物理导航
 
 | 地图 | 通过目标数 | 原始汇总 |

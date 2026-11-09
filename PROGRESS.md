@@ -1,6 +1,46 @@
 # 项目进度
 
-更新：2026-11-07（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+更新：2026-11-08（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+
+## 2026-11-08 Git 交付与等待下一步
+
+用户要求将当前工作提交到GitHub后等待下一步。本次归档包含压缩RGB-D／相对运动／停止与APF、官方complete_apartment原文件及运行地图、接口与协作说明，以及同工作区已完成并记录的Qwen单请求32图配置。原始运行证据仍留在results，凭据、权重、缓存和私有配置不进入Git。
+
+验证沿用本轮已完成的本地40项、Humble29项、Layout A底层9/9和官方公寓基础3/3结果；提交前检查diff格式及文件范围。本次交付后不继续扩展功能或启动新实验，等待用户下一步指示。
+
+## 2026-11-08 官方 complete_apartment 已接入并作为默认场景
+
+用户明确选择官方完整公寓，替代简化地图作为当前运行场景。保留官方R2025a原文件 `assets/worlds/upstream/complete_apartment.wbt`，SHA-256为e1d2abd9a73e30bd718499a706781178b6e227efc17851abd88e4022b1d5578a。运行world只解析固定R2025a资源URL、增加当前机器人与轮胎接触参数/random seed；官方环境从Viewpoint到末尾逐字保留，家具、房间及门洞均未简化，门保持官方默认状态。
+
+当前已加载complete_apartment，机器人复位到[-8.5,-4.5,0]待命。make robot-up、project.py和launch默认值均已改为官方图；bootstrap准备官方world。保留8个官方地板区域，从Webots展开的真实碰撞几何导出780个轮廓，未出现不支持的碰撞类型。Nav2使用276×285、0.05m占据图，实际map的40882个空闲栅格与导出文件一致。原16ms物理步长保留，RGB-D仍160ms、scan仍96ms采样。
+
+官方图实测 **3/3通过、零接触**：640×480压缩RGB-D及同帧元数据（最大深度误差约0.50mm）、0.4m相对前进与±60°转向、真实家具附近的APF和主动急停。APF从0.253m净空退到0.422m后释放，主动急停漂移约1.35e-8m；未注入额外测试障碍。证据在 `results/complete_apartment/qualification_v1/`：report.json、events.jsonl、summary.json、readback.json、rgb.jpg和运行日志。来源与官方环境保真测试已加入，本地40项通过（1组cv2测试转容器）、Humble29项通过，三个ROS包构建通过。
+
+初次几何遍历使用了内部PROTO不支持的getId调用，产生错误且漏计内部碰撞体；修正为按展开字段递归组合变换后完整导出780个轮廓，无该错误。首次日志保留在 `results/complete_apartment/initial/map_export.log`。启动顺序确保新导出完成后Nav2才加载地图。
+
+本轮只完成官方地图的ROS底层接入与基础实测；官方图的语义记忆、对象评分任务、跨门路线和正式矩阵仍需后续适配。旧layout_a/layout_b及其成绩作为历史回归保留，不迁移成官方图成绩；官方门默认关闭，且0.90m左右门洞与当前轮廓外0.30m净空策略的兼容性需在跨门阶段另行处理，未擅自加宽门洞或降低已确认阈值。
+
+## 2026-11-08 Qwen 多图请求上限调整
+
+用户要求一个任务能够使用多张图片。已将 configs/qwen36_spark.json 的 `--limit-mm-per-prompt` 中 image.count 从 1 调整为 32，覆盖一次请求完整 messages 中的当前与历史图片。32 为工程起始上限，不是任务累计拍摄上限或正式实验预算；每图 max_pixels=1048576、256K 上下文、单请求及 4 GiB FP8 KV 保持原配置。同步更新模型部署与组员 API 说明，图片历史策略仍由组员 agent 实施。
+
+已停止 systemd 单元、按新参数重建本项目容器，并恢复 systemd 管理；实际容器参数与配置哈希一致，active/running、NRestarts=0、OOMKilled=false，启动期间主机最低可用内存 71.79 GiB。真实 API 验证通过：双图电视/植物识别、同任务两轮历史图片、单消息 32 张不同的 640×480 保存帧、多轮消息合计 32 张、33 张按预期返回 400，以及组员凭据经本机 LAN 网关的 32 张请求。LAN 验证从 Spark 自身发出，路由确认走 lo，不等于组员设备入站验证。
+
+证据在 `results/model_validation/multi_image_20261108/summary.json`、`service_state.json` 及各原始响应。首次宽泛双图提示正确识别对象但返回 main_object 而非要求的 categories，作为格式失败保存在 attempt_01/；明确 JSON 模板后通过。现有四项文字/思考/单图/原生工具调用验收也全部通过，见 `results/model_validation/20261108T062113Z/summary.json`。本轮为服务容量及保存图片验收，没有执行实时导航、正式实验或重新验证近 256K 容量。配置 JSON、相关文档链接与 diff 格式检查通过。
+
+## 2026-11-08 ROS 底层实施与实际验收
+
+已按用户新版边界完成 Python 节点、topic 与控制底层：rgbd_transport 发布同帧640×480 JPEG／毫米16位PNG及拍摄CameraInfo／pose／TF；relative_motion_controller 接收 RelativeGoal 并报告停稳后的结果；apf_controller 唯一发布最终cmd_vel，提供普通停止、主动急停、显式解除及全周APF。参数集中在 configs/robot_runtime.yaml。旧五个 /agent/* 服务方案未实施，现已替换为 [共同接口 v2](docs/plans/INTERFACE_CONTRACT.md)。start_task、prompt／skill／tools和AI工具循环由队友负责。
+
+三个ROS包构建通过；本地38项测试通过、1组OpenCV测试因宿主venv无cv2而跳过，该组已在Humble执行，容器共27项通过。最终真实Layout A验收 **9/9通过、全程零接触**：压缩传感器、前进／60°转向／组合目标、前方突现障碍、前后夹障、侧墙、墙角、有出口的窄通道、退避中主动急停、雷达中断。相对运动三目标最大位置误差0.1176m、航向误差0.0868rad，均在现有Nav2阈值内；压缩深度最大误差约0.50mm。测试统计中的相对运动合为一个验收项。
+
+证据：`results/infrastructure/20261108_live_v3/report.json`、`events.jsonl`、`summary.json`（含源码／配置指纹）及图像、nav/sim/Webots日志。独立测试控制器插入真实可碰撞Solid并暂停真实scan发布，不用合成LaserScan冒充实测。结束后已清除夹具，重启课程ROS并复用Webots，正常模式再次取图通过；`/test/*` 不进入正常sim_bridge。该轮验收结束时为Layout A底层运行；之后已切换官方公寓，见本页最新条目。
+
+保留初次失败与修正：启动时Flatpak仅有旧580.173.02图形库，安装匹配宿主580.178.04的用户级扩展后恢复；相对节点最初误用rclpy保留handle属性，已改名；Nav2完成后增加停稳阶段；v2的雷达中断暴露底盘订阅队列积压旧速度，最终cmd_vel收发深度改为1，v3通过。v2窄通道仍有可通行出口，调整测试为实际退到出口或无解时blocked，v3实际退离后释放。v2原始失败记录完整保留。
+
+本轮底层工作未操作Qwen服务；同工作区并行完成的多图模型配置记录保留在上节。新APF链路的模型导航、组员设备MCP联调、Layout B新底层复测及正式研究矩阵仍待后续完成，不能用本轮9项基础设施测试替代。
+
+交付检查：修改文档中的113个本地链接全部有效，Python源码编译与git diff格式检查通过；正常模式状态读回保存在 `results/infrastructure/20261108_normal_start/state.json`。接口与分工已同步到README、structure、运行契约和两份计划，原proposal未改写。
 
 ## 2026-11-07 GitHub 源码基线准备
 
@@ -20,7 +60,7 @@
 
 ## 当前状态
 
-基础闭环此前已实现并实测。2026-11-07 驱动修复并重启后，内核 7.0.0-1025-nvidia 已加载 NVIDIA 580.178.04，Qwen systemd 服务 active/running；本机四项模型验收及 192.168.8.140:8012 LAN API 均已复测通过。组员通过 GL.iNet 的 Tailscale 子网路由访问该地址；本轮未从组员电脑测试入站连接。课程 ROS 容器仍停止，Flash 保持关闭。共享盘 /mnt/glinet 仍未挂载，交接目录更新待同步。
+基础闭环此前已实现并实测。2026-11-07 驱动修复并重启后，内核 7.0.0-1025-nvidia 已加载 NVIDIA 580.178.04，Qwen systemd 服务 active/running；本机四项模型验收及 192.168.8.140:8012 LAN API 均已复测通过。组员通过 GL.iNet 的 Tailscale 子网路由访问该地址；本轮未从组员电脑测试入站连接。课程 ROS 当前使用官方complete_apartment底层运行，机器人在初始位置待命，Flash 保持关闭。共享盘 /mnt/glinet 仍未挂载，交接目录更新待同步。
 
 两张地图共 10 个固定目标通过几何导航、实例可见性、距离、静止和零接触检查。三种记忆策略都有 Flash-Next 的实际物理闭环运行，Task-only 图像框接地已成功；35B 已完成 API 图文验收。双模型完整 pilot、预算冻结及 120 次主实验尚未执行。两人 Tailscale API 已部署，工作区 venv 与组员客户端已就绪。
 
@@ -33,14 +73,16 @@
 | D03 | 工作区结构与运行入口 | 完成 | structure.md、README.md、Makefile、scripts/ |
 | R01 | ARS 五席位审查 | 完成：Major Revision | docs/reviews/；保留原始材料 |
 | R02 | 落实影响闭环和实验的修订 | 核心接口已落地 | docs/IMPLEMENTATION_SCOPE.md、RUNTIME_CONTRACT.md；不影响运行的报告细节暂缓 |
-| E01 | 独立 Humble / Nav2 容器 | 完成；当前停止 | csci5551-room-memory；configs/environment_inventory.json |
+| E01 | 独立 Humble / Nav2 容器 | 完成；当前底层运行 | csci5551-room-memory；configs/environment_inventory.json |
 | E02 | 两图、传感器、TF、导航、复位与停止 | 完成基础验收 | A v6 5/5、B v5 5/5；实际取消和迟到命令测试通过 |
 | E03 | 原子记忆、三策略、检索、bbox 接地与任务 action | 完成原型 | 10 项纯测试；真实模型闭环通过 |
 | E04 | 白名单模型正式部署与 pilot | 部分完成 | NVIDIA 35B NVFP4 已部署，256K/单请求/4 GiB KV，真实图文、工具调用及 261888-token 输入通过；3.8-27B 权重缺失；完整 pilot 未执行，formal_ready=false |
 | E05 | 正式矩阵和预算 | 算法/计划已生成，未执行 | results/planned_matrix.json 为 120 行计划；没有正式结果 |
 | E06 | 规则对照、云端参考、干扰物/移动目标、最终报告 | 延后 | 不作依赖这些未执行工作的结论 |
 | E07 | 两人路由 API、venv 与远程适配器 | LAN API 已恢复并复测 | 每人独立 key，192.168.8.140:8012；两份凭据文字生成、组员图像/SSE 通过；组员端入站连接待对方确认 |
-| E08 | GitHub 协作基线与两份基础设施计划 | 仓库与计划已建立；接口待实施 | docs/plans/；A 负责 MCP／AI，B 负责 ROS／仿真，完成标准分别列明 |
+| E08 | GitHub 协作基线与两份基础设施计划 | 已更新为底层接口v2 | docs/plans/；组员负责AI工具，本方提供Python节点和topic |
+| E09 | 压缩RGB-D、相对controller、停止与APF | 已实现；Layout A实际9/9通过 | results/infrastructure/20261108_live_v3；历史底层回归 |
+| E10 | 官方complete_apartment接入 | 已作为默认；基础实测3/3通过 | results/complete_apartment/qualification_v1；官方记忆与跨门实验待适配 |
 
 ## 验证入口
 
@@ -68,7 +110,7 @@
 
 用户已明确授权执行，并要求不影响闭环和实验的报告细节不阻塞实现。模型仍只允许 Qwen3.6-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next。新要求已授权部署 Spark 优化的 35B：256K、单 agent、适量 KV，优先速度与能力；Flash 的停止意图仍有效，不改动其他无关服务。
 
-下一阶段先按两份分工计划完成 MCP／AI 与 ROS／仿真基础设施、真实本机及组员远程闭环，再完成 35B/27B 部署配置准入和独立 24 次 pilot，冻结共同预算/版本并执行主矩阵。35B 已完成服务验收，27B 权重仍待落实。历史 Flash-Next 配置未按正式实验冻结且当前保持停用。云端服务与费用仍未确定，不启动收费调用。
+下一阶段由队友接入官方公寓的ROS底层，完成MCP／AI工具与组员远程闭环；适配官方地图语义数据、评分任务及跨门执行后，再完成 35B/27B 部署配置准入和独立 24 次 pilot，冻结共同预算/版本并执行主矩阵。35B 已完成服务验收，27B 权重仍待落实。历史 Flash-Next 配置未按正式实验冻结且当前保持停用。云端服务与费用仍未确定，不启动收费调用。
 
 ## 最新模型库存
 

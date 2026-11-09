@@ -1,8 +1,10 @@
 # 当前闭环契约
 
-状态：开发实现 v1；参数尚未经过完整两模型 pilot 冻结。
+状态：开发实现；当前默认官方complete_apartment，参数尚未经过完整两模型pilot冻结。
 
-2026-11-07 新的 MCP 架构已拆为 [组员计划](plans/MCP_AI_PLAN.md) 和 [ROS／仿真计划](plans/ROS2_SIM_PLAN.md)。[共同接口契约 v1](plans/INTERFACE_CONTRACT.md) 描述待实现的五个 `/agent/*` 服务、原生工具及远程 agent；本文以下仍是当前直接 ROS 原型的已实现行为。MCP 开销将在新链路中计入在线成本；完成实施与实测后再更新本文状态。
+2026-11-08用户指定官方完整公寓。原文件保留，运行版只附加机器人及必要运行配置；环境、家具和门状态不改写。已知占据地图来自实际碰撞几何。下面记忆／评分定义仍是历史简化布局的合同，官方地图的语义数据与评分任务未迁移。
+
+2026-11-08 本方底层接口已按 [共同契约 v2](plans/INTERFACE_CONTRACT.md) 实现，包含压缩图像、相对目标、机器人状态和APF。旧 /agent/* 服务方案已替换。以下记忆／评分部分仍描述保留的原型；正式三策略结果尚未冻结。
 
 ## 共享能力与信息边界
 
@@ -38,7 +40,7 @@ bbox 公共接口明确使用 0–1000 整数归一化坐标，统一转换成 0
 
 两人协作 API 的推理并发仍为 1。ModelClient 默认使用本机 8011，也允许配置中明确列出的 192.168.8.140:8012 LAN 入口，组员经 GL.iNet 的 Tailscale 子网路由访问；远程请求必须提供 API key，记录实际 endpoint，但不把 key 放入 profile/事件日志。远程请求墙钟包括网络和排队，正式计时须协调独占。连接与 venv 说明见 [TEAM_API.md](TEAM_API.md)。
 
-导航经标准 NavigateToPose，先等待生命周期 active。结束或取消会撤销活动目标、发零速并关闭 simulator motion latch。控制器另有 0.5 s 指令超时。模型推理时机器人保持停止；收到取消后的模型回复不得触发新运动。
+导航经标准 NavigateToPose，先等待生命周期 active。结束或取消会请求 /robot/stop(false)，撤销活动目标并清零正常速度；APF仍可独立退避。主动 /robot/stop(true) 或 /set_motion_enabled(false) 才锁定全部运动，需要显式 enable(true) 解除并等待新请求。最终 cmd_vel 只由 apf_controller 发布，深度为1，避免旧速度排队。sim_bridge 保留0.5秒指令超时及复位停车。原型模型推理期间没有正常导航，APF仍可能因近障退避；AI后续需以观察ID和新位姿处理这种中断。
 
 每次 episode：停止旧任务 → teleport/resetPhysics → 增加 episode ID → 等待新传感器 → 清除两级 costmap → 开始新任务。仿真时钟不因单次 episode 复位而回跳；世界切换则重启项目栈。路径长度和碰撞计数忽略复位的前两个物理步，避免把 teleport 算作移动。
 
@@ -62,3 +64,10 @@ bbox 公共接口明确使用 0–1000 整数归一化坐标，统一转换成 0
 正式共享预算由 `evaluation/budget.py` 对完整 2×3×4 pilot 矩阵计算：所有运行包含失败，以线性插值合并计算 P90，乘 1.25，再向上取整到 30 秒并限制到 120–360 秒。只有算法已实现；实际数值未冻结。停止帧可见性阈值和其余起始参数同样需要在独立 pilot 确认可测性。
 
 `configs/models.json` 中全部 profile 当前 `formal_ready=false`。既有 Flash-Next 共享服务只用于真实闭环 smoke；35B/27B checkpoint、精度、服务配置和资源测量尚未完成正式准入，不输出正式模型排名或低成本结论。
+
+
+## 2026-11-08 底层参数与数据出口
+
+RGB JPEG quality85、640×480；depth毫米16位PNG、同尺寸、0无效，原始32FC1米制保留。/camera/frame_info携带同帧时间、标识、内参和拍摄时map到camera变换。对接时按时间配对，不按消息到达顺序。
+
+相对目标按 T_map_base × Rz(yaw_deg) × Tx(distance_m) 生成，Nav2结束后待速度稳定才发布completed。APF使用0.24m圆形轮廓，净空<0.30m触发、连续3帧≥0.40m解除；影响范围0.50m、退避限速0.08m/s和0.4rad/s、20Hz控制、1秒预测／0.05秒步长。scan墙钟超过0.5秒未更新则停止，恢复后仍等待新请求。无有效退避方向时blocked，不宣称任意场景均可脱困。

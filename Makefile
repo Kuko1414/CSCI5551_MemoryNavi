@@ -1,13 +1,15 @@
-LAYOUT ?= layout_a
+LAYOUT ?= complete_apartment
 PROFILE ?= qwen36_35b
 
-.PHONY: bootstrap build up stop status test sensors model-start model-stop model-status venv test-local api-start api-stop api-status api-check package-client
+.PHONY: bootstrap build up robot-up stop status test sensors model-start model-stop model-status venv test-local api-start api-stop api-status api-check package-client
 bootstrap:
 	python3 scripts/bootstrap.py
 build:
 	python3 scripts/project.py build
 up:
 	python3 scripts/project.py up --layout $(LAYOUT) --profile $(PROFILE)
+robot-up:
+	python3 scripts/project.py up --layout $(LAYOUT) --robot-only
 stop:
 	python3 scripts/project.py stop
 status:

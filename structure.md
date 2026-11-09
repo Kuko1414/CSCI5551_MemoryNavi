@@ -2,9 +2,11 @@
 
 入口：[PROJECT_INTENT.md](PROJECT_INTENT.md) 解释研究思想，[PROGRESS.md](PROGRESS.md) 记录真实进度，[README.md](README.md) 提供运行命令。当前工程契约见 [RUNTIME_CONTRACT.md](docs/RUNTIME_CONTRACT.md)。
 
-第一阶段待实施边界：组员负责 [MCP／AI tools／agent](docs/plans/MCP_AI_PLAN.md)，本方负责 [ROS 2／仿真](docs/plans/ROS2_SIM_PLAN.md)，共同名称见 [接口契约](docs/plans/INTERFACE_CONTRACT.md)。下方节点与接口表仍仅列已有原型；规划中的 agent/、mcp_server/、agent_executor 和 `/agent/*` 尚未创建。
+当前默认world为官方R2025a `complete_apartment`；房间、家具及门洞保持原始几何。`assets/worlds/upstream/complete_apartment.wbt`保留原始字节，运行world添加当前机器人。占据图由Webots展开后的实际碰撞几何生成；layout_a/layout_b仅保留为历史回归。
 
-本文同时列出文件结构和实际 ROS 接口。接口名称、消息类型及主要发布／订阅关系已在 2026-11-07 对照源码与运行中的 ROS 图核对；临时查看工具会增加订阅者，运行频率以实际采样为准。
+2026-11-08 已加入压缩传感器、相对运动与APF底层；组员负责 [MCP／AI 工具](docs/plans/MCP_AI_PLAN.md)，本方负责 [ROS底层](docs/plans/ROS2_SIM_PLAN.md)。实际字段见 [共同接口 v2](docs/plans/INTERFACE_CONTRACT.md)。旧 /agent/* 服务方案未实施并已替换，当前不创建agent_executor或start_task节点。
+
+以下接口表已对照本轮源码更新；真实运行与验收证据见PROGRESS和VALIDATION。
 
 ## 文件结构
 
@@ -24,11 +26,16 @@ CSCI5551_MemoryNavi/
 │   ├── model_service.py / check_model_service.py  单 agent 模型容器与真实 API 验收
 │   ├── team_api.py                      GL.iNet 路由可达的 LAN API 与两人凭据管理
 │   ├── package_client.py                可重复生成和校验组员客户端包
-│   ├── generate_worlds.py                两图、几何地图、理想语义记忆生成
+│   ├── import_complete_apartment.py      官方公寓运行副本与来源元数据
+│   ├── check_apartment.py                官方公寓真实底层复测
+│   ├── generate_worlds.py                历史简化两图、地图与语义记忆生成
 │   ├── configure_nav2.py                 Humble 导航配置生成
+│   ├── read_rgbd.py / check_infrastructure.py  订阅解码及真实底层验收
+│   ├── sim_test_fixture.py                显式测试用动态障碍／scan暂停
 │   └── check_stack.py / check_stop.py / qualify.py
 ├── ros2_ws/src/
 │   ├── room_memory_interfaces/
+│   │   ├── msg/RelativeGoal.msg          command_id、distance_m、yaw_deg
 │   │   ├── srv/Observation.srv           当前 RGB、深度、相机参数、位姿与帧编号
 │   │   ├── srv/QueryMemory.srv           按策略检索房间 JSON 记忆
 │   │   ├── srv/ResetEpisode.srv          复位机器人并更新 episode
@@ -37,6 +44,10 @@ CSCI5551_MemoryNavi/
 │   ├── room_memory/
 │   │   └── room_memory/
 │   │       ├── sim_bridge.py             物理控制、传感器、TF、复位和独立真值发布
+│   │       ├── rgbd_transport.py          同帧JPEG／毫米PNG和拍摄几何
+│   │       ├── relative_motion_controller.py  相对目标到Nav2、机器人状态
+│   │       ├── apf_controller.py / apf.py   最终速度、停止与全周APF
+│   │       ├── world_map.py              官方场景碰撞几何到Nav2占据图
 │   │       ├── geometry.py               公共几何点、激光过滤、深度接地和接近点
 │   │       ├── snapshot.py / memory.py   原子快照、加载校验与三策略过滤
 │   │       ├── memory_server.py          ROS 记忆服务
@@ -45,7 +56,8 @@ CSCI5551_MemoryNavi/
 │   │       └── ros_client.py / cli.py    Nav2 和观察的任务侧接口
 │   └── room_memory_bringup/              静态地图与 Nav2 启动
 ├── assets/
-│   ├── worlds/                          自包含 layout_a/layout_b.wbt
+│   ├── worlds/                          默认complete_apartment及历史layout_a/layout_b
+│   │   └── upstream/                    保留未改写的官方R2025a world
 │   ├── scenes/                          离线构造与 evaluator 用场景标注
 │   ├── maps/                            PGM/YAML 和去语义的公共几何
 │   └── sources.json                     原地图/轮轴数据来源与精确哈希
@@ -61,7 +73,7 @@ CSCI5551_MemoryNavi/
 ├── configs/                             模型、白名单、Nav2、DDS 与环境版本
 ├── tests/                               必要的纯逻辑边界验证
 ├── docs/
-│   ├── plans/                          两份协作计划及共同接口契约（待实施）
+│   ├── plans/                          两份分工说明及底层共同接口v2
 │   ├── ENGINEERING_PLAN.md              送审版本参考
 │   ├── IMPLEMENTATION_SCOPE.md          用户授权下的实现优先级
 │   ├── RUNTIME_CONTRACT.md              当前接口、时序、预算和评分定义
@@ -88,7 +100,9 @@ ROS 域为 `ROS_DOMAIN_ID=55`，使用 `rmw_cyclonedds_cpp`，配置见 [cyclone
 | `/sim_bridge` | [sim_bridge.py](ros2_ws/src/room_memory/room_memory/sim_bridge.py) | 连接 Webots，发布传感器、定位、TF 和状态，接收速度命令，提供观察/复位服务 |
 | `/memory_server` | [memory_server.py](ros2_ws/src/room_memory/room_memory/memory_server.py) | 提供 `/query_memory`，返回策略允许的 JSON 记忆 |
 | `/task_server` | [task_server.py](ros2_ws/src/room_memory/room_memory/task_server.py) | 接收语言任务，组织观察与记忆，调用模型，执行受限动作 |
-| `/task_ros_client` | [ros_client.py](ros2_ws/src/room_memory/room_memory/ros_client.py) | 由任务节点创建；调用观察、记忆与导航接口，发布停止用零速度 |
+| `/task_ros_client` | [ros_client.py](ros2_ws/src/room_memory/room_memory/ros_client.py) | 原型任务I/O；通过prepare_motion申请正常运动、通过robot/stop停止 |
+| `/relative_motion_controller` | [relative_motion_controller.py](ros2_ws/src/room_memory/room_memory/relative_motion_controller.py) | 相对目标、Nav2 handle、机器人状态，停稳后报告完成 |
+| `/apf_controller` | [apf_controller.py](ros2_ws/src/room_memory/room_memory/apf_controller.py) | 唯一最终速度发布者；急停、全周雷达APF及运动许可 |
 | `/map_server`、`/lifecycle_manager_map` | [navigation.launch.py](ros2_ws/src/room_memory_bringup/launch/navigation.launch.py) | 发布静态地图并管理地图节点生命周期 |
 | `/planner_server`、`/controller_server`、`/bt_navigator` 等 Nav2 节点 | 同一 launch 与 [nav2.yaml](configs/nav2.yaml) | 路径规划、路径跟踪、行为树、速度平滑、恢复行为及生命周期管理 |
 | 实验运行与评分节点（按需启动） | [run_episode.py](evaluation/run_episode.py)、[scoring.py](evaluation/scoring.py) | 提交任务、保存遥测、独立判定结果 |
@@ -99,7 +113,10 @@ ROS 域为 `ROS_DOMAIN_ID=55`，使用 `rmw_cyclonedds_cpp`，配置见 [cyclone
 flowchart LR
     W[Webots] --> S[sim_bridge]
     S -->|/scan /odom /tf| N[Nav2]
-    N -->|/cmd_vel| S
+    C[relative_motion_controller] -->|/navigate_to_pose| N
+    N -->|/cmd_vel_nominal| A[apf_controller]
+    S -->|/scan /odom /tf| A
+    A -->|/cmd_vel| S
     R[实验入口 / CLI] -->|/run_navigation_task action| T[task_server]
     T -->|/observe service| S
     T -->|/query_memory service| M[memory_server]
@@ -116,6 +133,9 @@ flowchart LR
 |---|---|---|---|
 | `/camera/image_raw` | `sensor_msgs/msg/Image` | `/sim_bridge` | RGB 图像，640×480、`rgb8`；图像查看工具按需订阅 |
 | `/camera/depth` | `sensor_msgs/msg/Image` | `/sim_bridge` | 与 RGB 配准的深度，640×480、`32FC1`，单位米 |
+| `/camera/image_raw/compressed` | `sensor_msgs/msg/CompressedImage` | `/sim_bridge` | 640×480 JPEG，quality85，format=jpeg |
+| `/camera/depth/compressed` | `sensor_msgs/msg/CompressedImage` | `/sim_bridge` | 640×480 16位PNG，毫米，0无效，format=png；直接解码 |
+| `/camera/frame_info` | `std_msgs/msg/String` | `/sim_bridge` | 同帧ID、时间、内参、采集pose及map到camera变换 |
 | `/camera/camera_info` | `sensor_msgs/msg/CameraInfo` | `/sim_bridge` | 图像尺寸、相机内参和光学坐标系 |
 | `/scan_raw` | `sensor_msgs/msg/LaserScan` | `/sim_bridge` | 原始 360 线激光，用于查看和诊断 |
 | `/scan` | `sensor_msgs/msg/LaserScan` | `/sim_bridge` | 三束中值过滤后的激光；局部/全局 costmap 订阅 |
@@ -126,7 +146,9 @@ flowchart LR
 
 相机、深度、CameraInfo 和激光使用 **BEST_EFFORT / VOLATILE**；`/clock`、`/odom`、`/tf` 使用 **RELIABLE / VOLATILE**；`/tf_static` 使用 **RELIABLE / TRANSIENT_LOCAL**。
 
-当前 world 的基础步长为 32 ms：时钟/里程计/动态 TF 每步发布，名义 31.25 Hz；激光每 3 步发布，名义 10.42 Hz；相机每 5 步更新，名义 6.25 Hz。以上按**仿真时间**计算，不代表订阅端的实际墙钟接收率。2026-11-07 实测 RGB topic 接收约 0.8–1.7 Hz，观察服务可返回完整新帧，详见 [运行记录](PROGRESS.md)。
+压缩图和frame_info与原始相机topic使用相同BEST_EFFORT QoS。同帧以stamp关联，元数据保存拍摄变换；不改变分辨率或像素映射。
+
+官方world保留16 ms物理步长：时钟/里程计/动态TF名义62.5 Hz；激光每96 ms、相机每160 ms更新，名义10.42 Hz和6.25 Hz。历史简化world为32 ms；代码按物理步长换算采样步数，保持相机／激光周期不变。以上按**仿真时间**计算，不代表订阅端的实际墙钟接收率。2026-11-07 实测 RGB topic 接收约 0.8–1.7 Hz，观察服务可返回完整新帧，详见 [运行记录](PROGRESS.md)。
 
 **任务节点实际通过 `/observe` 服务获取图像、深度、位姿和 observation_id。** 它不需要直接订阅三个相机 topic，所以这些 topic 在没有查看工具时可以显示 `Subscription count: 0`。
 
@@ -153,11 +175,13 @@ flowchart LR
 | `/plan_smoothed` | `nav_msgs/msg/Path` | `/smoother_server` | 平滑路径的可视化/诊断输出，按需使用 |
 | `/received_global_plan` | `nav_msgs/msg/Path` | `/controller_server` | 控制器收到的路径，供查看工具使用 |
 | `/cmd_vel_nav` | `geometry_msgs/msg/Twist` | `/controller_server` | `/velocity_smoother` 接收路径跟踪速度 |
-| `/cmd_vel` | `geometry_msgs/msg/Twist` | `/velocity_smoother`、`/behavior_server`、`/task_ros_client` | `/sim_bridge` 接收最终速度；任务 I/O 也向这里发送零速度 |
+| `/cmd_vel_nominal` | `geometry_msgs/msg/Twist` | `/velocity_smoother`、`/behavior_server`、原型任务停止I/O | `/apf_controller` 接收正常速度 |
+| `/cmd_vel` | `geometry_msgs/msg/Twist` | **仅 `/apf_controller`** | `/sim_bridge` 接收最终速度，收发KEEP_LAST深度1 |
+| `/robot/relative_goal` | `room_memory_interfaces/msg/RelativeGoal` | 外部客户端 | `/relative_motion_controller`，输入command_id、米制距离、角度 |
 | `/cmd_vel_teleop` | `geometry_msgs/msg/Twist` | 外部遥控端（当前无发布者） | `/behavior_server` 的辅助遥控输入 |
 | `/speed_limit` | `nav2_msgs/msg/SpeedLimit` | 外部限速端（当前无发布者） | `/controller_server` 的可选限速输入 |
 
-当前路径和速度输出使用 **RELIABLE / VOLATILE**。正常路径跟踪为 `controller_server → /cmd_vel_nav → velocity_smoother → /cmd_vel → sim_bridge`；恢复行为由 `behavior_server` 直接向 `/cmd_vel` 发布。
+当前路径和速度输出使用 **RELIABLE / VOLATILE**。正常链为 `controller_server → /cmd_vel_nav → velocity_smoother → /cmd_vel_nominal → apf_controller → /cmd_vel → sim_bridge`；behavior_server恢复行为也进入nominal。APF退避在最终节点内部生成，不经过AI工具或Nav2目标。
 
 Nav2 的执行路径通过 action 传递，`/plan` 没有订阅者不表示控制器没有路径。没有执行导航任务时，`/plan`、`/received_global_plan` 和速度 topic 没有新消息属于预期。
 
@@ -167,6 +191,8 @@ Nav2 的执行路径通过 action 传递，`/plan` 没有订阅者不表示控�
 |---|---|---|---|
 | `/sim/status` | `std_msgs/msg/String` | `/sim_bridge` | `/task_server` 订阅；JSON 包含 layout、episode、world_sha256；RELIABLE / TRANSIENT_LOCAL |
 | `/evaluation/telemetry` | `std_msgs/msg/String` | `/sim_bridge` | 独立实验评分器按需订阅；JSON 包含位姿、速度、接触、路径长度、实例可见像素等；RELIABLE / VOLATILE |
+| `/robot/state` | `std_msgs/msg/String` | `/relative_motion_controller` | 命令状态、当前位姿／速度、最近图像ID和运动许可；RELIABLE / TRANSIENT_LOCAL |
+| `/safety/state` | `std_msgs/msg/String` | `/apf_controller` | 模式、最小净空、急停、退避及释放计数；RELIABLE / TRANSIENT_LOCAL |
 | `/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | 两个 lifecycle manager | 生命周期诊断，按需订阅；RELIABLE / VOLATILE |
 | `/behavior_tree_log` | `nav2_msgs/msg/BehaviorTreeLog` | `bt_navigator` 的行为树节点 | 导航行为树运行日志，按任务产生；RELIABLE / VOLATILE |
 
@@ -194,7 +220,9 @@ map
 | `/query_memory` | `room_memory_interfaces/srv/QueryMemory` | `/memory_server` | `/task_ros_client`；输入 policy/instruction/current_room/offset，返回 context_json、snapshot_id、检索耗时等 |
 | `/reset_episode` | `room_memory_interfaces/srv/ResetEpisode` | `/sim_bridge` | 实验入口/CLI；输入 x/y/yaw，返回 success 和新 episode |
 | `/load_world` | `room_memory_interfaces/srv/LoadWorld` | `/sim_bridge` | `scripts/load_world.py`；输入 layout，返回 accepted/message |
-| `/set_motion_enabled` | `std_srvs/srv/SetBool` | `/sim_bridge` | `/task_ros_client`；启用运动或停止运动 |
+| `/robot/stop` | `std_srvs/srv/SetBool` | `/apf_controller` | false停止正常运动且保留APF；true锁定全部运动 |
+| `/set_motion_enabled` | `std_srvs/srv/SetBool` | `/apf_controller` | 显式启停；true解除后等待新命令，不自动恢复旧速度 |
+| `/robot/prepare_motion` | `std_srvs/srv/Trigger` | `/apf_controller` | ROS客户端内部申请新动作许可，不能解除急停 |
 | `/local_costmap/clear_entirely_local_costmap` | `nav2_msgs/srv/ClearEntireCostmap` | 局部 costmap | 实验复位后清除旧代价信息 |
 | `/global_costmap/clear_entirely_global_costmap` | `nav2_msgs/srv/ClearEntireCostmap` | 全局 costmap | 实验复位后清除旧代价信息 |
 | `/<生命周期节点>/get_state` | `lifecycle_msgs/srv/GetState` | 对应 Nav2 节点 | 获取 active/inactive 等状态，任务 I/O 使用 `/bt_navigator/get_state` |

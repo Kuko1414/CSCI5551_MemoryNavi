@@ -18,10 +18,14 @@
 | KV | 固定 4 GiB，FP8；不按剩余内存自动扩大缓存 |
 | 预填充 / CUDA 图 | 4096 token 分块；capture size=4，适配 MTP3 的单请求 decode |
 | GDN 状态 | float32 SSM，align prefix cache |
-| 视觉 | 每次 1 张图，最多 1,048,576 像素，保留当前 640×480 RGB；视频未启用 |
+| 视觉 | 每次请求最多 32 张图（含随请求发送的历史图片），每张最多 1,048,576 像素，保留当前 640×480 RGB；视频未启用 |
 | 思考 | 服务默认启用；导航 ModelClient 沿用按请求关闭思考的短 JSON 协议 |
 
 启动参数来自 [vLLM 官方 GB10 recipe](https://github.com/vllm-project/recipes/blob/main/models/Qwen/Qwen3.6-35B-A3B.yaml)，并按用户的单请求用途调整并发、缓存和预热。4 GiB 是工程选择，不是用户指定数值；引擎报告可用 KV 容量 336,228 token，约为单条 262,144 上下文的 1.28 倍。它包含混合缓存布局的开销，不代表允许额外并发。
+
+2026-11-08 用户要求任务支持多张图片，`--limit-mm-per-prompt` 的 `image.count` 从 1 调整为 32。32 是本轮工程起始上限，不是已冻结的实验预算。按 [vLLM 参数定义](https://docs.vllm.ai/en/stable/configuration/engine_args/#--limit-mm-per-prompt)，限制作用于一次请求的完整 messages，历史轮次与本轮的图片合计计数；不限制整个任务累计拍摄或分次发送的图片数。width/height 是预热尺寸提示，实际像素预算由 `--mm-processor-kwargs` 的 max_pixels 控制。图像与文本共用 256K 上下文，单请求并发和 4 GiB KV 保持原配置。
+
+这允许 agent 在任务内携带多次观察。具体保留哪些任务图片、如何去重与裁剪由组员的 agent 管理，三种记忆策略应使用相同规则；放宽服务容量不等于默认加载历史房间证据图片。
 
 ## systemd 开机启动
 
@@ -64,6 +68,8 @@ make model-stop
 
 ## 验收
 
+- 2026-11-08 多图参数已通过容器重建生效，systemd active/running、NRestarts=0、OOMKilled=false，启动最低主机可用内存 71.79 GiB。`results/model_validation/multi_image_20261108/summary.json` 记录双图识别、两轮带图历史、单消息及跨消息合计 32 张不同的 640×480 保存帧通过；33 张返回预期 400；从 Spark 访问本机 LAN 网关的组员凭据 32 张请求通过。首次双图探针字段名不符的原响应保留于 attempt_01/。本轮没有重跑近 256K 容量或物理导航。
+- `results/model_validation/20261108T062113Z/summary.json`：多图配置生效后，现有文字选择、思考、单图分类/框格式和原生工具调用四项验收通过。
 - `results/model_validation/20261107T051918Z/summary.json`：4 项真实检查通过，涵盖 JSON 对象选择、思考推理、Webots 图像分类与框格式、工具调用。
 - `results/model_validation/20261107T051759Z/webots_image.json`：先前宽泛探针正确识别电视，但返回 bbox_2d 而非指定 bbox，保留为契约失败；明确 JSON 模板后通过，不计作模型完全遵循任意输出指令的证据。
 - `results/model_validation/20261107T051923Z/summary.json`：261,888 token 输入实际完成，正确召回中间的唯一键值，端到端 159.10 秒。输入采用原生 non-thinking 聊天模板；该合成探针验证容量和一次召回，不代表完整长上下文准确率。

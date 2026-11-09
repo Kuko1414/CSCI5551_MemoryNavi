@@ -19,5 +19,17 @@
       "source_file_sha256": "74335e8fd28cf1eb0d9e7cc50b27b0821e9009aac2690636ecef0f9b4b17d643",
       "reuse": "Read-only extraction of source floor polygons; no runtime import or full-framework copy"
     }
-  ]
+  ],
+  "official_apartment": {
+    "url": "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/samples/environments/indoor/worlds/complete_apartment.wbt",
+    "revision": "R2025a",
+    "sha256": "e1d2abd9a73e30bd718499a706781178b6e227efc17851abd88e4022b1d5578a",
+    "retained_original": "assets/worlds/upstream/complete_apartment.wbt",
+    "runtime_world": "assets/worlds/complete_apartment.wbt",
+    "modifications": [
+      "resolve webots:// URLs to pinned R2025a resources",
+      "add current room_robot and wheel contact properties/random seed"
+    ],
+    "environment_geometry": "unchanged, including original doors and furniture"
+  }
 }

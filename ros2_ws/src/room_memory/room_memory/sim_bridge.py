@@ -22,10 +22,10 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import CameraInfo, Image, LaserScan
 from std_msgs.msg import String
-from std_srvs.srv import SetBool
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from room_memory_interfaces.srv import Observation, ResetEpisode, LoadWorld
 from .geometry import filter_scan
+from .rgbd_transport import RgbdPublisher
 
 
 def stamp(seconds):
@@ -40,7 +40,7 @@ class SimBridge(Node):
         super().__init__('sim_bridge')
         self.robot=robot; self.body=robot.getSelf()
         self.root=Path(self.declare_parameter('project_root','/project').value)
-        self.layout=self.declare_parameter('layout','layout_a').value
+        self.layout=self.declare_parameter('layout','complete_apartment').value
         self.scene=json.loads((self.root/'assets/scenes'/f'{self.layout}.json').read_text())
         for obj in self.scene['objects']:
             node=robot.getFromDef(obj['id'])
@@ -48,18 +48,18 @@ class SimBridge(Node):
                 raise RuntimeError('world_scene_mismatch:'+obj['id'])
         self.next_world=None
         self.timestep=int(robot.getBasicTimeStep()); self.tick=0
+        self.scan_steps=max(1,round(96/self.timestep));self.camera_steps=max(1,round(160/self.timestep))
         self.episode=1;self.observation_id=0;self.latest=None;self.after_reset=0
         self.contact_count=0;self.was_contact=False;self.path_length=0.;self.prev=None
         self.last_command=time.monotonic();self.target=Twist()
-        self.motion_enabled=False
         self.ranges=[float('inf')]*360
         self.raw_ranges=list(self.ranges)
         self.motors=[robot.getDevice('wheel_'+n) for n in ['fl','fr','bl','br']]
         for m in self.motors: m.setPosition(float('inf'));m.setVelocity(0.)
         self.lidar=robot.getDevice('lidar');self.camera=robot.getDevice('rgb');self.depth=robot.getDevice('depth')
-        self.lidar.enable(self.timestep*3)
-        self.camera.enable(self.timestep*5);self.depth.enable(self.timestep*5)
-        self.camera.recognitionEnable(self.timestep*5)
+        self.lidar.enable(self.timestep*self.scan_steps)
+        self.camera.enable(self.timestep*self.camera_steps);self.depth.enable(self.timestep*self.camera_steps)
+        self.camera.recognitionEnable(self.timestep*self.camera_steps)
         self.camera.enableRecognitionSegmentation()
         sensor_qos=QoSProfile(depth=5,reliability=ReliabilityPolicy.BEST_EFFORT)
         self.pub_clock=self.create_publisher(Clock,'/clock',10)
@@ -69,17 +69,21 @@ class SimBridge(Node):
         self.pub_rgb=self.create_publisher(Image,'/camera/image_raw',sensor_qos)
         self.pub_depth=self.create_publisher(Image,'/camera/depth',sensor_qos)
         self.pub_info=self.create_publisher(CameraInfo,'/camera/camera_info',sensor_qos)
+        self.compressed = RgbdPublisher(self, sensor_qos)
         self.pub_eval=self.create_publisher(String,'/evaluation/telemetry',10)
         self.pub_state=self.create_publisher(String,'/sim/status',QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.tf=TransformBroadcaster(self);self.static=StaticTransformBroadcaster(self)
-        self.create_subscription(Twist,'/cmd_vel',self.on_velocity,10)
+        self.create_subscription(Twist,'/cmd_vel',self.on_velocity,1)
         self.create_service(Observation,'/observe',self.observe)
         self.create_service(ResetEpisode,'/reset_episode',self.reset)
-        self.create_service(SetBool,'/set_motion_enabled',self.set_motion)
         self.create_service(LoadWorld,'/load_world',self.load_world)
         self.static.sendTransform([self.transform('map','odom',[0,0,0],[0,0,0,1]),
                                   self.transform('base_link','lidar_link',[0,0,.15],[0,0,0,1]),
                                   self.transform('base_link','camera_optical_frame',[.12,0,.5],[-.5,.5,-.5,.5])])
+        if self.layout=='complete_apartment':
+            from .world_map import export_collision_map
+            exported=export_collision_map(robot,self.root,self.scene)
+            self.get_logger().info(f'Official map exported: {exported["collision_shapes"]} collision hulls; unsupported={exported["unsupported_bounding_types"]}')
         self.publish_status()
         self.get_logger().info(f'Webots connected: {self.layout}, domain={os.getenv("ROS_DOMAIN_ID")}')
 
@@ -97,18 +101,11 @@ class SimBridge(Node):
         if not all(math.isfinite(v) for v in [msg.linear.x,msg.linear.y,msg.angular.z]): return
         self.target=msg;self.last_command=time.monotonic()
 
-    def set_motion(self,req,res):
-        self.motion_enabled=req.data
-        self.target=Twist()
-        if not req.data:
-            for motor in self.motors:motor.setVelocity(0.)
-        res.success=True;res.message='enabled' if req.data else 'stopped';return res
-
     def load_world(self,req,res):
         host_root=os.getenv('ROOM_MEMORY_HOST_ROOT')
-        if req.layout not in ('layout_a','layout_b') or not host_root:
+        if req.layout not in ('layout_a','layout_b','complete_apartment') or not host_root:
             res.message='unknown_layout_or_host_root';return res
-        self.motion_enabled=False;self.target=Twist()
+        self.target=Twist();self.last_command=-math.inf
         for motor in self.motors:motor.setVelocity(0.)
         self.next_world=str(Path(host_root)/'assets/worlds'/f'{req.layout}.wbt')
         res.accepted=True;res.message='loading';return res
@@ -117,7 +114,7 @@ class SimBridge(Node):
         if not all(math.isfinite(v) for v in [request.x,request.y,request.yaw]):
             response.message='nonfinite_pose';return response
         self.target=Twist()
-        self.motion_enabled=False
+        self.last_command=-math.inf
         for m in self.motors:m.setVelocity(0.)
         self.body.getField('translation').setSFVec3f([request.x,request.y,.10])
         self.body.getField('rotation').setSFRotation([0.,0.,1.,request.yaw])
@@ -156,22 +153,21 @@ class SimBridge(Node):
         odom.twist.twist.linear.x=vx;odom.twist.twist.angular.z=vel[5]
         odom.twist.twist.linear.y=-math.sin(yaw)*vel[0]+math.cos(yaw)*vel[1]
         self.pub_odom.publish(odom);self.tf.sendTransform(self.transform('odom','base_link',xyz,q))
-        if self.tick%3==0:
+        if self.tick%self.scan_steps==0:
             self.raw_ranges=self.lidar.getRangeImage();self.ranges=filter_scan(self.raw_ranges)
         ranges=self.ranges
-        if self.tick%3==0:
+        if self.tick%self.scan_steps==0:
             scan=LaserScan();scan.header.stamp=stamp(now);scan.header.frame_id='lidar_link'
             scan.angle_min=-math.pi;scan.angle_max=math.pi;scan.angle_increment=2*math.pi/(len(ranges)-1)
-            scan.range_min=.05;scan.range_max=12.;scan.scan_time=self.timestep*3/1000
+            scan.range_min=.05;scan.range_max=12.;scan.scan_time=self.timestep*self.scan_steps/1000
             # Webots rays are ordered left-to-right; ROS angles increase CCW.
             scan.ranges=list(reversed(self.raw_ranges));self.pub_scan_raw.publish(scan)
             scan.ranges=list(reversed(ranges));self.pub_scan.publish(scan)
-        # Scan proximity gates motion independently of model or Nav2 behavior.
+        # APF owns clearance decisions; this bridge only drives final commands.
         closest=min((r for r in ranges if math.isfinite(r) and r>.05),default=12.)
-        fresh=self.motion_enabled and time.monotonic()-self.last_command<.5 and self.after_reset>=10
+        fresh=time.monotonic()-self.last_command<.5 and self.after_reset>=10
         x=max(-.25,min(.30,self.target.linear.x)) if fresh else 0.
         w=max(-.8,min(.8,self.target.angular.z)) if fresh else 0.
-        if closest<.22:x=w=0.
         # Axial wheel slip models omni support; differential turning uses half-track.
         lever=.108057
         speeds=[(x-lever*w)/.06,(x+lever*w)/.06,(x-lever*w)/.06,(x+lever*w)/.06]
@@ -179,7 +175,7 @@ class SimBridge(Node):
         contact=self.after_reset>=3 and any(c.point[2]>.025 for c in self.body.getContactPoints(True))
         if contact and not self.was_contact:self.contact_count+=1
         self.was_contact=contact
-        if self.tick%5:return
+        if self.tick%self.camera_steps:return
         rgbbuf=self.camera.getImage()
         if not rgbbuf:return
         width,height=self.camera.getWidth(),self.camera.getHeight()
@@ -191,6 +187,7 @@ class SimBridge(Node):
         info.p=[f,0.,width/2,0.,0.,f,height/2,0.,0.,0.,1.,0.];info.distortion_model='plumb_bob';info.d=[0.]*5
         self.observation_id+=1;self.latest=(pose,rgbmsg,depmsg,info,self.observation_id,odom.twist.twist)
         self.pub_rgb.publish(rgbmsg);self.pub_depth.publish(depmsg);self.pub_info.publish(info)
+        self.compressed.publish(rgb, dep, pose, info, self.layout, self.episode, self.observation_id)
         visible={}
         segbuf=self.camera.getRecognitionSegmentationImage()
         if segbuf:
@@ -201,6 +198,8 @@ class SimBridge(Node):
                        pose=[xyz[0],xyz[1],yaw],speed=math.hypot(vel[0],vel[1]),
                        angular_speed=vel[5],path_length_m=self.path_length,contact_count=self.contact_count,
                        contact=contact,visible_pixels=visible,scan_min=closest,
+                       command_linear=self.target.linear.x,command_angular=self.target.angular.z,
+                       command_age_s=time.monotonic()-self.last_command,
                        scan_min_raw=min((r for r in self.raw_ranges if math.isfinite(r) and r>.05),default=12.),
                        scan_filter='circular_median_3')
         self.pub_eval.publish(String(data=json.dumps(telemetry)))

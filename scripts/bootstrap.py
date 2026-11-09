@@ -33,7 +33,7 @@ def main():
         if image_id!=info['Image']:raise SystemExit('Image changed; use bootstrap.py --recreate to replace this project container.')
         run(['docker','start',NAME])
     entry=['docker','exec',NAME,'/usr/local/bin/room-memory-entrypoint']
-    run([sys.executable,str(ROOT/'scripts/generate_worlds.py')])
+    run([sys.executable,str(ROOT/'scripts/import_complete_apartment.py')])
     run(entry+['python3','/project/scripts/configure_nav2.py'])
     run(entry+['bash','-c','cd /project/ros2_ws && colcon build --symlink-install'])
     inventory={'image':subprocess.check_output(['docker','inspect',NAME,'--format','{{.Image}}'],text=True).strip(),
@@ -41,7 +41,7 @@ def main():
                'architecture':subprocess.check_output(['uname','-m'],text=True).strip(),
                'ros_packages':subprocess.check_output(entry+['dpkg-query','-W','ros-humble-navigation2','ros-humble-nav2-bringup','ros-humble-webots-ros2-driver'],text=True)}
     (ROOT/'configs/environment_inventory.json').write_text(json.dumps(inventory,indent=2)+'\n')
-    print('Bootstrap complete. Run: python3 scripts/project.py up --layout layout_a')
+    print('Bootstrap complete. Run: make robot-up (official complete_apartment)')
 
 
 if __name__=='__main__':main()
