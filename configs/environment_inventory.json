@@ -1,0 +1,8 @@
+{
+  "container_image": "sha256:1567037ef4bf636ae157667035590a7035801507653a61ef6eec1eda2b44f6fc",
+  "built_image": "sha256:1567037ef4bf636ae157667035590a7035801507653a61ef6eec1eda2b44f6fc",
+  "base_image": "sha256:492df22aacfa5835b7be9441fc106bad7e7e9e0672ab61fb91feb1331143a53f",
+  "architecture": "aarch64",
+  "webots_flatpak_commit": "3639831598205e19202badafe8646617a8e1148e8f7d60896fcde4494867a1ea",
+  "ros_packages": "ros-humble-nav2-bringup\t1.1.20-1jammy.20260916.171610\nros-humble-navigation2\t1.1.20-1jammy.20260916.170645\nros-humble-webots-ros2-driver\t2025.0.0-2jammy.20260804.211416\n"
+}

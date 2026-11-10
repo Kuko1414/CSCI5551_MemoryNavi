@@ -1,0 +1,223 @@
+"""Navigate from the current pose to a map point with Nav2 speed limits."""
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import subprocess
+import sys
+from typing import Literal
+
+if __name__ != '__main__':
+    from ..ros_transport import ros_command
+    from .publish_velocity import stop_velocity
+    from .motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from .body_geometry import read_body_scan
+    from .get_observation import _spin_ros
+else:
+    from motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from body_geometry import read_body_scan
+    from get_observation import _spin_ros
+
+
+ROS_COMMAND = """\
+source /opt/ros/humble/setup.bash
+source /project/ros2_ws/install/setup.bash
+export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
+export RCUTILS_LOGGING_USE_STDOUT=0
+exec /usr/bin/python3 agent/tools/navigate_to.py
+"""
+
+
+async def navigate_to(
+    x: float | None = None, y: float | None = None,
+    linear: float = .15, angular: float = .4, reverse: bool = False,
+    direction: Literal['front', 'front_left', 'left', 'back_left', 'back',
+                       'back_right', 'right', 'front_right'] | None = None,
+    distance: float = .4,
+) -> dict:
+    """Navigate from the robot's current position to a map point, then stop.
+
+    Args:
+        x: Optional known map x coordinate, from a recorded location or user input.
+        y: Optional known map y coordinate. For exploration use direction instead.
+        linear: Positive maximum forward speed in metres per second.
+        angular: Positive maximum turning speed in radians per second.
+        reverse: Set true for straight reverse; the tool computes the rear target.
+        direction: Relative exploration direction. The tool calculates coordinates
+            from the actual current pose. This local mode uses current lidar
+            and the whole body, then Nav2 Spin/DriveOnHeading/BackUp; it does
+            not require a static-map route. Known x/y uses global Nav2 planning.
+            back reverses without turning. No coordinates are needed in this mode.
+        distance: Desired local step in metres, default .4, capped at .6 m.
+
+    Returns:
+        The actual navigation result after stopping: arrived, Nav2 status
+        (4 succeeded, 5 cancelled, 6 aborted), start_pose, target, final pose,
+        distance_to_target_m and observation_id. Nav2 plans the path and adjusts
+        linear/angular velocity within the requested limits. Normal navigation
+        finishes facing the destination; reverse keeps the current heading.
+        Local distance is clipped to the current measured body sweep; speed
+        uses the configured braking model. No fixed clearance threshold or
+        automatic retreat is added. Nav2 reports its actual action result.
+    """
+    await stop_velocity()
+    process = await asyncio.create_subprocess_exec(
+        *ros_command('agent/tools/navigate_to.py', ROS_COMMAND),
+        stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+    stdout, stderr = await process.communicate(json.dumps({
+        'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
+        'direction': direction, 'distance': distance,
+    }).encode())
+    if process.returncode:
+        raise RuntimeError(f'navigate_to ROS process exited with code {process.returncode}:\n{stderr.decode().strip()}')
+    return json.loads(stdout)
+
+
+def _reverse_ros(client, distance, speed, cancelled=lambda:False):
+    from nav2_msgs.action import BackUp
+    from rclpy.action import ActionClient
+
+    action = ActionClient(client, BackUp, '/backup')
+    handle = None
+    try:
+        action.wait_for_server(timeout_sec=5.)
+        goal = BackUp.Goal()
+        goal.target.x = float(distance)
+        goal.speed = float(speed)
+        goal.time_allowance.sec = 30
+        client.set_motion(True)
+        handle = client.wait(action.send_goal_async(goal), 5.)
+        result = client.wait(handle.get_result_async(), 35.,cancelled)
+        return {'status': result.status, 'arrived': result.status == 4}
+    finally:
+        client.stop()
+        if handle is not None:
+            client.wait(handle.cancel_goal_async(), 3.)
+        action.destroy()
+
+
+def _forward_ros(client, distance, speed):
+    from nav2_msgs.action import DriveOnHeading
+    from rclpy.action import ActionClient
+
+    action = ActionClient(client, DriveOnHeading, '/drive_on_heading')
+    handle = None
+    try:
+        action.wait_for_server(timeout_sec=5.)
+        goal = DriveOnHeading.Goal()
+        goal.target.x, goal.speed = float(distance), float(speed)
+        goal.time_allowance.sec = math.ceil(distance/speed)+5
+        client.set_motion(True)
+        handle = client.wait(action.send_goal_async(goal), 5.)
+        response = client.wait(handle.get_result_async(), goal.time_allowance.sec+10.)
+        return dict(status=response.status, arrived=response.status == 4)
+    finally:
+        client.stop()
+        if handle is not None:
+            client.wait(handle.cancel_goal_async(), 3.)
+        action.destroy()
+
+
+def _local_ros(client, start, computation, linear):
+    from room_memory.ros_client import pose_xyyaw
+
+    reverse = computation['reverse']
+    if not reverse:
+        turn = math.atan2(computation['target'][1]-start[1], computation['target'][0]-start[0])-start[2]
+        turn = math.atan2(math.sin(turn), math.cos(turn))
+        if abs(turn) > YAW_TOLERANCE_RAD:
+            rotation = _spin_ros(client, turn)
+            if rotation['status'] != 4:
+                return {**rotation,'arrived':False,'reason':'nav2_spin_not_completed'}, computation, linear
+    pose = pose_xyyaw(client.observe().pose)
+    body, scan = read_body_scan(client)
+    sweep = body.options(scan, pose, computation['planned_distance_m'])['back' if reverse else 'front']
+    distance = sweep['planned_distance_m']
+    computation = {**computation, 'target':sweep['target'], 'planned_distance_m':distance,
+                   'body_sweep':sweep, 'reason':'current_lidar_body_sweep'}
+    linear = min(linear, sweep['stopping_speed_m_s'])
+    if distance == 0.:
+        return dict(status=6,arrived=False,reason='no_measured_body_travel'), computation, linear
+    result = _reverse_ros(client,distance,linear) if reverse else _forward_ros(client,distance,linear)
+    return result, computation, linear
+
+
+def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4):
+    import rclpy
+    from rcl_interfaces.msg import Parameter as ParameterMessage
+    from rcl_interfaces.srv import GetParameters, SetParameters
+    from rclpy.parameter import Parameter
+    from room_memory.ros_client import RosClient, pose_xyyaw
+
+    rclpy.init()
+    client = RosClient('agno_navigation')
+    client.stop()
+    initial = client.observe()
+    start = pose_xyyaw(initial.pose)
+    settings = [
+        ('/controller_server', [
+            Parameter('FollowPath.desired_linear_vel', value=float(linear)),
+            Parameter('FollowPath.rotate_to_heading_angular_vel', value=float(angular)),
+            Parameter('general_goal_checker.xy_goal_tolerance', value=XY_TOLERANCE_M),
+            Parameter('general_goal_checker.yaw_goal_tolerance', value=YAW_TOLERANCE_RAD),
+        ]),
+        ('/velocity_smoother', [
+            Parameter('max_velocity', value=[float(linear), 0., float(angular)]),
+            Parameter('min_velocity', value=[-float(linear), 0., -float(angular)]),
+        ]),
+    ]
+    previous = []
+    computation = {}
+    local = direction is not None or reverse or x is None or y is None
+    try:
+        if local:
+            requested = math.dist(start[:2], [x,y]) if reverse and x is not None and y is not None else distance
+            computation = local_target(start,'back' if reverse else direction or 'front',requested)
+            x, y = computation['target']
+            reverse = computation['reverse']
+            settings = settings[1:]  # Native behaviors share the velocity smoother.
+        for node, parameters in settings:
+            reader = client.create_client(GetParameters, node + '/get_parameters')
+            writer = client.create_client(SetParameters, node + '/set_parameters')
+            names = [parameter.name for parameter in parameters]
+            values = client.service(reader, GetParameters.Request(names=names)).values
+            previous.append((writer, [ParameterMessage(name=name,value=value) for name,value in zip(names,values)]))
+            client.service(writer, SetParameters.Request(parameters=[p.to_parameter_msg() for p in parameters]))
+        if local:
+            result, computation, linear = _local_ros(client,start,computation,linear)
+            x,y = computation['target']
+        else:
+            tree = '/project/configs/navigate_body.xml'
+            goal_yaw = math.atan2(y-start[1],x-start[0])
+            result = client.navigate([x,y,goal_yaw],behavior_tree=tree)
+        obs = client.await_stationary(client.get_clock().now().nanoseconds) if local else client.observe()
+        pose = pose_xyyaw(obs.pose)
+        distance_to_target = math.hypot(x - pose[0], y - pose[1])
+        result['arrived'] = result['arrived'] and distance_to_target <= XY_TOLERANCE_M
+    finally:
+        for remote, parameters in previous:
+            client.service(remote, SetParameters.Request(parameters=parameters))
+        client.close()
+        rclpy.shutdown()
+    return {
+        **result, 'start_pose': start, 'target': [x, y], 'pose': pose,
+        'motion_feedback': dict(action='stop',commanded_velocity=dict(linear=0.,angular=0.),
+                               observed_velocity=dict(linear=obs.velocity.linear.x,angular=obs.velocity.angular.z)),
+        'geometry': computation,
+        'execution_mode': 'nav2', 'tool_collision_checks': False,
+        'navigation_mode': 'lidar_local' if local else 'global_route',
+        'reverse': reverse,
+        'speed_limits': {'linear': linear, 'angular': angular},
+        'distance_to_target_m': distance_to_target,
+        'frame_id': 'map', 'observation_id': obs.observation_id,
+    }
+
+
+if __name__ == '__main__':
+    print(json.dumps(navigate_ros(**json.load(sys.stdin))))

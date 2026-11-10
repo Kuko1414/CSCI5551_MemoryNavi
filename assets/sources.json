@@ -1,0 +1,23 @@
+{
+  "course_assets": "Procedurally generated native Webots primitives; no network PROTO or heavy meshes required",
+  "sources": [
+    {
+      "source_path": "/home/kuko1414/MemoryNavi_ws/webots_ws/src/webots_ros2_robomaster-dgx-codex/worlds/complete_apartment_exploration.wbt",
+      "source_commit": "492f92642f42b89c6e42982c539e91a1605f71ec",
+      "source_file_sha256": "11a6aee741c86681599f5062e1a0a2ecd800cb3911a0622f49085e126d645f9c",
+      "reuse": "Layout B selected floor bounds, rounded and rebuilt with simplified furniture and wider apertures"
+    },
+    {
+      "source_path": "/home/kuko1414/MemoryNavi_ws/webots_ws/src/webots_ros2_robomaster-dgx-codex/webots_ros2_robomaster/kinematics.py",
+      "source_commit": "492f92642f42b89c6e42982c539e91a1605f71ec",
+      "source_file_sha256": "65dd0a92c64164dba8d0c97b3b613c427d4d425782a9bf3699bad5f6849c110d",
+      "reuse": "Wheel radius and axle placement; course controller is differential with axial-slip support, not an unchanged mecanum controller"
+    },
+    {
+      "source_path": "/home/kuko1414/MemoryNavi_ws/Kuko1414-workspace-cleanup/tools/build_complete_apartment_memory.py",
+      "source_commit": "8544617987c375fad5e077ca2540d5a03dd3cc06",
+      "source_file_sha256": "74335e8fd28cf1eb0d9e7cc50b27b0821e9009aac2690636ecef0f9b4b17d643",
+      "reuse": "Read-only extraction of source floor polygons; no runtime import or full-framework copy"
+    }
+  ]
+}

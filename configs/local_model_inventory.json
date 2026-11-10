@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "scope": "local model directories, Hugging Face cache and MemoryNavi model assets",
+  "service": {
+    "name": "qwen38-flash",
+    "observed_running": false,
+    "desired_state": "stopped_by_user",
+    "auto_restore": false,
+    "local_api_active": false,
+    "restart_policy": "no"
+  },
+  "processor_runtime": {
+    "transformers": "5.15.1",
+    "torch": "2.13.0+cu130",
+    "vllm": "0.1.dev20073+g8e685d198"
+  },
+  "models": [
+    {
+      "name": "Qwen3.6-35B-A3B-FP8",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-FP8",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 34.89,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 42,
+      "shards_referenced": 42,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "fp8",
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json"
+      ],
+      "processor_preflight": {
+        "name": "Qwen3.6-35B-A3B-FP8",
+        "status": "PASS",
+        "processor_class": "Qwen3VLProcessor",
+        "tensor_shapes": {
+          "input_ids": [
+            1,
+            82
+          ],
+          "attention_mask": [
+            1,
+            82
+          ],
+          "mm_token_type_ids": [
+            1,
+            82
+          ],
+          "pixel_values": [
+            256,
+            1536
+          ],
+          "image_grid_thw": [
+            1,
+            3
+          ]
+        }
+      },
+      "config_sha256": "570ef7ea45a7e1d3de2b1d3c70c4ac3562d0e768acdc195778cb4f4d95025845",
+      "metadata_revisions": {
+        "config.json": "95a723d08a9490559dae23d0cff1d9466213d989",
+        "README.md": "95a723d08a9490559dae23d0cff1d9466213d989"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-speculator.dspark",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-speculator.dspark",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "draft_helper_not_standalone",
+      "allowed_navigation_base": false,
+      "weight_gib": 1.77,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 1,
+      "shards_referenced": 0,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 0,
+      "quant_method": null,
+      "quant_algo": null,
+      "tokenizer_present": false,
+      "processor_files": [],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "586b474cefc2996b39069d95ae220c831915499a1c62b1e70c6426804fede9e5",
+      "metadata_revisions": {
+        "config.json": "53814b238c3a6ce5f332066a6bedb9d179777ede",
+        "README.md": "53814b238c3a6ce5f332066a6bedb9d179777ede"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-NVFP4",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-NVFP4",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 21.82,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 3,
+      "shards_referenced": 3,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "modelopt",
+      "quant_algo": "MIXED_PRECISION",
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json"
+      ],
+      "processor_preflight": {
+        "name": "Qwen3.6-35B-A3B-NVFP4",
+        "status": "PASS",
+        "processor_class": "Qwen3VLProcessor",
+        "tensor_shapes": {
+          "input_ids": [
+            1,
+            82
+          ],
+          "attention_mask": [
+            1,
+            82
+          ],
+          "mm_token_type_ids": [
+            1,
+            82
+          ],
+          "pixel_values": [
+            256,
+            1536
+          ],
+          "image_grid_thw": [
+            1,
+            3
+          ]
+        }
+      },
+      "config_sha256": "58aefa1c9eff7989f431d748f2ddec39446cb1fd2a69acc46e285c6a37b0cecc",
+      "metadata_revisions": {
+        "config.json": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+        "README.md": "1355db6a052410cfd62085d94b58866fd0f2c3c5"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": true,
+      "gpu_inference_verified_this_turn": true,
+      "verified_repository": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "verification_manifest": "configs/qwen36_verified_weights.json"
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-NVFP4-Fast",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-NVFP4-Fast",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 22.02,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 5,
+      "shards_referenced": 5,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "compressed-tensors",
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json",
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "name": "Qwen3.6-35B-A3B-NVFP4-Fast",
+        "status": "PASS",
+        "processor_class": "Qwen3VLProcessor",
+        "tensor_shapes": {
+          "input_ids": [
+            1,
+            82
+          ],
+          "attention_mask": [
+            1,
+            82
+          ],
+          "mm_token_type_ids": [
+            1,
+            82
+          ],
+          "pixel_values": [
+            256,
+            1536
+          ],
+          "image_grid_thw": [
+            1,
+            3
+          ]
+        }
+      },
+      "config_sha256": "46cb11d0ce8048b7efa09694c7725ab8be6f0c02d4b2421c1d89316aae280850",
+      "metadata_revisions": {
+        "config.json": "1c3f884bc99aac2524f6d49bcbac8c88401afd66",
+        "README.md": "1c3f884bc99aac2524f6d49bcbac8c88401afd66"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-NVFP4-kyaky",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-NVFP4-kyaky",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 20.97,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 1,
+      "shards_referenced": 0,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "compressed-tensors",
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json",
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "name": "Qwen3.6-35B-A3B-NVFP4-kyaky",
+        "status": "PASS",
+        "processor_class": "Qwen3VLProcessor",
+        "tensor_shapes": {
+          "input_ids": [
+            1,
+            82
+          ],
+          "attention_mask": [
+            1,
+            82
+          ],
+          "mm_token_type_ids": [
+            1,
+            82
+          ],
+          "pixel_values": [
+            256,
+            1536
+          ],
+          "image_grid_thw": [
+            1,
+            3
+          ]
+        }
+      },
+      "config_sha256": "ba97a4b90b9df1bac81e76e7013a3eb535fee25f7d045e76e41aa4415f8decc9",
+      "metadata_revisions": {
+        "config.json": "5a7eae35485cfafadf088012cf9687474a64f40b",
+        "README.md": "5a7eae35485cfafadf088012cf9687474a64f40b"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "multilingual-e5-small-614241f",
+      "path": "/home/kuko1414/model/multilingual-e5-small-614241f",
+      "base_model_id_declared": "multilingual-e5-small",
+      "kind": "text_embedding",
+      "allowed_navigation_base": false,
+      "weight_gib": 0.44,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 1,
+      "shards_referenced": 0,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 0,
+      "quant_method": null,
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+      "metadata_revisions": {},
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "Qwen3.6-27B-NVFP4",
+      "path": "/home/kuko1414/model/Qwen3.6-27B-NVFP4",
+      "base_model_id_declared": "Qwen/Qwen3.6-27B",
+      "kind": "vlm_outside_current_whitelist",
+      "allowed_navigation_base": false,
+      "weight_gib": 20.42,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 3,
+      "shards_referenced": 3,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "modelopt",
+      "quant_algo": "MIXED_PRECISION",
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json",
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "c04a19ba293737ad7be4f6e96d6666cb7e479cbe19ecc0c289fad267135b0338",
+      "metadata_revisions": {
+        "config.json": "0893e1606ff3d5f97a441f405d5fc541a6bdf404",
+        "README.md": "0893e1606ff3d5f97a441f405d5fc541a6bdf404"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-NVFP4-RedHatAI",
+      "path": "/home/kuko1414/model/Qwen3.6-35B-A3B-NVFP4-RedHatAI",
+      "base_model_id_declared": "Qwen/Qwen3.6-35B-A3B",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 23.32,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 3,
+      "shards_referenced": 3,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "compressed-tensors",
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "name": "Qwen3.6-35B-A3B-NVFP4-RedHatAI",
+        "status": "PASS",
+        "processor_class": "Qwen3VLProcessor",
+        "tensor_shapes": {
+          "input_ids": [
+            1,
+            82
+          ],
+          "attention_mask": [
+            1,
+            82
+          ],
+          "mm_token_type_ids": [
+            1,
+            82
+          ],
+          "pixel_values": [
+            256,
+            1536
+          ],
+          "image_grid_thw": [
+            1,
+            3
+          ]
+        }
+      },
+      "config_sha256": "2af7513fb092e80e64480b8a9155c1347f6a742c958aa35448b0842f5fdaeac8",
+      "metadata_revisions": {
+        "config.json": "e94a930c8e9b8a7d3763e449289c261c9c7d3e5e",
+        "README.md": "e94a930c8e9b8a7d3763e449289c261c9c7d3e5e"
+      },
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "fc694b54fb0174e0913e6adf86691ef85a4ead47-fp8hybrid",
+      "path": "/home/kuko1414/.cache/huggingface/hub/models--nvidia--Qwen3.8-Flash-Next-NVFP4/snapshots/fc694b54fb0174e0913e6adf86691ef85a4ead47-fp8hybrid",
+      "base_model_id_declared": "Qwen/Qwen3.8-Flash-Next",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 120.86,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 11,
+      "shards_referenced": 11,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "modelopt",
+      "quant_algo": "MIXED_PRECISION",
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json",
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "deef67a61f3311faf051b23dc4192f442c7fee4f9cd2f38cbcbe4da55c763a80",
+      "metadata_revisions": {},
+      "snapshot_directory_revision": "fc694b54fb0174e0913e6adf86691ef85a4ead47-fp8hybrid",
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "fc694b54fb0174e0913e6adf86691ef85a4ead47",
+      "path": "/home/kuko1414/.cache/huggingface/hub/models--nvidia--Qwen3.8-Flash-Next-NVFP4/snapshots/fc694b54fb0174e0913e6adf86691ef85a4ead47",
+      "base_model_id_declared": "Qwen/Qwen3.8-Flash-Next",
+      "kind": "navigation_vlm",
+      "allowed_navigation_base": true,
+      "weight_gib": 123.57,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 11,
+      "shards_referenced": 11,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 333,
+      "quant_method": "modelopt",
+      "quant_algo": "MIXED_PRECISION",
+      "tokenizer_present": true,
+      "processor_files": [
+        "video_preprocessor_config.json",
+        "preprocessor_config.json",
+        "processor_config.json"
+      ],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "deef67a61f3311faf051b23dc4192f442c7fee4f9cd2f38cbcbe4da55c763a80",
+      "metadata_revisions": {},
+      "snapshot_directory_revision": "fc694b54fb0174e0913e6adf86691ef85a4ead47",
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    },
+    {
+      "name": "goal-e5-614241f-01",
+      "path": "/home/kuko1414/MemoryNavi_ws/models/goal-e5-614241f-01",
+      "base_model_id_declared": "multilingual-e5-small",
+      "kind": "text_embedding",
+      "allowed_navigation_base": false,
+      "weight_gib": 0.44,
+      "weight_size_scope": "sum of logical safetensors bytes, not runtime GPU memory",
+      "shards_found": 1,
+      "shards_referenced": 0,
+      "header_and_index_check": "PASS",
+      "header_errors": [],
+      "vision_tensor_count": 0,
+      "quant_method": null,
+      "quant_algo": null,
+      "tokenizer_present": true,
+      "processor_files": [],
+      "processor_preflight": {
+        "status": "NOT_RUN"
+      },
+      "config_sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+      "metadata_revisions": {},
+      "snapshot_directory_revision": null,
+      "full_weight_checksums_verified": false,
+      "gpu_inference_verified_this_turn": false
+    }
+  ],
+  "missing_allowed_model": "Qwen/Qwen3.8-27B",
+  "not_verified": [
+    "GPU inference of other 35B variants",
+    "Full weight checksums of other variants",
+    "Controlled deployment performance ranking",
+    "Formal navigation pilot and experiment matrix"
+  ],
+  "notes": [
+    "Flash-Next has prior successful navigation smoke evidence, but is deliberately stopped now.",
+    "Model config architecture aliases do not change the declared Qwen generation.",
+    "Fast is a directory/variant label, not a measured Spark speed claim."
+  ],
+  "active_service": {
+    "name": "csci5551-qwen36",
+    "endpoint": "http://127.0.0.1:8011/v1",
+    "profile": "qwen36_35b",
+    "desired_state": "running_by_user",
+    "config": "configs/qwen36_spark.json"
+  },
+  "team_api": {
+    "container": "csci5551-qwen-api",
+    "endpoint": "http://100.100.1.71:8012/v1",
+    "authentication": "per-member Bearer key",
+    "members": 2,
+    "engine_max_num_seqs": 1
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "layout_a_task_1",
+    "layout": "layout_a",
+    "instruction": "Go to the refrigerator.",
+    "start": [
+      1,
+      2,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_a_task_2",
+    "layout": "layout_a",
+    "instruction": "Go to the blue couch.",
+    "start": [
+      10,
+      2,
+      3.141592653589793
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_a_task_3",
+    "layout": "layout_a",
+    "instruction": "Find the red chair in the office.",
+    "start": [
+      10,
+      2,
+      3.141592653589793
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_a_task_4",
+    "layout": "layout_a",
+    "instruction": "Go to the cabinet near the desk.",
+    "start": [
+      1,
+      2,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_a_task_5",
+    "layout": "layout_a",
+    "instruction": "Find the microwave in the office.",
+    "start": [
+      1,
+      2,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_b_task_1",
+    "layout": "layout_b",
+    "instruction": "Go to the refrigerator.",
+    "start": [
+      -8,
+      -4,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_b_task_2",
+    "layout": "layout_b",
+    "instruction": "Go to the blue couch.",
+    "start": [
+      -1.9,
+      -5,
+      3.141592653589793
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_b_task_3",
+    "layout": "layout_b",
+    "instruction": "Find the red chair in the kitchen.",
+    "start": [
+      -7.7,
+      -10,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_b_task_4",
+    "layout": "layout_b",
+    "instruction": "Go to the cabinet in the bedroom.",
+    "start": [
+      -8,
+      -4,
+      0
+    ],
+    "split": "test"
+  },
+  {
+    "id": "layout_b_task_5",
+    "layout": "layout_b",
+    "instruction": "Find the microwave in the living room.",
+    "start": [
+      -1.9,
+      -5,
+      3.141592653589793
+    ],
+    "split": "test"
+  }
+]

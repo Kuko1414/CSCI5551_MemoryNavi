@@ -1,0 +1,121 @@
+{
+  "repository": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+  "revision": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+  "all_match": true,
+  "weight_count": 3,
+  "checks": [
+    {
+      "file": "chat_template.jinja",
+      "bytes": 7764,
+      "algorithm": "git_blob_sha1",
+      "expected": "a8755d827c0a7b614c246c4060dfd58ab352a8ff",
+      "actual": "a8755d827c0a7b614c246c4060dfd58ab352a8ff",
+      "match": true
+    },
+    {
+      "file": "config.json",
+      "bytes": 58110,
+      "algorithm": "git_blob_sha1",
+      "expected": "ec1f82c006fd5db6d0b5fa1a59e16fbda9a5c1dd",
+      "actual": "ec1f82c006fd5db6d0b5fa1a59e16fbda9a5c1dd",
+      "match": true
+    },
+    {
+      "file": "configuration.json",
+      "bytes": 58,
+      "algorithm": "git_blob_sha1",
+      "expected": "d24dba949ee1fe70cc810e4c4709a0bddf4e06ba",
+      "actual": "d24dba949ee1fe70cc810e4c4709a0bddf4e06ba",
+      "match": true
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 202,
+      "algorithm": "git_blob_sha1",
+      "expected": "023756cfadf88e5bf69eefeee3e172f38c448d64",
+      "actual": "023756cfadf88e5bf69eefeee3e172f38c448d64",
+      "match": true
+    },
+    {
+      "file": "hf_quant_config.json",
+      "bytes": 35085,
+      "algorithm": "git_blob_sha1",
+      "expected": "8deefe44cc69cfab994141ea6b9493b03c864061",
+      "actual": "8deefe44cc69cfab994141ea6b9493b03c864061",
+      "match": true
+    },
+    {
+      "file": "model-00001-of-00003.safetensors",
+      "bytes": 10006877608,
+      "algorithm": "sha256",
+      "expected": "07141c2db92e47bc08777132cd1a0323faf300eab3a7d7c111bc2bf075fda050",
+      "actual": "07141c2db92e47bc08777132cd1a0323faf300eab3a7d7c111bc2bf075fda050",
+      "match": true
+    },
+    {
+      "file": "model-00002-of-00003.safetensors",
+      "bytes": 10003595752,
+      "algorithm": "sha256",
+      "expected": "6dea9c759a0f941cf9e1cc1501216b0e107966a66c90425050e212efbd053f02",
+      "actual": "6dea9c759a0f941cf9e1cc1501216b0e107966a66c90425050e212efbd053f02",
+      "match": true
+    },
+    {
+      "file": "model-00003-of-00003.safetensors",
+      "bytes": 3413864960,
+      "algorithm": "sha256",
+      "expected": "9758875fc55e49561165f4a44342b654c123c3e25c6811b34abb83553fb1a164",
+      "actual": "9758875fc55e49561165f4a44342b654c123c3e25c6811b34abb83553fb1a164",
+      "match": true
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 13726227,
+      "algorithm": "sha256",
+      "expected": "d67403a4e9793c0ba8a136baf14b3b76ec7b32c822267978084895e07ebd8a3e",
+      "actual": "d67403a4e9793c0ba8a136baf14b3b76ec7b32c822267978084895e07ebd8a3e",
+      "match": true
+    },
+    {
+      "file": "preprocessor_config.json",
+      "bytes": 390,
+      "algorithm": "git_blob_sha1",
+      "expected": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+      "actual": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+      "match": true
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 12807982,
+      "algorithm": "sha256",
+      "expected": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "actual": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "match": true
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 16718,
+      "algorithm": "git_blob_sha1",
+      "expected": "28d96ff303d1d20350185caf4bf037045916ed35",
+      "actual": "28d96ff303d1d20350185caf4bf037045916ed35",
+      "match": true
+    },
+    {
+      "file": "video_preprocessor_config.json",
+      "bytes": 385,
+      "algorithm": "git_blob_sha1",
+      "expected": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+      "actual": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+      "match": true
+    },
+    {
+      "file": "vocab.json",
+      "bytes": 6722759,
+      "algorithm": "git_blob_sha1",
+      "expected": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176",
+      "actual": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176",
+      "match": true
+    }
+  ],
+  "checked_on": "2026-11-06"
+}

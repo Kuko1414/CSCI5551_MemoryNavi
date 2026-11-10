@@ -1,0 +1,33 @@
+name: csci5551-simulation
+# Complete Linux simulator retained for reproducibility. On this Windows host,
+# use scripts/native-stack.ps1 and compose.native.yaml for smooth NVIDIA rendering.
+services:
+  simulation:
+    image: csci5551-simulation:humble-r2025a
+    build:
+      context: .
+      dockerfile: docker/Simulation.Dockerfile
+    init: true
+    shm_size: 1gb
+    environment:
+      LAYOUT: ${LAYOUT:-complete_apartment}
+      SIM_RENDERING: ${SIM_RENDERING:-off}
+      DISPLAY: :0
+      MESA_D3D12_DEFAULT_ADAPTER_NAME: NVIDIA
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib
+    devices:
+      - /dev/dxg:/dev/dxg
+    volumes:
+      - type: bind
+        source: /mnt/host/wslg
+        target: /mnt/wslg
+        read_only: true
+      - type: bind
+        source: /mnt/host/wslg/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: true
+      - type: bind
+        source: /usr/lib/wsl
+        target: /usr/lib/wsl
+        read_only: true
+      - ./results:/project/results
