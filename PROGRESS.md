@@ -2,6 +2,12 @@
 
 更新：2026-11-09（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
 
+## 2026-11-09 README 中英文分版，英文为默认入口
+
+按用户要求将根目录 `README.md` 改为英文主版，新增 `README.zh-CN.md`，顶部提供双向语言切换。两版保持相同章节与命令，覆盖研究边界、Windows 原生 Webots/Docker 安装启动、Agno 会话与工具、只读几何/语义记忆、独立客户端、Spark 与正式 ROS 实验流程。同步纠正旧 README 的两级 costmap 局部运动、0.05 m/s 固定倒车上限及已暂停距离监督描述，按当前源码说明实时雷达/整车扫掠、DriveOnHeading/BackUp 和全局地图导航的分工。公开 README 只链接仓库中发布的文件；明确 docs/测试/results 为本地材料，首次安装步骤不依赖被忽略的文档。
+
+验证：每版24个本地链接均指向将发布的文件，15个代码块闭合，Python示例可解析；两版命令除提示文字/注释翻译外一致，语言切换与UTF-8编码检查通过，`git diff --check` 无错误。证据：[README检查](results/readme_bilingual_20261109/check.json)。只修改两份 README 与本进度，未更改代码、依赖或忽略规则，未调用模型、运动、重启服务或重建镜像。用户授权在 `work/current-state-20261109` 提交并推送，远程提交状态以 Git 及本地 `results/readme_bilingual_20261109/publish.json` 为准。
+
 ## 2026-11-09 当前分支首次 Git 交付
 
 用户要求提交并推送当前内容，随后提供 GitHub 仓库 `Kuko1414/CSCI5551_MemoryNavi` 及提交身份。仅为当前项目配置作者和 origin；目标分支为 `work/current-state-20261109`。远程核对仅有 main，本轮以独立初始快照交付当前工作树，不合并或改写 main。核对首次交付清单共163个文件、约1.65 MB，保留现有源码、配置、地图、记忆快照、原proposal及根目录说明；`docs/`、`test/`、`tests/`、`results/`、真实 `.env`、凭据、缓存和本地运行产物按现有规则排除。清单已暂存且工作区与暂存内容一致；待提交文本未发现所检查的常见token/私钥模式，详细忽略规则验证见上一条记录。本轮没有修改业务逻辑或重新运行导航。提交与推送状态以 Git 实际分支/提交及本地 `results/git_publish_20261109/check.json` 核对记录为准，不将源码交付当作新的实验结果。
