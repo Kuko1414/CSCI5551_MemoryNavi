@@ -1,19 +1,23 @@
-"""Agno observation tool and its WSL ROS execution entry point."""
+"""Agno observation tool and its ROS execution entry point."""
 from __future__ import annotations
 
 import asyncio
 import base64
 import json
 import math
-import subprocess
 import sys
 from typing import Literal
+
+if __package__:
+    from .observation_geometry import store_observation
+else:
+    from observation_geometry import store_observation
 
 if __package__:
     from agno.media import Image
     from agno.tools.function import ToolResult
 
-    from ..ros_transport import ros_command
+    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
     from .publish_velocity import stop_velocity
 
 
@@ -47,13 +51,16 @@ async def get_observation(direction: Literal['front', 'left', 'right', 'doorway'
             then requests a return to that yaw. Use before crossing a doorway
             from an open approach position. Read each frame's actual pose and
             heading_restored; the fixed camera requires the whole robot to turn.
+            Use the returned observation_id with pose_projection(bbox=...,
+            observation_id=...) to measure a selected object's visible surface
+            using this exact frame's aligned depth. Boxes use 0..1000 coordinates.
     """
     await stop_velocity()
     process = await asyncio.create_subprocess_exec(
         *ros_command('agent/tools/get_observation.py', ROS_COMMAND),
         stdin=asyncio.subprocess.PIPE,
         stdout=asyncio.subprocess.PIPE,
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        **SUBPROCESS_OPTIONS,
     )
     stdout, _ = await process.communicate(json.dumps(direction).encode())
     result = json.loads(stdout)
@@ -80,7 +87,7 @@ def _spin_ros(client, turn):
         goal.time_allowance.sec = 30
         client.set_motion(True)
         handle = client.wait(spin.send_goal_async(goal), 5.)
-        return dict(status=client.wait(handle.get_result_async(), 35.).status)
+        return dict(status=client.wait(handle.get_result_async(), 35., simulation_time=True).status)
     finally:
         client.stop()
         if handle is not None:
@@ -94,6 +101,7 @@ def _frame(client, direction, start, turn, status, reason):
     from room_memory.ros_client import pose_xyyaw
     obs = client.await_stationary(client.get_clock().now().nanoseconds)
     pose = pose_xyyaw(obs.pose)
+    store_observation(obs, pose)
     actual_turn = math.atan2(math.sin(pose[2]-start[2]), math.cos(pose[2]-start[2]))
     rgb = np.frombuffer(obs.rgb.data, dtype=np.uint8).reshape(obs.rgb.height, obs.rgb.width, 3)
     _, jpeg = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))

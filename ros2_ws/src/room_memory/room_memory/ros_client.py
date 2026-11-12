@@ -33,11 +33,12 @@ class RosClient(Node):
         self._runner_executor=MultiThreadedExecutor(num_threads=2);self._runner_executor.add_node(self)
         self.thread=threading.Thread(target=self._runner_executor.spin,daemon=True);self.thread.start()
 
-    def wait(self,future,timeout,cancelled=lambda:False):
-        deadline=time.monotonic()+timeout
+    def wait(self,future,timeout,cancelled=lambda:False,simulation_time=False):
+        clock=(lambda:self.get_clock().now().nanoseconds/1e9) if simulation_time else time.monotonic
+        deadline=clock()+timeout
         while not future.done():
             if cancelled():raise OperationCancelled('cancelled')
-            if time.monotonic()>deadline:raise TimeoutError('ros_operation_timeout')
+            if clock()>deadline:raise TimeoutError('ros_operation_timeout')
             time.sleep(.02)
         return future.result()
 
@@ -86,7 +87,7 @@ class RosClient(Node):
             self.destroy_client(client)
         return result.episode
 
-    def navigate(self,pose,timeout=120.,cancelled=lambda:False,behavior_tree=''):
+    def navigate(self,pose,timeout=120.,cancelled=lambda:False,behavior_tree='',simulation_time=False):
         if cancelled():raise OperationCancelled('cancelled')
         ready_deadline=time.monotonic()+20.
         while time.monotonic()<ready_deadline:
@@ -102,7 +103,7 @@ class RosClient(Node):
         try:
             handle=self.wait(self.nav.send_goal_async(goal),5.,cancelled)
             if not handle.accepted:raise RuntimeError('nav_goal_rejected')
-            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,cancelled)
+            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,cancelled,simulation_time)
             self.active_nav=None
             return dict(status=result.status,arrived=result.status==4)
         finally:

@@ -4,13 +4,13 @@ from agno.os import AgentOS
 from starlette.middleware.cors import CORSMiddleware
 
 from .config import HOST, PORT
-from .definition import agent
+from .definition import create_agent
 from .tools.publish_velocity import velocity_lifespan
 
 agent_os = AgentOS(
     id="memorynavi-os",
     name="MemoryNavi",
-    agents=[agent],
+    agents=[create_agent()],
     telemetry=False,
     lifespan=velocity_lifespan,
 )

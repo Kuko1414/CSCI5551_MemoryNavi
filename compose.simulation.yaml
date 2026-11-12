@@ -1,6 +1,6 @@
 name: csci5551-simulation
-# Complete Linux simulator retained for reproducibility. On this Windows host,
-# use scripts/native-stack.ps1 and compose.native.yaml for smooth NVIDIA rendering.
+# Complete Linux runtime; Windows hosts this development container through WSLg.
+# The native Windows renderer remains a separate development alternative.
 services:
   simulation:
     image: csci5551-simulation:humble-r2025a

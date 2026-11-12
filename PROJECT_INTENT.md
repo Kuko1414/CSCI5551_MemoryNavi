@@ -1,6 +1,6 @@
 # 项目思想：Selective Room Memory for Low-Cost Indoor Robot Navigation
 
-最后更新：2026-11-09（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
+最后更新：2026-11-11（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
 
 ## 1. 一句话目标
 
@@ -43,6 +43,9 @@ SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到�
 
 - 课程：CSCI5551 研究生项目；保留根目录 proposal，不覆盖原始 PDF。
 - ROS 2 为核心，Webots 为仿真器；机器人运行环境为 Ubuntu 22.04 容器，现有 Spark 宿主机不要求降级。
+- 2026-11-11 用户再次明确 Linux 为实际运行环境，Windows 仅用于开发。Agno 工具须原生兼容 Linux；Docker 默认容器/入口按宿主平台选择，Windows 专用进程参数仅在 Windows 使用。后文 Windows 仿真优化保留为开发配置与历史证据，不是部署环境要求。
+- 同日用户进一步明确Agent封装须支持Python代码自动注入提示词、skill及tools，终端启动main.py即执行任务，不需要聊天界面/手动对话。run_task()/arun_task()供程序调用，所选skill正文预加载；保留原生Agno Agent/OpenAILike和既有工具，交互CLI与HTTP服务仅为可选入口。
+- 同日七项Linux仿真任务暴露超时、目标距离缺失、任务收尾和运动精度问题后，用户明确要求修复。Agno运动可按仿真时钟等待，现有pose_projection接入同帧RGB-D目标框测距/接近点，stop支持显式结束任务，Linux与原生开发共用派生Nav2配置；不向Agent注入物体真值，不改变正式三策略的默认墙钟预算或恢复已暂停的工具监督。实际效果以PROGRESS证据为准。
 - 主实验输入为“JSON 历史记忆＋当前相机图像”；历史证据图片保留，但不默认输入模型。
 - 使用已知几何地图和仿真真值定位；自动语义建图、SLAM、操作抓取、实机部署不属于核心必做范围。
 - 任务为跨房间单目标导航，包含直接目标、同义词和适量对象消歧；间接意图不是主任务。

@@ -2,6 +2,7 @@
 set -e
 layout="${LAYOUT:-layout_a}"
 mkdir -p /project/results/docker /tmp/room-memory
+python3 /project/scripts/configure_native_nav2.py /tmp/room-memory/nav2_agent.yaml
 
 # All processes share one network namespace: controller TCP and DDS stay local.
 # No model service or paid API request is started by this simulation stack.
@@ -24,7 +25,8 @@ PY
     --ros-args -p project_root:=/project -p "layout:=$layout" \
     > /tmp/room-memory/bridge.log 2>&1 &
 bridge_pid=$!
-ros2 launch room_memory_bringup navigation.launch.py \
-    project_root:=/project "layout:=$layout" > /tmp/room-memory/nav.log 2>&1 &
+ros2 launch /project/ros2_ws/src/room_memory_bringup/launch/navigation.launch.py \
+    project_root:=/project "layout:=$layout" nav2_params:=/tmp/room-memory/nav2_agent.yaml \
+    > /tmp/room-memory/nav.log 2>&1 &
 nav_pid=$!
 wait -n "$webots_pid" "$bridge_pid" "$nav_pid"

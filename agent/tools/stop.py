@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import asyncio
 import json
-import subprocess
 import sys
 
 if __name__ != '__main__':
-    from ..ros_transport import ros_command
+    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
     from .publish_velocity import pause_velocity
 
 
@@ -22,28 +21,49 @@ exec /usr/bin/python3 agent/tools/stop.py
 """
 
 
-async def stop(enabled: bool = False) -> dict:
+async def stop(enabled: bool = False, finish: bool = False, report: str = '') -> dict:
     """Set the bottom-level motor-enable flag and report pose and velocity.
 
     Args:
         enabled: Pass false to stop directly at the motors. This is the
             /set_motion_enabled flag; true releases the motion disable.
+        finish: True only when ending the entire task, including an honest
+            incomplete/blocked result. False for initial or intermediate stops.
+        report: Final report when finish=True, including actual visual frame,
+            measured target distance, completion and any unmet requirements.
 
     Returns:
         Motion-enable state, stationary pose, measured velocity and observation
         ID. Continuous velocity publication is paused without publishing a new
         velocity command. Stopping also cancels active Nav2 navigation and backup.
-        A progress report does not end the agent's task.
+        finish=True ends the Agno run after the actual stop result is returned.
     """
     await pause_velocity()
     process = await asyncio.create_subprocess_exec(
         *ros_command('agent/tools/stop.py', ROS_COMMAND),
         stdin=asyncio.subprocess.PIPE,
         stdout=asyncio.subprocess.PIPE,
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        **SUBPROCESS_OPTIONS,
     )
     stdout, _ = await process.communicate(json.dumps(enabled).encode())
-    return json.loads(stdout)
+    result = json.loads(stdout)
+    if finish:
+        result.update(task_finished=True, report=report)
+    return result
+
+
+def finish_stop(fc):
+    """Use Agno's native per-call stop flag after the motor command completes."""
+    finished = fc.arguments.get('finish', False) and not fc.arguments.get('enabled', False)
+    fc.function.stop_after_tool_call = finished
+    fc.function.show_result = finished
+
+
+def stop_function(entrypoint=stop):
+    from agno.tools.function import Function
+    function = Function.from_callable(entrypoint)
+    function.post_hook = finish_stop
+    return function
 
 
 def stop_ros(enabled):

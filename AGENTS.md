@@ -18,6 +18,8 @@
 
 ## 工作方式
 
+- 2026-11-11 用户进一步明确封装须由Python代码自动注入提示词、skill和tools，终端启动脚本即执行任务，不打开聊天窗口或等待输入。当前主入口main.py执行代码定义的TASK，位置参数可覆盖；agent.run_task()/arun_task()供程序直接调用。所选skill正文首次请求前注入；每次构造一个原生Agent，session_id可延续历史。交互agent.cli和service/manage仅为可选入口，不自动启动。
+- 2026-11-11 用户明确实际运行在 Linux，Windows 仅作开发。Agno 工具不得无条件使用 Windows 专用常量；Linux Docker 默认 csci5551-room-memory / room-memory-entrypoint，Windows 开发默认 csci5551-native-ros-1 / sim-entrypoint.sh，操作员可分别覆盖容器和入口。下文 Windows 运行实测是开发历史，不代表部署环境要求。
 - 用户后续明确指示优先于项目文档；发现冲突时更新核心说明和进度，保留变更依据。不要将工程草案中的默认值写成用户已经确认的结论。
 - 先完成最小导航闭环，再增加记忆策略和实验功能；不复制 MemoryNavi 的完整历史框架。
 - 保存原始 proposal；审查输出单独成文，不能在审查中替作者自动改写被审材料。
@@ -41,6 +43,10 @@ Phase 0 配置见 [审查准备](docs/reviews/2026-11-06-engineering/PHASE0_REVI
 每次交付更新 PROGRESS，列明改动、验证、证据和待办。核心思想保持稳定，详细日志留在结果目录。
 
 ## 已运行原型
+
+2026-11-11用户随后要求先全部重启再重跑七项。已重启完整Linux容器内Webots/bridge/Nav2，每项新Agent进程/会话，任务间不复位。结果：冰箱0.571962m、room_1床0.741778m和原地只读通过；电视把室外烤架/背景误认为目标，room_2未找到床，沙发原生Nav2受阻反复无位移后人工取消，doorway在同一受阻位置三次Spin均中止。没有实际接触，最终停车约(-2.043715,-7.690131,2.401007)，所有任务/工具已结束，仿真保持运行。不得沿用下文开阔位置的回正成功，把这轮误写为全部通过；详见PROGRESS及results/agent-seven-restart-20261111。
+
+2026-11-11 最新修复覆盖下文旧状态：Agno动作结果等待按仿真时间，正式task_server默认墙钟不变；get_observation保存同帧RGB-D，pose_projection(observation_id,bbox)返回所选表面测距、裁图和approach_target，移动后重测，不能把surface_point作为导航落点或当作真值评分。最终stop(finish=True,report=...)由原生Function.post_hook结束run，普通stop不结束。Linux完整容器与原生开发共用Agent Nav2配置，现有容器仅重载Nav2保留位姿，新镜像已构建。当前ROS侧工具共10个（含body_geometry、observation_geometry），仍不得复制宿主room_memory.py。149项测试通过，真实冰箱表面0.446910m、原地只读及doorway回正0.023368rad通过；其余四项未重跑，慢渲染和偶发全局规划失败仍存在。模型与正式三策略未改，不恢复旧碰撞监督；真实状态与证据以PROGRESS最新条目为准。
 
 2026-11-08 用户最新要求仅开放记忆查询，并通过一个 Agno Toolkit 暴露内部函数。Agent 注册 `RoomMemoryTools()`，只暴露 query_room_memory；add_room_memory/update_room_memory 方法及注册项已注释保留。按操作员 ROOM_MEMORY_LAYOUT 读取 `agent/.runtime/room_memory/<layout>.json`，否则只读 CURRENT 快照，没有则返回空；查询不创建/修改文件。不得用公寓世界真值清单填充未知探索记忆。新发现只留会话，正式实验的固定快照及三策略保持原契约。45 项 Agent 测试通过，服务未自动重启，真实模型记忆探索未验收。
 

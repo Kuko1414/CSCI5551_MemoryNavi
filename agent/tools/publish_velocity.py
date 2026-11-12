@@ -1,14 +1,13 @@
-"""Continuous velocity tool and its WSL ROS execution entry point."""
+"""Continuous velocity tool and its ROS execution entry point."""
 from __future__ import annotations
 
 import asyncio
 from contextlib import asynccontextmanager
 import json
-import subprocess
 import sys
 
 if __name__ != '__main__':
-    from ..ros_transport import ros_command
+    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
 
 
 ROS_COMMAND = """\
@@ -52,7 +51,7 @@ async def publish_velocity(linear: float, angular: float) -> dict:
             *ros_command('agent/tools/publish_velocity.py', ROS_COMMAND),
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
-            creationflags=subprocess.CREATE_NO_WINDOW,
+            **SUBPROCESS_OPTIONS,
         )
     return await _send_velocity(linear, angular)
 

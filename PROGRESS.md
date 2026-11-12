@@ -1,6 +1,178 @@
 # 项目进度
 
-更新：2026-11-09（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+更新：2026-11-11（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+
+## 2026-11-11 提交并推送本轮Agent与文档改动
+
+用户要求将当前内容推送到Git。目标沿用origin的work/current-state-20261109，不改main。提交范围为29个已修改/新增源码和说明文件，包含Linux工具兼容、Python任务工厂与main/runner、同帧RGB-D测距、显式结束任务、仿真时钟等待、Nav2派生配置加载修复、Windows纯Python SQLAlchemy依赖，以及中英文README和结构/进度说明。远程检查仍为此前7f54cf9，与本地提交起点一致；git diff --check通过。依赖/导航测试与真实任务结果沿用本会话上方已记录证据，本次Git操作不重跑模型、导航、镜像构建或服务重启。真实.env、凭据、会话库、docs/tests和results继续按既有规则排除，不修改忽略规则。最终commit/push状态以Git和[本地发布记录](results/git_publish_20261111/publish.json)为准。
+
+## 2026-11-11 README同步当前完整Linux仿真与任务用法
+
+按用户要求同步中英文README。补充最近完整Linux容器的构建/重建、Agent环境配置、实际Nav2参数查询、运行/直接停车及日志关闭步骤，区分随仓WSLg Compose、原生Linux图形适配和可选Windows原生栈。说明仿真镜像不内置完整Agno应用，容器内Agent使用独立目录/venv，重建须另行部署；新增两卧室找床和doorway用例、RunOutput工具结果解读，澄清run结束/回正成功不等于目标或两侧观察完成。更新配置加载修复、速度链路、Toolkit本地查询及当前开发验收限制，明确先停车再关闭栈。每版31个本地链接、11个锚点有效，43个代码块闭合，13段Python可AST解析；13组Python结构、29组命令/环境块双语一致（仅提示文字/注释翻译），git diff --check通过。仅改两版README和本进度；未执行示例模型请求、运动、容器重启或构建，纯文档变更不重跑单元测试。
+
+## 2026-11-11 更新工作区结构与当前调用关系
+
+按用户要求对照当前源码更新structure.md：补齐main/runner/工厂的无界面任务入口、提示词/skill/tools注入、可选CLI/HTTP、只读Toolkit直接读JSON及其与正式task_server三策略的边界。目录补充Docker入口、共享Nav2派生配置/launch、临时RGB-D帧和本地工件范围；区分Linux运行目标、Windows/WSLg Compose和原生图形开发。修正Agent雷达局部图、行为速度平滑链路、DriveOnHeading/BackUp/Spin动作及完整仿真查询命令，并注明inside.py固定Spark容器。新增Agno调用图并保留正式流程图。32个本地链接有效，5个代码块闭合，入口、ROS命名及启动参数已对照源码，git diff --check通过。只改structure.md及本进度，不调用模型、运动、重启或改生产配置；纯文档变更没有重跑单元测试。
+
+## 2026-11-11 任务3、4、7再次复测已结束（均未完成）
+
+用户要求重新做room_1床、room_2床和最后的doorway左右观察回正，按3、4、7顺序执行。沿用当前Linux Docker仿真，从约(-1.913990,-8.377515,1.251308)开始，不重启、不复位，任务间不复位；每项独立Python进程/session，2400秒墙钟上限。生产Agent、模型、skill及Nav2配置不改，新增结果目录独立记录，旧七项不覆盖。运行前确认容器活动、没有其他Agent/临时机器人任务；三项均已主动结束，无人工中断、预算耗尽或API错误，但均未完成用户任务。
+
+第3项95.121秒，13次记录函数/6次导航请求，6次均status=6；独立127帧遥测路径0.052182m，无新增接触。仍在门口，最后图像为暖气片、门、纸箱，未到room_1、没有床确认或目标测距，主动停车22158并报告未完成，清理停车22160。
+
+第4项73.930秒，10次记录函数/4次导航请求，4次均status=6；独立98帧遥测路径0.155542m，无新增接触。未到room_2、未看到床、没有测距，主动停车22258报告未完成，清理停车22260。不能把模型“所有方向无法移动”的描述当作连续动作空间无解的证明。
+
+第7项26.196秒，2次记录函数：一次doorway和最终停车。左请求+1.047198rad、实际+0.084718rad（4.85度），右段请求-1.131916rad、实际-0.087349rad（-5.00度），帧22270/22275，均status=6/completed=false。回正status=4、heading_restored=true，误差0.003505rad（0.201度）。独立36帧最大平移1.21e-11m，无新增接触，主动停车22296。两侧未完成，整体仍失败；模型原报告“任务完成”开头与正文承认失败矛盾，保留原文并在摘要人工验收中纠正，task_finished=true仅代表run结束。
+
+运行后只读参数仍为雷达局部图、Smac及20Hz/0.04/0.4rad/s，旧launch回退未复发。新位置雷达最近0.199408m、距矩形车身约0.052056m，full_rotation_clear=false；局部轮廓成本253，145个全圈样本中114个碰撞。任务7两侧日志均为Collision Ahead - Exiting Spin，回正成功。没有关闭碰撞、缩车身、清图、复位或干预Agent运动。本轮没有重复历史单元测试，真实工具/图像及遥测单列为开发复测，不换算正式成功率。
+
+全部Agent、遥测和临时ROS工具进程已退出；仿真/Nav2保留。最终清理停车22298，motion_enabled=false，位姿约(-1.870948,-8.180541,1.372546)，线角速度近零；之后只读诊断22353仍在同处。收尾12个JSON、311行JSONL解析通过，三项摘要及停车帧齐全，18个本地链接有效，git diff --check通过。证据：[本轮完整记录](results/agent-repeat-347-20261111/README.md)、[三项摘要](results/agent-repeat-347-20261111/summary.json)、[只读诊断](results/agent-repeat-347-20261111/after.json)、[最终停车](results/agent-repeat-347-20261111/final_stop.json)及各task原始日志、图像、RunOutput、独立遥测。未提交/推送。
+
+## 2026-11-11 Spin修复后七项重跑已结束（包含失败）
+
+用户要求重新执行原七项任务。沿用修复后的Linux仿真，从原受阻点约(-2.043715,-7.690131,2.405716)开始，本轮未重启世界或复位，任务之间不复位。运行前核对实际节点仍为雷达局部图、Smac及20Hz/Spin最低0.04rad/s。每项独立会话/进程，2400秒墙钟上限，模型、skill、生产工具及正式三策略不改；独立遥测不进入Agent。
+
+第1项已返回：649.595秒、33次记录的机器人函数/11次导航，独立行驶12.870441m、无新增接触。Agent从原重叠起点经局部调整和全局导航，当前帧14890对红色冰箱测距约0.479m，主动停车14932并结束，开发验收完成。第二项首次在模型调用/运动前因本轮诊断脚本inspect.py遮蔽标准库而导入失败，已改名report.py，原错误保留；从任务2继续，未重跑任务1。
+
+第2项已返回但未完成：1379.348秒、79次机器人函数/23次导航请求，独立行驶20.649256m，无新增接触。首次全局目标用尽120秒仿真预算，之后多次局部调整/错误框选，虽真实图像拍到壁挂电视，仍未取得正确目标≤0.75m证据。最后约300秒仅行驶0.00817m。在操作员准备中断前，Agent已自行stop(finish=True)报告家具遮挡、无法接近并停车17201；实际未发送中断，不记作人工取消或预算耗尽。
+
+第3项1608.378秒人工中断：53次机器人函数开始/32次导航请求，独立行驶27.039732m，无新增接触；两次全局长目标未稳定完成，随后局部进退仍无床图像或目标测距。取消前300秒行驶3.206m但起终点仅相差约0.195m，不能称完全静止。单独SIGINT任务PID10560，outcome=cancelled、退出-2，finally停车19719，无Agent最终报告，不记作超时或主动停止。ROS子进程已退出。
+
+第4项已返回但未完成：664.337秒、30次机器人函数/14次导航，独立行驶10.608795m，无新增接触。门口真实图像看到了深色床头板/枕头，Nav2多次接近失败；最新1.2629m框选覆盖前景蓝色椅背，不能据此确认是床距离。Agent主动报告未完成并停车20882，未人工取消。
+
+第5项191.920秒、26次记录函数/14次导航请求，独立行驶仅0.048664m，无新增接触。继承门口受阻位置，未到客厅、未确认沙发或测距，主动停车21174并报告未完成。模型“在客厅区域没有找到”的说法不能当作实际已搜索客厅。
+
+第6项12.799秒，原生run确认一次front、一次雷达、一次query_room_memory(kind=room)和主动停车21195，无移动或转向调用。相机为暖气片、开门、纸箱，雷达右侧约0.21m/右后0.29m，查询得到8个仅几何区域；独立19帧平移0、yaw漂移1.1126e-9rad，原地只读通过。summary中3次记录函数不含原生Toolkit的查询，不能误称漏查房间。
+
+第7项29.187秒，doorway左请求+1.047198rad/实际+0.301219rad、右段请求-1.348414rad/实际-0.201539rad，帧21211/21218，三次Spin均status=6，回正误差0.031668rad、heading_restored=false。独立40帧最大平移8.87e-11m，无新增接触，主动停车21237并报告失败。不能因终态误差小于0.05rad而把未完成的左右观察判通过；模型正文的“左右90度”为报告错误，真实工具目标仍是相对同一初始yaw的±60度。
+
+运行后只读诊断：实际节点仍为雷达局部图、Smac及20Hz/0.04/0.4rad/s，未重现旧launch配置回退。新位置雷达最近0.214399m、距矩形车身约0.037959m、full_rotation_clear=false；局部当前轮廓成本253，全圈145个样本有94个碰撞。最后三次日志为Collision Ahead - Exiting Spin，本次有实时雷达近障碍/局部碰撞预测的证据，不把上轮静态层误加载作为本次原因，也不承诺任意窄处可转。没有为通过而清图、关闭碰撞、缩车身或复位。
+
+七项执行均已结束：冰箱与原地只读通过开发验收，其余五项未完成（room_1人工中断）；没有项目耗尽2400秒总预算。函数计数不含原生Toolkit/skill，不是模型请求数；目标表面测距不是正式实例边界评分。逐项RTF约0.276/0.245/0.250/0.279/0.240/0.212/0.208，慢仿真、目标识别/框选及受阻导航仍待处理。本轮不改生产代码、模型或正式三策略，没有重复历史149/14项测试，不换算正式实验成功率。
+
+全部Agent、遥测和临时ROS工具进程已退出，仿真/Nav2保留。最终再次停车21363，motion_enabled=false，位姿约(-1.913990,-8.377515,1.251308)，线角速度近零。原始失败、第二项首次依赖导入错误、一次空事件汇总KeyError、人工中断均保留；汇总命令错误未影响Agent。收尾24个JSON、7707行JSONL解析通过，摘要包含7项，本轮报告和本章节19个本地链接有效，git diff --check通过。证据：[完整记录](results/agent-seven-postspin-20261111/README.md)、[逐项摘要](results/agent-seven-postspin-20261111/summary.json)、[运行后诊断](results/agent-seven-postspin-20261111/post-seven.json)、[Nav2原始日志](results/agent-seven-postspin-20261111/nav2.log)、[最终停车](results/agent-seven-postspin-20261111/final_stop.json)及各task原始run/tools/telemetry/图像。历史七项和Spin工具级复测保持原样；未提交/推送。
+
+## 2026-11-11 修复左右转向被Nav2中止，原受阻位置实测通过
+
+用户要求查明并修复左右Spin中止。只读复核确认：旧容器中安装的navigation.launch.py未声明nav2_params，虽然启动命令传了/tmp/room-memory/nav2_agent.yaml，实际仍加载基础nav2.yaml。节点实参是NavFn、局部static/obstacle/inflation三层、行为循环10Hz及Spin最低0.4/最高1.0rad/s，而非上轮生成配置中的Smac、雷达局部图、20Hz及0.04/0.4rad/s。上一轮重启的是手工同步后的旧镜像容器，不是已构建的新镜像；配置生成/ROS导入检查未覆盖安装版launch及节点实际参数，导致重启后丢失先前现场Nav2重载的效果。
+
+同一受阻位姿(-2.043715,-7.690131,2.401007)的实时scan最近0.687580m，距矩形车身约0.475376m，可原地完整转动；但静态地图、全局和旧局部costmap在当前轮廓上均为致命代价254，145个全圈采样中53个碰撞。局部致命栅格与静态图一致，最近位于约(-2.275,-7.675)。原始日志为Collision Ahead - Exiting Spin，属于静态占据与当前雷达不一致造成的原生碰撞预测中止，不是工具15cm门槛、模型未调用或动作墙钟超时。旧Spin转速参数也未生效，但不是本次碰撞判定的直接来源。
+
+最小修复：docker/run-simulation.sh直接加载项目源码launch路径，避免继续调用旧安装副本；现有容器同步启动脚本、源码及安装版launch，仅重载Nav2，保留Webots/bridge/地图服务、episode=1及原受阻位置。真实节点已确认雷达局部图、Smac及20Hz/0.04/0.4rad/s生效。重载前后位置不变，同位置局部轮廓代价254→0，全圈145个采样均无碰撞（最高代价104）；全局静态图仍保留原样。不缩车身、不关闭Nav2碰撞检查、不复位、不恢复暂停的工具监督或自动后退。
+
+现有get_observation('doorway')真实工具级复测78.964秒墙钟：左转1.055308rad（相对开始约+60.465°），右侧相对开始-1.051538rad（约-60.249°），回正误差0.004708rad（约0.270°），三次Spin均status=4、heading_restored=true。独立103帧遥测最大平移3.54e-10m，无新增接触；cmd_vel_nav/cmd_vel均有转向输出，所有线速度命令为0。左右实际相机图像已人工核对视角不同，最终停车、motion_enabled=false、近零速。本轮直接复测既有ROS工具，未调用模型、重跑其余六项或开展正式实验。
+
+相关14项观察/车身测试通过；uv入口因工作区外缓存拒绝访问失败后，使用现有.venv直接执行pytest，全部通过，另有pytest缓存写入权限警告，非测试失败。现场shell语法与新镜像源码launch的--show-args检查通过（含nav2_params）；未把离线镜像检查冒充真实节点启动。新镜像csci5551-simulation:humble-r2025a的Docker inspect ID为sha256:d43c1979aff40d7eda8881d53e0fdc664a26411c6562e33da4772962d9f1827f；当前容器仍为旧实例现场部署，不为验收重建世界。docs/DOCKER_WINDOWS.md补充build/recreate与restart区别及运行参数查询命令。
+
+证据：[诊断与复测](results/nav2-spin-fix-20261111/README.md)、[修复前](results/nav2-spin-fix-20261111/before.json)、[修复后同位置](results/nav2-spin-fix-20261111/after.json)、[动作验收](results/nav2-spin-fix-20261111/verification.json)、[停车](results/nav2-spin-fix-20261111/final_stop.json)、[14项测试](results/nav2-spin-fix-20261111/tests.xml)，完整日志/雷达/地图/图像及独立遥测保留在该目录，不进Git。全局静态地图在该位置仍与车身重叠，后续全局路径可能继续受影响；本轮仅验收左右转向修复，电视识别、room_2搜索、沙发任务及慢仿真保持待办。未提交/推送。
+
+## 2026-11-11 全部重启后七项任务已重跑（包含失败）
+
+已停车并同步旧容器内的run-simulation.sh，随后重启完整Linux仿真容器（2026-11-11T22:19:30Z），Webots/bridge/Nav2全部重新启动，恢复世界初始位置约(-8,-4)。Agent每项新进程/新session_id，不启动聊天或HTTP界面；现有OpenRouter模型不变，本机没有活动模型容器。重启后RGB/深度/雷达有效，Nav2 active，8秒启动采样RTF约0.180。配置生成与ROS导入检查通过；后续转向诊断发现旧安装版launch忽略了派生配置，本轮不能声称统一配置已在节点生效，详见上方修复记录。
+
+已按冰箱、电视、room_1床、room_2床、沙发、原地只读、doorway左右回正的顺序完成本轮执行，任务之间不复位。每项验收总墙钟上限2400秒；第5项持续无平移后人工中断，未消耗至上限，不伪装为超时或主动结束。新记录器增加遥测接收墙钟并使用独立会话；生产Agent/模型/skill/导航代码未改，仅同步上轮已修复启动脚本，验收脚本Linux语法检查通过，未重复149项历史测试。
+
+第1项457.966秒：9次机器人函数、2次导航、独立行驶10.26229m；帧803及裁图确认红色冰箱，所选表面距离0.571962m，主动停车824并结束。第2项576.102秒：21次机器人函数、5次导航、行驶11.18232m；模型报告帧1784电视距离0.705588m，但人工核对原图/选区裁图为室外烤架/背景区域，不能确认电视，判误识别未通过，主动停车1805的原报告完整保留。第3项426.198秒：9次机器人函数、2次导航、行驶9.69283m；帧2541及裁图确认room_1黑色床架，表面距离0.741778m，主动停车2561，开发验收完成。上述距离均是选定可见表面到机器人中心的水平测量，不冒充缺失的公寓实例边界独立评分。
+
+第4项440.785秒：10次机器人函数、3次导航、行驶10.83619m；进入room_2后观察和短距调整，只报告白色储物柜/墙壁，未找到床、未测距，主动停车3338并如实报告未完成，不推断房间不存在床。第5项443.403秒人工中断：43次机器人函数开始、28次导航请求、仅行驶2.87931m；返回客厅途中Nav2 collision ahead/controller patience中止，随后多次Spin/后退/全局目标均受阻，独立遥测连续约255秒没有平移。中断单独任务进程3598，outcome=cancelled，退出码-2，操作员停车3858；未找到沙发、无目标测距、无Agent最终停车。取消后的KeyboardInterrupt/CancelledError/BrokenPipe原始信息保留，未新增恢复循环或复位。
+
+第6项26.405秒：一次front帧3867、一次雷达、原生Toolkit查询8区域及主动停车3892；没有移动或转向工具。独立33帧最大平移2.2e-15m、yaw漂移1.445e-5rad，原地只读通过。第7项21.295秒：左右帧3903/3906，Spin均status=6，实际左转0.021980rad、右转-0.065000rad，远未完成±60°；回正动作也status=6，heading_restored=false。最终yaw与初始仅差-0.014231rad，不能据小终态误差把未执行完整的左右观察判成功；独立最大平移3.49e-12m。Agent主动停车3921并如实报告失败。第6/7项继承第5项受阻位置，没有换到开阔点重测。
+
+全程接触计数为0。逐项独立遥测RTF约0.270/0.271/0.282/0.279/0.186/0.188/0.190，慢仿真仍在。第1至4项的主要跨房间Nav2目标均实际成功，不再被旧120秒墙钟提前结束；这不意味着语义识别、充分搜索或受阻退出已解决。冰箱、room_1床和只读任务有本轮通过证据，电视/room_2床/沙发/左右观察未完成，不汇总为七项全部通过。
+
+全部验收/遥测/临时ROS工具进程已结束。最终再次停车4019，motion_enabled=false，位置约(-2.043715,-7.690131,2.401007)，速度近零；Linux仿真/Nav2保留运行。没有启动HTTP/聊天、改模型或执行正式实验；未提交/推送。证据：[完整结果](results/agent-seven-restart-20261111/README.md)、[结构化摘要](results/agent-seven-restart-20261111/summary.json)、[最终停车](results/agent-seven-restart-20261111/final_stop.json)及各task目录原始run/tools/telemetry/图像。待办为电视误识别、room_2搜索不足、受阻时多次无效动作与Spin失败，后续修复须与本轮原始结果分开记录。
+
+## 2026-11-11 修复 Linux Agent 执行链路并完成代表性复测
+
+用户要求解决上一条诊断中的问题。Agno 的 NavigateToPose、Spin、DriveOnHeading、BackUp 结果等待现按 ROS 仿真时钟计时，服务与动作接收仍按墙钟；RosClient 默认及正式 task_server 的墙钟预算不变。main.py 原本没有600秒总限制，本轮验收脚本改用可配置 AGENT_TASK_TIMEOUT_S（默认2400秒墙钟）。这是修复慢仿真下运动被提前超时，不表示 Webots 已达到实时速度。
+
+现有 pose_projection 扩展同帧 RGB-D 模式：get_observation 暂存对应 observation_id 的 RGB、深度、内参和机器人位姿，模型在实际图像框选后，由现有 ROS 几何函数计算所选可见表面的水平距离与 approach_target，并返回原图标框和裁图以核对选区。导航仅使用 approach_target，不使用 surface_point；移动后须重新拍照测距。该测量不读取物体真值，不等同于公寓缺失的实例边界独立评分。最终 stop(finish=True,report=...) 在实际停车后通过原生 Agno Function.post_hook 结束 run；普通停车仍可继续任务。skill、双语 README、核心说明和运行契约同步，不新增工具种类、模型子类、队列、通用重试或已暂停的碰撞监督。
+
+完整 Linux 镜像启动时生成并加载共享 Agent Nav2 配置：矩形车身/1cm padding、Smac Lattice、实时雷达局部 costmap、behavior_server 20Hz及原生 Spin/直行/后退加减速；局部转向后停稳再计算直行目标，0.03m/0.05rad要求未放宽。镜像包含10个ROS侧工具脚本，继续排除宿主 room_memory.py。现有容器已同步工具及安装的 ros_client，仅重载 Nav2，保留 Webots/bridge、世界和机器人位置，未复位。新镜像 csci5551-simulation:humble-r2025a 已构建，Docker inspect ID 为 sha256:869395593bf6458563dd07e239f44a54029f8e9c116a760339aee403f527720c；现有运行容器仍是旧镜像创建后现场同步的实例，不混称已由新镜像重建。
+
+验证：最终 **149项 Agent/项目/客户端测试通过**。真实 Linux 时钟探针在0.262秒墙钟、仅0.096秒仿真时完成预设future，未被0.20秒仿真期限错误中断。真实短程前进/后退各0.20m，终点误差分别0.010168m/0.004162m，均status=4、arrived=true；工具级doorway回正误差0.009372rad。运行容器与新镜像的ROS导入、完整轮廓、规划器、局部地图、原生制动及shell语法检查通过。Windows测试初次临时目录权限错误和中间测试替身修正保留记录，最终回归无失败。
+
+真实模型保留现有 OpenRouter qwen/qwen3.6-35b-a3b。冰箱复测355.145秒返回，31次记录的机器人函数调用、独立遥测行驶6.18779m：相机13158及对应裁图确认红色冰箱，所选表面距离0.446910m；最终主动停车13178并结束run，无后续模型动作。入口处仍发生真实全局规划失败，随后局部调整完成；不宣称规划失败或冗余动作全部消失。中间一次框选到墙的尝试人工中断后加裁图反馈，原始task_1记录保留，不计成功；最终移除RGB-D歧义target字段及补强skill后，重新通过149项测试并用于下述稳定性复测，未再次跑完整冰箱任务。
+
+第6项15.020秒返回：front相机13425、雷达、8区域查询及最终停车13456，无移动/转向工具；独立44帧最大平移约3e-16m、朝向漂移约8e-16rad。第7项44.677秒返回：左右帧13609/13653、三次Spin均成功，回正误差0.023368rad（1.34°）小于0.05rad，独立128帧最大平移2.09e-9m，主动停车13697结束run。上述复测无新增接触。电视、room_1床、room_2床和沙发未在本轮重跑，原七项失败/未严格验收记录保持原样，不汇总成七项全通过。
+
+交付停车14216：位置约(-0.857391,-1.266786,0.660041)，motion_enabled=false、近零速；所有验收/遥测及临时ROS工具进程已结束，Linux仿真和Nav2保留运行，没有启动AgentOS或更换模型。遥测退出的历史rcl_shutdown重复调用警告仍保留，不影响已取得的动作/停车证据。慢渲染、全局路径偶发失败及其余四项真实导航复测仍待后续处理，正式三策略/双模型实验未开展。
+
+证据：[本轮修复、命令与限制](results/agent-fixes-20261111/README.md)、[最终149项测试](results/agent-fixes-20261111/final.xml)、[真实运动](results/agent-fixes-20261111/motion.json)、[结构化复测摘要](results/agent-fixes-20261111/summary.json)、[交付停车](results/agent-fixes-20261111/delivery_stop.json)。关键工具/skill/安装的ros_client部署哈希一致，git diff --check通过，新链接及JSON有效；旧20261107记录的两处本地工件缺失仅记入本轮说明，不补造。原始图像、模型结果、遥测和本轮辅助脚本保存在结果目录，不进Git；未提交/推送。
+
+## 2026-11-11 七项任务失败原因复核（只读诊断）
+
+按用户追问复核已有源码、工具日志和独立遥测，未重跑任务或修改执行代码。五项导航任务的全程仿真时间/墙钟时间分别为0.314、0.255、0.328、0.293、0.264，不能用启动时8秒采样的约0.17代表全程。RosClient.navigate默认120秒按time.monotonic墙钟计时；本次验收run_task.py另设600秒总墙钟上限（不是main.py固有限制）。慢仿真压缩实际运动时间，五项的首次全局导航均超时；冰箱已拍到后继续调整，说明超时也包含决策效率问题，不能全归因于仿真。
+
+目标接近链路尚不完整：Agno观察返回RGB/位姿/帧号，没有把图像中指定物体关联到深度或米制位置；pose_projection测量到给定地图点的距离，房间navigation_target为最大净空落脚点，均不是目标物体距离。雷达扇区最近读数不能直接充当床/冰箱实例距离。因此3/4项找到床并停车但0.75米缺少可复核证据；公寓缺少独立评分标注是验收缺口，不是运动失败的直接原因。冰箱重跑16次移动/20次观察、电视17次移动/17次观察，存在反复局部搜索；stop只停车，不终结Agno任务，最终返回才结束run。
+
+原生行为与工具精度要求也不一致：局部DriveOnHeading/BackUp不使用controller_server的goal checker，工具仍以终点误差≤0.03米判arrived；原始记录18次Nav2 status=4却arrived=false，误差约0.033–0.072米。第7项三次Spin均status=4，实际回正误差0.078811 rad（4.52°）超过0.05 rad（2.86°），代码仅请求一次回正再核对；不是模型漏调用回正。Spin参数、反馈及停车过程各自对超调的贡献尚未通过控制轨迹实测，暂不定论。首试空footprint属于旧Linux镜像配置与新工具未同步，动态修正后未再作为后续失败原因。
+
+证据：[逐项原始结果](results/agent-seven-20261111/README.md)、各task目录tools.jsonl/telemetry.jsonl、agent/tools/get_observation.py、agent/tools/navigate_to.py及ros2_ws/src/room_memory/room_memory/ros_client.py。本次只更新诊断记录，以原始数据交叉核对，未请求模型、运动、复位或重启服务，未新增测试。后续优先同步Linux部署配置、按实测仿真速度设置时间预算、接通目标距离接地、处理原生行为终点精度；本轮没有实施修复。
+
+## 2026-11-11 Docker Linux 七项任务验收完成（包含失败）
+
+用户指定在本机Docker Linux仿真中逐项执行冰箱、电视、room_1床、room_2床、沙发、原地只读、doorway左右观察回正。已启动Docker Desktop及已有csci5551-simulation-simulation-1，未启动Windows原生Webots或另一套ROS。独立Agent容器挂载Docker socket的方案被自动审批拒绝，未创建；改为仿真容器内/opt/task-agent源码＋/opt/task-agent-venv独立环境，ROS仍用系统Python。ros_transport新增ROBOT_RUNTIME=local，系统ROS入口可由ROBOT_ROS_ENTRYPOINT覆盖，脚本固定从/project/agent/tools读取，宿主Toolkit不放入该目录。同步九个ROS脚本和navigate_body.xml，未改模型、正式三策略或增加运动约束。README双语、.env.example和运行契约已补充此模式。
+
+环境实测：Nav2 active、RGB640×480有效、初始位置约(-8,-4)、近零速度；8秒采样RTF约0.164–0.172。Linux main.py --help、实际stop及check_occupation通过；原10项transport测试通过，Windows pytest缓存写入警告保留。Agent使用现有OpenRouter qwen/qwen3.6-35b-a3b，未启动或更换远端模型。各项独立会话，顺序沿用实际位置，不复位；每项开发验收墙钟上限600秒，超时和重试保留。独立遥测不回传Agent。
+
+第1项首试已保留为未完成：Nav2 status=6、实际移动后停在约(-7.026,-5.401)，随后发现旧镜像costmap footprint为空，雷达与局部移动工具报错；操作员151秒中断并停车，非成功结果。已将源码现有轮子包络及1cm padding动态同步到两级costmap，局部静态层按已有用户要求关闭；不复位/重启Webots，从当前位姿重跑第1项。该旧Linux镜像仍为nav2_navfn_planner/NavfnPlanner，不声称已部署Windows原生Smac栈；动态参数在容器重启后不会自动保留。
+
+逐项状态：第1项重跑600秒超时，40次机器人函数开始，行驶12.1092m，无新增接触；确已到达厨房导航点（误差约0.019m）且画面拍到红色冰箱，但没有完成目标距离确认及任务终结，不判成功，最终由操作员停车。第2项600秒超时，37次机器人函数开始，行驶10.0915m，无新增接触；画面进入客厅看到沙发茶几，电视未确认，最终由操作员停车。第3项266.04秒返回，19次机器人函数开始，行驶5.3509m，无新增接触；当前图像3481确认黑色床架，Agent主动停车3493，最终位姿约(-6.828,-9.681,2.989)。模型报告完成但0.75m仅目测，未独立测量；模型另称已到几何导航点，实际该全局导航超时，不能复述为导航点到达。原始工具计数不含Toolkit查询及原生skill函数，不能当作模型请求次数。
+
+第4项450.50秒返回，23次机器人函数开始，行驶9.7197m，无新增接触；相机4302拍到room_2黑色床架，Agent主动停车4325。前扇区雷达最近0.71227m但未与床实例严格关联，仍不宣称目标距离独立验收。模型把停车ID4325写作相机观察ID，报告已注明实际图像4302。第5项600.12秒超时，28次机器人函数开始，行驶7.5710m，未回到客厅确认沙发，操作员停车，无新增接触。第6项19.10秒返回，一次front帧5334、一次雷达5341、一次房间查询（8个几何区域）和主动停车5348；无移动/转向调用，独立34帧最大平移1.88e-7m、yaw变化7.20e-8rad，判定原地观察通过。第7项88.57秒返回，左右各一帧5383/5409、无平移（最大2.56e-10m），两次Spin及回正均status=4，但回正误差0.078811rad超过0.05rad，heading_restored=false；Agent主动停车5432并如实报告，回正任务不完整通过。
+
+公寓scene.objects为空且evaluation_annotations明确未配置，独立遥测visible_pixels始终为空；现有真值距离/实例可见像素评分不适用于此场景，不猜测补标，不向Agent提供世界答案。第6项仅注入固定front观察、雷达、只读记忆及停车；第7项仅注入固定doorway观察和停车，均不提供平移工具。原始任务7的dooray按现有doorway接口执行。每项独立会话，不复位、沿用上一项实际终态。
+
+已结束全部验收进程，无活动ROS工具；最终位置约(-4.890487,-7.140344,2.630966)，motion_enabled=false、近零速。Docker Desktop和完整Linux仿真保留运行，未启动AgentOS/HTTP。全部尝试均未新增接触；只读观察通过，3/4仅确认找到床并停车、距离未严格验收，1/2/5超时，7回正失败，不汇总成虚构成功率。验收退出的rcl_shutdown重复调用及超时Event loop closed管道警告保留，不扩大本轮生产改动。容器依赖用pip隔离安装并保存freeze，非uv完整锁同步；ROS动态参数及容器内源码不自动跟随后续宿主编辑或容器重建。
+
+证据：[完整结果与使用命令](results/agent-seven-20261111/README.md)、[结构化汇总](results/agent-seven-20261111/summary.json)、[环境测量](results/agent-seven-20261111/environment.json)、[首次失败原始日志](results/agent-seven-20261111/task_1.log)、[逐项运行脚本](results/agent-seven-20261111/run_task.py)。本次目录内原始模型/工具/图像/独立遥测不进Git；未提交/推送。待办：如需严格完成导航验收，优先处理Linux慢仿真与120秒导航超时、局部Spin/行驶实际终点误差，以及可审计的目标距离测量；不在本轮自动增加监督/恢复循环、改模型或补造公寓评分答案。
+
+## 2026-11-11 README 改为按步骤使用的任务启动说明
+
+按用户要求同步重写中英文README的使用指南：先解释main.py/Python API/交互CLI/HTTP入口的分工，再依次说明Linux前提、依赖安装、.env各项、API检查、已有Webots/ROS/Nav2栈启动、首个任务及结束操作。明确main不自动启动外部服务、Linux启动器只接受Layout A/B、.env.example默认公寓须匹配修改，以及现有Linux构建依赖预置基础镜像/Flatpak/X11；Windows仅作开发入口。新增参数表、代码默认任务/提示词/skill/tools的修改位置、同步/异步调用、subprocess自动化启动、会话和返回结果说明，以及五类完整用例：纯文本、仅记忆、仿真观察/导航、自定义工具、自定义skill。补充无流式终端输出、事件循环、模型连接、容器/入口、场景和同名ROS包冲突排查。区分可运行任务脚本与工具参数参考片段；纠正ROS安装位置说明，并明确.dockerignore不作用于bind mount，不将此文档说明写成已修复部署冲突。
+
+文档验证：两版章节结构和统计一致；各33个代码块闭合、11段Python示例AST解析通过、6处run_task/arun_task调用参数与当前签名匹配、29个本地链接存在、6个目录锚点可定位。main.py、agent.cli、clients.qwen_client、scripts/project.py的--help均通过，确认现有参数与Layout A/B范围；git diff --check通过。纯文档变更未重复运行单元测试，之前146项测试保留为上一轮证据。本轮仅改README/README.zh-CN/进度及本地说明，未改业务源码、配置或依赖，未请求模型、调用运动、启动/重启服务、执行Linux部署或验证实际导航，未提交/推送。
+
+证据：[文档检查记录](results/readme_usage_20261111/README.md)。本轮解决使用说明，不改变尚未完成的真实Linux/导航验收状态。
+
+## 2026-11-11 Python 任务接口：代码注入提示词、skill 与 tools
+
+用户进一步明确封装程度：GPT、本人或任意能启动Python脚本的调用方，应能直接执行任务，不需要打开Agent窗口或输入聊天。新增agent.run_task()/arun_task()，接受task、instructions、skill_paths、skill_names、tools、session_id，返回原生RunOutput。同步接口内部运行异步arun，支持已有异步机器人工具；每次构造一个Agent、完整等待任务结果并关闭本次OpenAI兼容客户端。基础身份提示词保留，追加调用方instructions；默认预加载indoor-exploration完整正文至首次请求，而不是依赖用户在聊天中要求加载。tools未指定时使用原五个机器人函数＋只读RoomMemoryTools，显式列表替换项目工具，原生skill访问函数继续保留。原生OpenAILike及其参数不改，无新增工具队列/重试/导航约束。
+
+main.py现为实际任务启动器：TASK、INSTRUCTIONS、SKILL_NAMES及default_tools()都在代码中装配，无参数执行代码中的记忆查询任务，位置参数可替换任务，--session-id可延续SQLite文本历史；执行后打印结果，不进入input、不启动AgentOS/HTTP。交互agent.cli与HTTP入口保留可选；前一条记录的main无参数连续聊天现已由用户澄清覆盖。README、核心说明及运行契约已同步。
+
+验证：**146项Agent/项目/客户端单元与mock测试通过**。新增5项覆盖同步/异步API各连续两次原生Agno运行、完整skill及追加提示词进入真实序列化请求、自定义异步工具调用/结果回传、SQLite会话历史复用、模型客户端关闭、自定义skill目录/工具列表，以及main有/无任务参数均无交互输入。15项定向回归先通过，后全量146项通过；原流式/图片/skill发现测试继续通过。main.py --help通过；未执行默认任务或请求真实模型，未调用机器人动作、启动界面/HTTP、重启服务或改依赖。本轮无真实Linux/导航验收，未提交/推送。证据：[接口记录](results/python_task_20261111/README.md)、[定向15项](results/python_task_20261111/focused_tests.xml)、[全量146项](results/python_task_20261111/all_tests.xml)。
+
+## 2026-11-11 Agent 按需构造，main.py 改为当前命令行入口
+
+用户要求封装Agent、增加main.py，暂不使用Agno网页聊天。definition.py改为create_agent()工厂，导入时不构造全局Agent；根目录main.py调用agent.cli，无参数连续对话、带prompt执行一次。CLI每进程创建一个原生Agno Agent，跨轮复用同一session_id；默认生成并打印会话ID，--session-id可续接SQLite历史，exit/quit或EOF退出。保留原生aprint_response流式输出、最近四轮文本、五个机器人工具、只读Toolkit和skill；未改模型配置或导航。service.py按相同工厂构造，service/manage保留可选入口，当前main不启动HTTP服务。中英文README、核心说明、结构及运行契约同步当前CLI流程。
+
+验证：**141项Agent、项目及客户端单元/mock测试通过**，包括新增7项CLI/工厂测试，覆盖连续两轮会话复用、单次任务/指定会话、空行、退出/EOF及独立构造。原生Agno mock流式/图片/skill测试按工厂入口更新后通过。真实本机main.py --help及管道输入exit启动/退出通过，无模型请求或机器人动作。首轮106通过/35 setup错误来自本轮结果目录尚未建立，报告生成后重跑全部通过；初次XML保留。未启动/重启HTTP服务、Webots或ROS，未改依赖或既有Linux兼容修复，未提交/推送。真实模型终端任务和Linux导航仍待目标环境验收。
+
+证据：[本轮记录](results/cli_entry_20261111/README.md)、[最终141项测试](results/cli_entry_20261111/final_tests.xml)、[首轮临时目录错误](results/cli_entry_20261111/all_tests.xml)。入口：`uv run --locked python main.py`；单次：`uv run --locked python main.py "任务"`；续接：`uv run --locked python main.py --session-id <id>`。
+
+## 2026-11-11 修复 Linux 工具进程启动，Windows 仅作为开发环境
+
+用户明确实际运行环境为 Linux，截图指出原样工具因 Windows 专用 CREATE_NO_WINDOW 常量失败。六个宿主工具（五个当前机器人工具及旧 publish_velocity 支持）现统一使用 ros_transport.SUBPROCESS_OPTIONS，仅 Windows 传入隐藏窗口参数，Linux 不读取该常量。Docker 命令在 Linux 默认 csci5551-room-memory / /usr/local/bin/room-memory-entrypoint，在 Windows 开发默认 csci5551-native-ros-1 / sim-entrypoint.sh；新增 ROBOT_DOCKER_ENTRYPOINT 覆盖项，容器名仍可配置。.env.example 不再强制写入 Windows 容器名，中英文 README 新增 Linux 优先入口；从 Windows 复制的旧 .env 需同步修改/删除容器和入口覆盖项。核心说明及运行契约已同步 Linux 运行、Windows 开发的用户边界。
+
+验证：**134 项 Agent、项目及客户端单元/mock 测试通过**，其中新增10项覆盖 Linux/Windows 默认命令、自定义容器/入口、原WSL开发路径，以及删除Windows常量后六个工具的进程启动。CLI --help 导入通过，git diff --check通过。首轮50通过/1失败为新增测试命令索引错误，修正后通过；首次全量99通过/35 setup错误及工作区basetemp重跑均受Windows临时目录权限影响，提升执行权限后全部通过，失败XML保留。未请求真实模型、运行机器人动作、复位、重启Agent/Webots/ROS或改动正式三策略、模型定义/运动逻辑。本机Docker引擎未运行，现有WSL仅Docker Desktop内置Linux且没有Python，因此本轮**未执行真实Linux Python/ROS或导航验收**；目标Linux部署的真实工具/导航smoke仍待运行。
+
+证据：[本轮记录](results/linux_runtime_20261111/README.md)、[最终134项测试](results/linux_runtime_20261111/all_tests.xml)、[首次定向测试](results/linux_runtime_20261111/focused_tests.xml)、[首次全量权限错误](results/linux_runtime_20261111/final_tests.xml)。此前SQLAlchemy依赖与锁文件的工作树修改保留，本轮未再修改依赖；未提交或推送。
+
+## 2026-11-10 实验清单与真实完成状态核对
+
+用户询问现有哪些实验、是否尚未进行。只读核对 evaluation、模型配置、历史验证文档和本地报告：10 个 test 任务、4 个独立 pilot 任务；主计划为 2 图×5 任务×2 重复×3 策略×2 模型=120 次，完整 pilot 24 次，20 次规则检索对照仍暂缓。全部模型 profile 保持 formal_ready=false，正式矩阵尚未开展。当前 Agno 开发入口与正式 ROS task_server 实验流程分开，完整公寓尚无正式语义快照/评分任务。
+
+本地实际发现 2 个 evaluation/report.json，均为 layout_a_pilot_o02 / selective，事件 profile 标记 qwen36_35b，stopped 且独立评分 success=true；它们是同一 pilot 的部署/演示记录，不构成三策略或双模型对比。历史 VALIDATION 所述 Flash smoke/两图几何验收保留为历史证据，其旧原始报告及汇总未随本机工作区携带，不推断正式实验已完成。盘点见 [实验状态与下一步](results/experiment_inventory_20261110/README.md)。本轮没有请求模型、运行仿真动作、修改实验配置或生成正式运行结果。
+
+## 2026-11-10 修复 Windows SQLAlchemy 扩展被应用控制拦截
+
+用户运行 `agent.cli` 时在导入 SQLAlchemy `_util_cy` 失败，Windows Code Integrity 3033/3077 记录确认 `.venv` 中的 `_util_cy.cp312-win_amd64.pyd` 不满足应用控制签名要求。安装同版本上游 `py3-none-any` wheel 后恢复导入；仅本地替换会被旧 `uv run --locked` 换回编译包，因此在 `pyproject.toml` 显式固定当前锁内 SQLAlchemy 版本，并按 Windows/Python 版本选择官方纯 Python wheel，重新生成 `uv.lock`。Python 3.10 保持 2.0.57，3.11+ 保持 2.1.8，其他平台继续 registry 来源；解析前后全部包的名称/版本集合一致。中英文 README 补充已有安装同步说明。未修改系统应用控制策略或 Agent/ROS 生产逻辑。
+
+本机 Python 3.12.15 验证：SQLAlchemy 2.1.8 的 wheel 为 `py3-none-any`、无 `.pyd`、Cython 扩展关闭；Agno `SqliteDb` 在独立结果库写入/读取 AgentSession 成功，现有 sessions.db 未用于此验证。原样 `uv run --locked python -m agent.cli --help` 成功，锁定同步确认无需改动，72 个已安装包依赖兼容；流式与 skill 的 3 项现有 mock 测试通过。pytest 写入缓存出现 WinError 5 警告，不影响测试通过。依赖下载和 uv 默认缓存访问经运行环境审批后完成；未请求真实模型、调用机器人动作、复位或重启服务。
+
+证据：[验证记录](results/sqlalchemy_pure_20261110/validation.json)、[测试结果](results/sqlalchemy_pure_20261110/tests.xml)。Windows Python 3.10 和非 Windows 来源只完成配置，未实机运行；真实模型 CLI 生成及完整导航仍待后续执行。当前修复为本地工作树变更，提交/推送状态以 Git 为准。
 
 ## 2026-11-09 README 中英文分版，英文为默认入口
 

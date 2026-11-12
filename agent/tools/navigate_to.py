@@ -4,12 +4,11 @@ from __future__ import annotations
 import asyncio
 import json
 import math
-import subprocess
 import sys
 from typing import Literal
 
 if __name__ != '__main__':
-    from ..ros_transport import ros_command
+    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
     from .publish_velocity import stop_velocity
     from .motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from .body_geometry import read_body_scan
@@ -68,7 +67,7 @@ async def navigate_to(
         *ros_command('agent/tools/navigate_to.py', ROS_COMMAND),
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        **SUBPROCESS_OPTIONS,
     )
     stdout, stderr = await process.communicate(json.dumps({
         'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
@@ -93,7 +92,7 @@ def _reverse_ros(client, distance, speed, cancelled=lambda:False):
         goal.time_allowance.sec = 30
         client.set_motion(True)
         handle = client.wait(action.send_goal_async(goal), 5.)
-        result = client.wait(handle.get_result_async(), 35.,cancelled)
+        result = client.wait(handle.get_result_async(), 35.,cancelled,simulation_time=True)
         return {'status': result.status, 'arrived': result.status == 4}
     finally:
         client.stop()
@@ -115,7 +114,7 @@ def _forward_ros(client, distance, speed):
         goal.time_allowance.sec = math.ceil(distance/speed)+5
         client.set_motion(True)
         handle = client.wait(action.send_goal_async(goal), 5.)
-        response = client.wait(handle.get_result_async(), goal.time_allowance.sec+10.)
+        response = client.wait(handle.get_result_async(), goal.time_allowance.sec+10.,simulation_time=True)
         return dict(status=response.status, arrived=response.status == 4)
     finally:
         client.stop()
@@ -135,7 +134,7 @@ def _local_ros(client, start, computation, linear):
             rotation = _spin_ros(client, turn)
             if rotation['status'] != 4:
                 return {**rotation,'arrived':False,'reason':'nav2_spin_not_completed'}, computation, linear
-    pose = pose_xyyaw(client.observe().pose)
+    pose = pose_xyyaw(client.await_stationary(client.get_clock().now().nanoseconds).pose)
     body, scan = read_body_scan(client)
     sweep = body.options(scan, pose, computation['planned_distance_m'])['back' if reverse else 'front']
     distance = sweep['planned_distance_m']
@@ -195,7 +194,7 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
         else:
             tree = '/project/configs/navigate_body.xml'
             goal_yaw = math.atan2(y-start[1],x-start[0])
-            result = client.navigate([x,y,goal_yaw],behavior_tree=tree)
+            result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
         obs = client.await_stationary(client.get_clock().now().nanoseconds) if local else client.observe()
         pose = pose_xyyaw(obs.pose)
         distance_to_target = math.hypot(x - pose[0], y - pose[1])

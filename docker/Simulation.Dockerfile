@@ -46,6 +46,7 @@ COPY memory /project/memory
 COPY evaluation /project/evaluation
 COPY clients /project/clients
 COPY scripts /project/scripts
+COPY agent/tools /project/agent/tools
 COPY docker/sim-entrypoint.sh docker/run-simulation.sh /usr/local/bin/
 RUN sed -i 's/\r$//' /usr/local/bin/sim-entrypoint.sh /usr/local/bin/run-simulation.sh \
     && chmod +x /usr/local/bin/sim-entrypoint.sh /usr/local/bin/run-simulation.sh

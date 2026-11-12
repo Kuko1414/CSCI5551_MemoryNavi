@@ -4,10 +4,9 @@ from __future__ import annotations
 import asyncio
 import json
 import math
-import subprocess
 
 if __name__ != '__main__':
-    from ..ros_transport import ros_command
+    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
     from .motion_geometry import DIRECTION_ANGLES
     from .body_geometry import read_body_geometry
 else:
@@ -50,7 +49,7 @@ async def check_occupation() -> dict:
     process = await asyncio.create_subprocess_exec(
         *ros_command('agent/tools/check_occupation.py', ROS_COMMAND),
         stdout=asyncio.subprocess.PIPE,
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        **SUBPROCESS_OPTIONS,
     )
     stdout, _ = await process.communicate()
     return json.loads(stdout)

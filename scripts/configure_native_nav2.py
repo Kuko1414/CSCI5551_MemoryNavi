@@ -1,4 +1,4 @@
-"""Windows development executor: plan in SE(2) using the whole robot footprint."""
+"""Agent executor for Linux and Windows: whole-body planning and native braking."""
 from pathlib import Path
 import yaml
 
@@ -22,10 +22,18 @@ def configuration(root):
     )
     # Track short lattice segments instead of cutting across a 60 cm lookahead.
     cfg['controller_server']['ros__parameters']['FollowPath']['lookahead_dist'] = .2
+    behavior = cfg['behavior_server']['ros__parameters']
+    behavior.update(cycle_frequency=20., max_rotational_vel=.4,
+                    min_rotational_vel=.04, rotational_acc_lim=.4)
+    for name in ['backup', 'drive_on_heading']:
+        behavior[name].update(acceleration_limit=.25, deceleration_limit=-.25,
+                              minimum_speed=.015)
     cfg['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml'] = str(root/'configs/navigate_body.xml')
     return cfg
 
 
 if __name__ == '__main__':
+    import sys
     root = Path('/project')
-    (root/'configs/nav2_native.yaml').write_text(yaml.safe_dump(configuration(root), sort_keys=False))
+    output = Path(sys.argv[1]) if len(sys.argv) > 1 else root/'configs/nav2_native.yaml'
+    output.write_text(yaml.safe_dump(configuration(root), sort_keys=False))
