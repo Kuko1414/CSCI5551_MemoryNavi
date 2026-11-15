@@ -9,6 +9,8 @@
 
 第一阶段协作开发另读 [共同接口契约](docs/plans/INTERFACE_CONTRACT.md)、[组员 MCP／AI 计划](docs/plans/MCP_AI_PLAN.md)、[本方 ROS／仿真计划](docs/plans/ROS2_SIM_PLAN.md)。组员负责 agent/MCP，ROS 消息与执行器由本方负责；旧 /agent/* 计划已由用户替换为压缩 topic、相对 controller 与 APF；代码和验收状态以 PROGRESS 为准。
 
+第二阶段另读 [研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)、[队友AI计划](docs/plans/PHASE2_AI_PLAN.md)、[本方数据／评估计划](docs/plans/PHASE2_DATA_EVAL_PLAN.md)。这些是2026-11-14交付的待实施计划，不是已完成的数据或实验。
+
 ## 不可丢失的研究边界
 
 - 项目研究已知房间语义记忆的选择与使用，交付包括实际跨房间导航和实验比较。
@@ -27,7 +29,8 @@
 - 不编造结果；mock、历史日志、单元测试和真实仿真分别记录。正式实验失败、重试和预算耗尽必须保留。
 - 不把密钥、模型权重、构建缓存和大量原始运行工件提交到源码仓库。
 - 用户现已明确授权执行计划，并要求不影响闭环和实验的报告细节不阻塞实现。当前以 [IMPLEMENTATION_SCOPE.md](docs/IMPLEMENTATION_SCOPE.md) 和真实进度为准；不要重新要求评审卡或一般实施许可。
-- 用户已确认使用 robotmcp/ros-mcp-server 进入导航主链路、Qwen 原生 tool_calls、组员电脑运行完整 agent；当前本方只建设 ROS 底层，队友负责 start_task、prompt／skill／tools 与 AI 工具循环；完成底层后再做 AI 联调和正式 pilot。共同 topic、消息字段和验收标准以 docs/plans/INTERFACE_CONTRACT.md 为准。
+- 第一阶段约定使用 robotmcp/ros-mcp-server、Qwen 原生 tool_calls、组员运行完整 agent，本方建设ROS底层；共同topic见docs/plans/INTERFACE_CONTRACT.md。2026-11-13用户已明确第二阶段先沿用已测Docker直连ROS／原生Nav2链路，MCP迁移后置，不得将尚未接入的MCP标为完成。
+- 2026-11-13用户明确可沿proposal推进研究，不再以单项全通过或80%成功率作为下一阶段开工门槛；并确认单模型三策略、沿用34cedf3已测基线、12次pilot＋60次对照。本方负责公寓记忆数据与独立评估，队友负责策略／查询权限／上下文及agent；正式双模型两布局扩展后续再做。人工盲审可见性是未收到选择时的规划默认，不是用户明确确认。
 - 用户现已授权选择并启动 Spark 优化的 Qwen3.6-35B-A3B，要求 256K 上下文、单 agent、适量 KV，优先速度与能力。服务配置见 configs/qwen36_spark.json；这是新的 35B 启动授权，不恢复 Flash。
 - 用户已明确网络路径为组员经 GL.iNet 的 Tailscale 子网路由访问 Spark LAN 地址。独立网关 csci5551-qwen-api 监听 192.168.8.140:8012，使用两份 Bearer key；本机后端为 127.0.0.1:8011。API 启动不依赖 Spark 的 Tailscale 客户端。客户端/CPU 实验使用工作区 .venv，ROS 和 GPU 使用各自容器。详细入口见 docs/TEAM_API.md；不要把 .env、tokens.json 或 credentials/ 内容加入 Git 或打印到日志。
 - Qwen 使用用户级 systemd 单元 csci5551-qwen36.service，已 enable，用户 Linger=yes；通过 systemctl --user 或 make model-start/model-stop/model-status 管理。原 Docker 自动重启已交由 systemd 管理。2026-11-07 驱动恢复后，内核 7.0.0-1025-nvidia 已加载匹配的 NVIDIA 580.178.04 模块，服务 active/running，实际图文与 LAN API 复测通过。

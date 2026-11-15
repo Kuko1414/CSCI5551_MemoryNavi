@@ -6,6 +6,8 @@
 
 2026-11-08 已加入压缩传感器、相对运动与APF底层；组员负责 [MCP／AI 工具](docs/plans/MCP_AI_PLAN.md)，本方负责 [ROS底层](docs/plans/ROS2_SIM_PLAN.md)。实际字段见 [共同接口 v2](docs/plans/INTERFACE_CONTRACT.md)。旧 /agent/* 服务方案未实施并已替换，当前不创建agent_executor或start_task节点。
 
+2026-11-14新增第二阶段规划：[研究总计划](docs/plans/PHASE2_RESEARCH_PLAN.md)、[队友AI任务](docs/plans/PHASE2_AI_PLAN.md)、[本方数据／评估任务](docs/plans/PHASE2_DATA_EVAL_PLAN.md)。用户已选单模型三策略、沿用34cedf3已测研究链路、MCP后置及12＋60次运行。以上仅为计划；公寓语义快照、研究入口扩展及新矩阵尚未实现，下面的main文件／ROS接口表不代表队友分支的运行栈。
+
 以下接口表已对照本轮源码更新；真实运行与验收证据见PROGRESS和VALIDATION。
 
 ## 文件结构

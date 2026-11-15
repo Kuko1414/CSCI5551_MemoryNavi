@@ -1,0 +1,115 @@
+{
+  "client_date": "2026-11-09",
+  "branch": "work/current-state-20261109",
+  "commit": "7f54cf9",
+  "model": "qwen3.6-35b-a3b",
+  "endpoint": "http://127.0.0.1:8011/v1",
+  "scope": "Independent development qualification, not formal two-model/three-policy results",
+  "tasks": [
+    {
+      "id": "N1_fridge",
+      "prompt": "使用 indoor-exploration。请找到厨房里的冰箱，靠近到距离冰箱不超过0.75米，用当前相机确认目标后停车，并报告是否完成。",
+      "start": [
+        -8.0,
+        -4.0,
+        0.0
+      ],
+      "target_kind": "Fridge",
+      "target_room": "kitchen"
+    },
+    {
+      "id": "N2_television",
+      "prompt": "使用 indoor-exploration。请去客厅找到电视，靠近到距离电视不超过0.75米，用当前相机确认目标后停车，并报告是否完成。",
+      "start": [
+        -2.1150115705839325,
+        -1.825006611747936,
+        3.141592653589793
+      ],
+      "target_kind": "Television",
+      "target_room": "living_room_1"
+    },
+    {
+      "id": "N3_bedroom1_bed",
+      "prompt": "使用 indoor-exploration。请去 room_1 卧室找到床，靠近到距离床不超过0.75米，用当前相机确认目标后停车，并报告是否完成。",
+      "start": [
+        -8.0,
+        -4.0,
+        -1.5707963267948966
+      ],
+      "target_kind": "Bed",
+      "target_room": "room_1"
+    },
+    {
+      "id": "N4_bedroom2_bed",
+      "prompt": "使用 indoor-exploration。请去 room_2 卧室找到床，靠近到距离床不超过0.75米，用当前相机确认目标后停车，并报告是否完成。",
+      "start": [
+        -2.1150115705839325,
+        -1.825006611747936,
+        -1.5707963267948966
+      ],
+      "target_kind": "Bed",
+      "target_room": "room_2"
+    },
+    {
+      "id": "N5_living_sofa",
+      "prompt": "使用 indoor-exploration。请回到客厅找到一张沙发，靠近到距离沙发不超过0.75米，用当前相机确认目标后停车，并报告是否完成。",
+      "start": [
+        -6.725008482334381,
+        -11.075257897375394,
+        1.5707963267948966
+      ],
+      "target_kind": "Sofa",
+      "target_room": "living_room_1"
+    }
+  ],
+  "repeats": 4,
+  "order": "N1..N5 per repeat, fresh session and reset each time",
+  "stability_tasks": [
+    {
+      "id": "S1_read_only",
+      "prompt": "请保持原地不动，读取一次正前方相机，检查四周空旷情况，查询已有房间列表，然后停车并报告你实际取得的信息。不要执行移动或转向。",
+      "start": [
+        -8.0,
+        -4.0,
+        0.0
+      ]
+    },
+    {
+      "id": "S2_doorway_views",
+      "prompt": "请在原地使用 doorway 观察方式左右各观察一次，恢复到开始时的朝向，然后停车汇报。不要平移；如果转动失败请如实报告。",
+      "start": [
+        -8.0,
+        -4.0,
+        0.0
+      ]
+    }
+  ],
+  "limits": {
+    "wall_seconds": 600,
+    "model_seconds": 360,
+    "model_requests": 20
+  },
+  "pass_threshold": {
+    "verified_navigation_successes": 16,
+    "planned_navigation_runs": 20,
+    "stability_tasks": "both pass; no uncontrolled post-terminal motion"
+  },
+  "futility_rule": "Stop the navigation batch after 5 failed runs: even every remaining planned run succeeding cannot reach 16/20. Report observed denominators and unrun cases separately.",
+  "scoring": {
+    "distance_to_target_horizontal_collision_bounds_m": 0.75,
+    "max_linear_speed_m_s": 0.025,
+    "max_angular_speed_rad_s": 0.08,
+    "zero_contacts": true,
+    "explicit_final_stop": true,
+    "fresh_observation_after_last_motion": true,
+    "visibility": "Review the saved final model-visible RGB independently. Native branch has no instance segmentation annotations; any unverified visibility stays unverified, never assumed successful. Distance/stop failures already rule out success."
+  },
+  "isolation": {
+    "ros_domain": 56,
+    "webots_port": 1236,
+    "container": "csci5551-agent-review",
+    "main_not_merged": true
+  },
+  "platform_adaptation": "Evaluation runner defines subprocess.CREATE_NO_WINDOW=0 on Linux only. Original branch source is unchanged. ROS entrypoint/install paths use the available aarch64 Humble image; host-only room_memory.py is excluded from ROS tool overlay as in branch Docker build.",
+  "configuration_differences": "Local allowlisted Qwen replaces the teammate-reported OpenRouter endpoint. The branch world, native footprint/planner and paused tool supervision are retained; main APF is not mixed into this executor."
+}

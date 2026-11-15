@@ -1,6 +1,6 @@
 # 项目思想：Selective Room Memory for Low-Cost Indoor Robot Navigation
 
-最后更新：2026-11-08（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，工程候选方案见 [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
+最后更新：2026-11-14（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，当前阶段规划见 [第二阶段研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)，送审参考方案见 [工程计划](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
 
 ## 1. 一句话目标
 
@@ -56,6 +56,8 @@ SENT-Map 使用可读写的 JSON 语义拓扑表示，将模型规划约束到�
 - 2026-11-07 用户确认 MCP 进入导航主链路，采用 robotmcp/ros-mcp-server 和 Qwen 原生 tool_calls；组员电脑运行完整 agent，Spark 保留 ROS、传感器与几何执行。组员负责 MCP／AI tools，本方负责 ROS 2／仿真；具体分工与待实现接口见 [共同契约](docs/plans/INTERFACE_CONTRACT.md)。这一工程调整不改变三策略研究问题。
 
 2026-11-08 底层实施授权：本方提供同尺寸压缩 RGB／毫米深度、拍摄时 CameraInfo／位姿／TF、相对目标 controller 和统一 APF 速度出口；队友负责 start_task、prompt／skill／tools 及 AI 工具编排。APF 按 0.24 m 圆形轮廓计算净空，低于 0.30 m 触发、达到 0.40 m 后允许新动作；主动急停保持零速。本轮安全底层授权替代此前冲突的代码限制。
+
+2026-11-13 阶段推进决定：用户认为现有单项闭环已足以开展下一阶段，明确确认先做单模型三策略、沿用已测执行链、12次pilot＋60次配对对照。80%是研究目标，不再作为阶段开工或完成的成功率门槛；失败仍须完整保留。研究基线为队友34cedf3的公寓／原生Nav2／Docker链路，MCP迁移后置；该world与main保留的官方原样附件有版本差异，三策略必须绑定同一明确版本。原始proposal不改写，双模型、第二布局和模型规模结论后续扩展。详细分工及待实施内容见[阶段计划](docs/plans/PHASE2_RESEARCH_PLAN.md)。
 
 
 ## 6. 模型白名单：用户硬约束
