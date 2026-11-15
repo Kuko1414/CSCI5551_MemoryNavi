@@ -1,5 +1,7 @@
 # ROS 底层共同接口 v2
 
+**当前入口说明（2026-11-15）：** 本页保留第一阶段独立 APF／压缩 topic 栈的契约。整合后的 native launch 没有启用该整套栈；新接入的同帧 `/camera/frame_info` 和图像 SDK 字段以[空间记忆 v2](../SPATIAL_MEMORY_V2.md)为准，研究几何／评估接口见[B3–B5 对接](../PHASE2_B345_HANDOFF.md)。不要同时启动两个速度控制者，也不要混用两版 frame_info 字段。
+
 更新：2026-11-08（America/Chicago）。本版替换未实施的五个 `/agent/*` 服务方案。本方实现 Python 节点、topic、controller 与 APF；组员实现 MCP／AI 工具。代码已加入，验收状态以 [PROGRESS](../../PROGRESS.md) 和 [VALIDATION](../VALIDATION.md) 为准。
 
 ## 分工

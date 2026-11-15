@@ -12,7 +12,11 @@ The latest qualification found three unambiguous successes out of five navigatio
 
 ## Phase two
 
-The next phase builds apartment semantic snapshots and compares `task_only`, `complete`, and `selective` memory with the same model and executor: **12 pilot runs + 60 matched trials**. The apartment currently has geometric regions but no completed semantic-memory dataset. Phase-two interfaces and experiments are planned, not implemented.
+Phase two compares `task_only`, `complete`, and `selective` memory with the same model and executor: **12 pilot runs + 60 matched trials**. The `work/phase2-memory` implementation now provides a versioned apartment snapshot, synchronized image IDs, shared approach geometry, 14 candidate tasks, and an independent evaluation runner. The snapshot contains 8 regions, 194 objects and 240 RGB-D bundles; 37 objects have visually verified evidence. Full images ship separately in a checksummed archive; install it before loading the real snapshot in a new checkout. A small synthetic fixture is included in Git.
+
+The teammate's policy restrictions, bounded image history and structured research lifecycle are still pending. All 14 tasks have a planned candidate, but physical motion diagnostics still timed out; planning is not navigation success. No phase-two model trials have run. See the [data and image contract](docs/SPATIAL_MEMORY_V2.md), [agent handoff](docs/PHASE2_B345_HANDOFF.md), and [validation report](docs/PHASE2_B345_VALIDATION.md).
+
+The integration branch is `work/phase2-memory`. Download the full RGB-D package from the [private handoff release](https://github.com/Kuko1414/CSCI5551_MemoryNavi/releases/tag/phase2-handoff-20261115), then follow the [snapshot installation commands](docs/SPATIAL_MEMORY_V2.md#文件与加载). Repository access is required. The release is for team integration; it does not certify completed navigation experiments.
 
 - [Shared research plan](docs/plans/PHASE2_RESEARCH_PLAN.md)
 - [Teammate: agent and memory policies](docs/plans/PHASE2_AI_PLAN.md)
@@ -92,7 +96,7 @@ The service disables motion immediately; the agent's `stop` tool also cancels it
 
 Tools run through [run_ros_tool.py](scripts/run_ros_tool.py), which loads the ROS package before exposing sibling tool modules. This prevents the host-only `agent/tools/room_memory.py` toolkit from shadowing ROS in a bind-mounted checkout.
 
-The active velocity chain is Nav2 controller/behaviors → `/cmd_vel_nav` → velocity smoother → `/cmd_vel` → `sim_bridge`. `/set_motion_enabled` is owned by the native bridge. RGB/depth are available through `/observe` and raw camera topics; projection uses the stored capture frame.
+The active velocity chain is Nav2 controller/behaviors → `/cmd_vel_nav` → velocity smoother → `/cmd_vel` → `sim_bridge`. `/set_motion_enabled` is owned by the native bridge. RGB/depth are available through `/observe` and raw camera topics; `/camera/frame_info` supplies a capture-session ID, timestamp, intrinsics and capture transform. Observation tools return the canonical 640×480 JPEG and store the matching raw depth; projection uses that saved frame. Archived frames from another session or episode are rejected by online projection.
 
 Earlier APF, RelativeGoal, compressed-image modules, fixtures, and tests remain in the repository for future alignment. They are **not wired into this native launch**. Their original contract is preserved in [the phase-one contract](docs/plans/INTERFACE_CONTRACT.md); the former complete stack is reproducible from commit `f7fc2de`. Do not run a second velocity owner alongside the native bridge.
 

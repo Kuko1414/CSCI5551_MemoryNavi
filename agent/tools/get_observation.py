@@ -9,9 +9,9 @@ import sys
 from typing import Literal
 
 if __package__:
-    from .observation_geometry import store_observation
+    from .observation_geometry import store_observation, observation_image_bytes
 else:
-    from observation_geometry import store_observation
+    from observation_geometry import store_observation, observation_image_bytes
 
 if __package__:
     from agno.media import Image
@@ -64,6 +64,7 @@ async def get_observation(direction: Literal['front', 'left', 'right', 'doorway'
     )
     stdout, _ = await process.communicate(json.dumps(direction).encode())
     result = json.loads(stdout)
+    if result.get('status')=='error':return ToolResult(content=json.dumps(result))
     if direction == 'doorway':
         images = [Image(content=base64.b64decode(frame.pop('image')),mime_type='image/jpeg')
                   for frame in result['frames']]
@@ -96,15 +97,12 @@ def _spin_ros(client, turn):
 
 
 def _frame(client, direction, start, turn, status, reason):
-    import cv2
-    import numpy as np
     from room_memory.ros_client import pose_xyyaw
     obs = client.await_stationary(client.get_clock().now().nanoseconds)
     pose = pose_xyyaw(obs.pose)
-    store_observation(obs, pose)
+    metadata=store_observation(obs, pose, client.observation_metadata(obs))
     actual_turn = math.atan2(math.sin(pose[2]-start[2]), math.cos(pose[2]-start[2]))
-    rgb = np.frombuffer(obs.rgb.data, dtype=np.uint8).reshape(obs.rgb.height, obs.rgb.width, 3)
-    _, jpeg = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    jpeg = observation_image_bytes(metadata)
     return {
         'direction': direction,
         'yaw': pose[2], 'start_pose': start, 'pose': pose,
@@ -112,7 +110,9 @@ def _frame(client, direction, start, turn, status, reason):
                      'status': status, 'completed': not turn or status == 4, 'reason': reason},
         'execution_mode': 'nav2', 'tool_collision_checks': False,
         'observation_id': obs.observation_id,
-        'image': base64.b64encode(jpeg.tobytes()).decode(),
+        'image_id': metadata['image_id'], 'capture_session_id': metadata['capture_session_id'],
+        'episode': obs.episode, 'stamp': metadata['stamp'],
+        'image': base64.b64encode(jpeg).decode(),
     }
 
 
@@ -157,4 +157,6 @@ def capture_ros(direction):
 
 
 if __name__ == '__main__':
-    print(json.dumps(capture_ros(json.load(sys.stdin))))
+    try:result=capture_ros(json.load(sys.stdin))
+    except (ValueError,TimeoutError) as exc:result={'status':'error','error':str(exc)}
+    print(json.dumps(result))

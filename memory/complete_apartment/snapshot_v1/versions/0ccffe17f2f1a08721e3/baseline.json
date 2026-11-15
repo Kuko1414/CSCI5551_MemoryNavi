@@ -1,0 +1,35 @@
+{
+  "angle_unit": "rad",
+  "exporter_sha256": "769c981d55c0c7b980149ed3096b9ee59701ed1127f31a1f69342d0521ddef62",
+  "footprint_padding": 0.01,
+  "frame_id": "map",
+  "layout_id": "complete_apartment",
+  "map_sha256": "9a43eca9ae9213ee1bfe43fc6bb71cf05ed0acc8abebe5069bfd61d02fc9749d",
+  "map_yaml_sha256": "8aec13625bd59e5d71bf844954bf17a5cc785bdf61c55ddc368506c91ef41b2d",
+  "native_nav2_generator_sha256": "0942c240b4523108cb7964b0f9d3b42ebccec17e6c8559eb374984866b38b6d4",
+  "nav2_sha256": "951c384fb8ede142dcf9de7781202bb24a3a6f75fdb5fe658178fade75e63ddf",
+  "position_unit": "m",
+  "quaternion_order": "xyzw",
+  "robot_footprint": [
+    [
+      -0.1766,
+      -0.125557
+    ],
+    [
+      0.1766,
+      -0.125557
+    ],
+    [
+      0.1766,
+      0.125557
+    ],
+    [
+      -0.1766,
+      0.125557
+    ]
+  ],
+  "scene_state_sha256": "83943934997ae291cf940cd356a56ba44c6b7c54e1cc7a5f8037aac85adba1af",
+  "schema_version": 2,
+  "source_commit": "b371408bf644c0434711986bdaa1ee4e0cacc3b1",
+  "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+}

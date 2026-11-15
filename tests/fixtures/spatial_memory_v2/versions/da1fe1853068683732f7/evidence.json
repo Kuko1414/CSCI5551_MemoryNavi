@@ -1,0 +1,29 @@
+{
+  "records": {
+    "e0": {
+      "candidate_object_ids": [
+        "odd191696e15e"
+      ],
+      "frame_path": "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o1/frame.json",
+      "id": "e0",
+      "image_id": "img_ffffffffffffffffffffffffffffffff_e1_o1",
+      "note": "Synthetic uniform RGB/depth, not a rendering of the object.",
+      "object_ids": [],
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e1": {
+      "candidate_object_ids": [
+        "o82f3e9c695dc"
+      ],
+      "frame_path": "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o2/frame.json",
+      "id": "e1",
+      "image_id": "img_ffffffffffffffffffffffffffffffff_e1_o2",
+      "note": "Synthetic uniform RGB/depth, not a rendering of the object.",
+      "object_ids": [],
+      "review_status": "unverified",
+      "room_id": "r1"
+    }
+  },
+  "schema_version": 2
+}

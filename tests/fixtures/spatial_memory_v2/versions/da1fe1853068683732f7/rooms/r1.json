@@ -1,0 +1,95 @@
+{
+  "aliases": [],
+  "bounds": [
+    3,
+    0,
+    6,
+    3
+  ],
+  "evidence_ids": [],
+  "evidence_status": "synthetic_not_verified",
+  "label": "fixture room 1",
+  "objects": [
+    {
+      "aliases": [
+        "fixture"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "synthetic_not_verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            4.9,
+            0.9,
+            0
+          ],
+          [
+            5.1,
+            1.1,
+            1
+          ]
+        ],
+        "status": "synthetic"
+      },
+      "id": "o82f3e9c695dc",
+      "label": "synthetic marker",
+      "position": [
+        5.0,
+        1.0,
+        0.5
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_id": "r1",
+      "schema_version": 2,
+      "size": [
+        0.2,
+        0.2,
+        1.0
+      ],
+      "source": {
+        "method": "synthetic_fixture"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          5.0,
+          1.0,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 0
+      }
+    }
+  ],
+  "polygon": [
+    [
+      3,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "record_type": "room",
+  "room_id": "r1",
+  "schema_version": 2
+}

@@ -9,7 +9,7 @@
 
 第一阶段协作开发另读 [共同接口契约](docs/plans/INTERFACE_CONTRACT.md)、[组员 MCP／AI 计划](docs/plans/MCP_AI_PLAN.md)、[本方 ROS／仿真计划](docs/plans/ROS2_SIM_PLAN.md)。组员负责 agent/MCP，ROS 消息与执行器由本方负责；旧 /agent/* 计划已由用户替换为压缩 topic、相对 controller 与 APF；代码和验收状态以 PROGRESS 为准。
 
-第二阶段另读 [研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)、[队友AI计划](docs/plans/PHASE2_AI_PLAN.md)、[本方数据／评估计划](docs/plans/PHASE2_DATA_EVAL_PLAN.md)。这些是2026-11-14交付的待实施计划，不是已完成的数据或实验。
+第二阶段另读 [研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)、[队友AI计划](docs/plans/PHASE2_AI_PLAN.md)、[本方数据／评估计划](docs/plans/PHASE2_DATA_EVAL_PLAN.md)。2026-11-15本方B1/B2数据与图像、B3–B5底层已在work/phase2-memory实现，详见[数据契约](docs/SPATIAL_MEMORY_V2.md)、[接口交接](docs/PHASE2_B345_HANDOFF.md)、[验证](docs/PHASE2_B345_VALIDATION.md)。实际完整位姿执行仍失败，队友研究策略尚未接入，72次研究运行仍为0；不能把计划或底层测试当正式实验。
 
 ## 不可丢失的研究边界
 
@@ -21,6 +21,12 @@
 - 跨模型比较描述部署配置，区分 MoE 总参数、激活参数、量化和实测资源，不声称只隔离了模型规模。
 
 ## 工作方式
+
+- 本轮队友交付位于work/phase2-memory，通过草稿PR供集成，不自动合并main。真实RGB-D包在私有仓库预发布phase2-handoff-20261115，安装命令见docs/SPATIAL_MEMORY_V2.md；Git只带当前快照JSON和合成fixture。新checkout补装与宿主记忆查询已通过，实际运动局限不阻塞队友开始A1–A6。
+
+- 2026-11-15用户明确不需要过度校验和安全性代码，忽略不影响项目进度的bug。优先数据可用、图像／投影、实际导航、记忆策略和实验；不扩展通用防御或穷尽边界验证，不以全目录视觉审核／全部门口实走作为交接门槛。保留现有运动停止及实验必要的数据对应关系；只做与改动直接相关的必要验证。
+
+- 2026-11-15用户要求实施B1/B2并继续B3–B5，无法独立闭合的AI部分先提供底层，让队友补skill／tool。当前快照0ccffe17f2f1a08721e3为8区域／194对象／240组RGB-D，37对象已视觉确证，拓扑均未实走认证；大图像在校验包，不进入Git。开发RoomMemoryTools全量读取不代表研究策略权限。B3共用几何和B5 evaluator已实现，不能绕过agent capability检查启用正式三策略；实现和证据以最新PROGRESS为准。
 
 - 2026-11-14用户明确要求把已测队友代码合入main并推送。当前main以34cedf3的agent／native sim_bridge、ros_client、Nav2和研究公寓为活动入口；保留原APF／压缩传感器源码、测试和官方原样附件，但不把它们说成当前native launch已启用。Spark LAN网关、32图配置和systemd沿用main设置。后续功能分支从整合后的main派生，第二阶段仍未实施。
 - 根目录 README.md 统一使用英文；用户于2026-11-09明确要求。其他中文工作记录不因本条自动翻译。

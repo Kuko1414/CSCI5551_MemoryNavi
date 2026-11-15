@@ -1,0 +1,117 @@
+{
+  "T_map_camera": [
+    [
+      0.9260272279654777,
+      0.0,
+      0.3774567168121047,
+      -4.329985300510238
+    ],
+    [
+      -0.3774567168121047,
+      0.0,
+      0.9260272279654777,
+      -9.502866885055084
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.5998709814684865
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_info": {
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "distortion_model": "plumb_bob",
+    "k": [
+      379.9173862805374,
+      0.0,
+      320.0,
+      0.0,
+      379.9173862805374,
+      240.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      379.9173862805374,
+      0.0,
+      320.0,
+      0.0,
+      0.0,
+      379.9173862805374,
+      240.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capture_session_id": "a42458b84dcd4dd2807e23739c1a76ed",
+  "episode": 145,
+  "frame_id": "camera_optical_frame",
+  "height": 480,
+  "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e145_o728",
+  "layout_id": "complete_apartment",
+  "observation_id": 728,
+  "record_type": "frame",
+  "resources": {
+    "depth": {
+      "encoding": "16UC1",
+      "invalid_value": 0,
+      "mime_type": "image/png",
+      "path": "depth_mm.png",
+      "sha256": "139bc760759e9dd1ee007f29b60b1e6d984ab76605e4e6711e7da286a9423e2f",
+      "unit_m": 0.001
+    },
+    "raw": {
+      "depth_encoding": "32FC1",
+      "depth_unit_m": 1.0,
+      "path": "raw.npz",
+      "rgb_encoding": "rgb8",
+      "sha256": "bec35209c615a0ae5eee3cd2469c020f50bdd0f14906c0a2d27a18a804a8dfc5"
+    },
+    "rgb": {
+      "mime_type": "image/jpeg",
+      "path": "rgb.jpg",
+      "quality": 85,
+      "sha256": "97913ee615f061d982c41ae7614ce8fd4cc07e60168f60c26ecf87299ab64d65"
+    }
+  },
+  "robot_pose": {
+    "frame_id": "map",
+    "orientation_xyzw": [
+      0.0,
+      0.0,
+      0.5579172354336687,
+      0.8298965950081084
+    ],
+    "position": [
+      -4.375280106527691,
+      -9.613990152410942,
+      0.09987098146848647
+    ]
+  },
+  "schema_version": 2,
+  "source_kind": "evidence_capture",
+  "stamp": {
+    "nanosec": 480000000,
+    "sec": 116
+  },
+  "transform_convention": "p_map = T_map_camera @ p_camera_optical",
+  "width": 640,
+  "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+}

@@ -36,6 +36,7 @@ ENV WEBOTS_HOME=/usr/local/webots \
 
 WORKDIR /project
 COPY ros2_ws/src /project/ros2_ws/src
+COPY spatial_memory /project/spatial_memory
 RUN . /opt/ros/humble/setup.sh && \
     colcon build --base-paths ros2_ws/src --build-base /opt/room_memory/build \
       --install-base /opt/room_memory/install \

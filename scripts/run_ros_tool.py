@@ -12,6 +12,7 @@ import sys
 
 def main():
     script = Path(sys.argv[1]).resolve()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     importlib.import_module('room_memory')
     sys.path.insert(0, str(script.parent))
     sys.argv = [str(script), *sys.argv[2:]]

@@ -1,49 +1,41 @@
-"""Keep sensor geometry for the exact RGB frame selected by the model."""
-from pathlib import Path
-import tempfile
-
+"""ROS-side adapters to the shared immutable RGB-D frame store."""
 import numpy as np
+from spatial_memory.frames import default_store, project_frame, pixel_roi
 
 
-OBSERVATIONS = Path(tempfile.gettempdir()) / 'room-memory' / 'observations'
+def store_observation(obs, pose=None, metadata=None):
+    if metadata is None:
+        raise ValueError('synchronized_frame_metadata_required')
+    if (obs.episode,obs.observation_id)!=(metadata['episode'],metadata['observation_id']):
+        raise ValueError('frame_reference_mismatch')
+    if any((m.header.stamp.sec,m.header.stamp.nanosec)!=(metadata['stamp']['sec'],metadata['stamp']['nanosec'])
+           for m in (obs.rgb,obs.depth,obs.camera_info,obs.pose)):
+        raise ValueError('observation_stamp_mismatch')
+    if list(obs.camera_info.k)!=metadata['camera_info']['k']:
+        raise ValueError('camera_intrinsics_mismatch')
+    depth=np.frombuffer(obs.depth.data,dtype='<f4').reshape(obs.depth.height,obs.depth.width)
+    rgb=np.frombuffer(obs.rgb.data,dtype=np.uint8).reshape(obs.rgb.height,obs.rgb.width,3)
+    return default_store().put(rgb,depth,metadata)
 
 
-def store_observation(obs, pose):
-    OBSERVATIONS.mkdir(parents=True, exist_ok=True)
-    depth = np.frombuffer(obs.depth.data, dtype='<f4').reshape(obs.depth.height, obs.depth.width)
-    rgb = np.frombuffer(obs.rgb.data, dtype=np.uint8).reshape(obs.rgb.height, obs.rgb.width, 3)
-    np.savez_compressed(OBSERVATIONS / f'{obs.observation_id}.npz',
-                        depth=depth, k=obs.camera_info.k, pose=pose, rgb=rgb)
+def observation_image_bytes(metadata):
+    return (default_store().root/metadata['image_id']/metadata['resources']['rgb']['path']).read_bytes()
 
 
-def projection_images(observation_id, bbox):
+def projection_images(observation_id,bbox,image_id=None):
     import base64
     import cv2
-
-    with np.load(OBSERVATIONS / f'{observation_id}.npz') as frame:
-        rgb = frame['rgb'].copy()
-    h, w = rgb.shape[:2]
-    x0, y0, x1, y1 = [round(value*scale/1000) for value, scale in zip(bbox, [w,h,w,h])]
-    crop = rgb[y0:y1, x0:x1].copy()
-    cv2.rectangle(rgb, (x0,y0), (x1,y1), (0,255,0), 2)
-    images = []
-    for array in [rgb, crop]:
-        _, jpeg = cv2.imencode('.jpg', cv2.cvtColor(array, cv2.COLOR_RGB2BGR))
-        images.append(base64.b64encode(jpeg.tobytes()).decode())
+    store=default_store();image_id=store.resolve(image_id,observation_id,current_only=True)
+    meta,rgb,_=store.load(image_id);x0,y0,x1,y1=pixel_roi(meta,bbox)
+    crop=rgb[y0:y1,x0:x1].copy();cv2.rectangle(rgb,(x0,y0),(x1,y1),(0,255,0),2)
+    images=[]
+    for array in (rgb,crop):
+        ok,jpg=cv2.imencode('.jpg',cv2.cvtColor(array,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_JPEG_QUALITY,85])
+        if not ok:raise ValueError('image_encoding_failed')
+        images.append(base64.b64encode(jpg.tobytes()).decode())
     return images
 
 
-def project_observation(observation_id, bbox, standoff):
-    from room_memory.geometry import bbox_from_1000, ground_region
-
-    with np.load(OBSERVATIONS / f'{observation_id}.npz') as frame:
-        pose = frame['pose'].tolist()
-        surface = ground_region(bbox_from_1000(bbox), frame['depth'], frame['k'], pose)
-    offset = np.asarray(surface[:2]) - pose[:2]
-    distance = float(np.linalg.norm(offset))
-    approach = np.asarray(pose[:2]) + offset * max(0., 1. - standoff / distance)
-    return dict(distance_m=distance, robot_pose=pose,
-                surface_point=surface, approach_target=dict(x=float(approach[0]), y=float(approach[1])),
-                standoff_m=standoff, frame_id='map', observation_id=observation_id,
-                bbox=bbox, measurement='aligned_depth_visible_surface',
-                distance_reference='robot_base_center_to_selected_visible_surface')
+def project_observation(observation_id,bbox,standoff,image_id=None):
+    store=default_store();image_id=store.resolve(image_id,observation_id,current_only=True)
+    return project_frame(store,image_id,bbox,standoff)

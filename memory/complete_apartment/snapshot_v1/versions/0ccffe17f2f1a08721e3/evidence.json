@@ -1,0 +1,5951 @@
+{
+  "records": {
+    "e0000": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e2_o13/frame.json",
+      "id": "e0000",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e2_o13",
+      "note": "Wall-mounted television is visible in the wider room view; the close candidate only showed the wall below it.",
+      "object_ids": [
+        "o630e6520823c"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0001": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e3_o18/frame.json",
+      "id": "e0001",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e3_o18",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0002": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e4_o23/frame.json",
+      "id": "e0002",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e4_o23",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 2.0943951023931953
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0003": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e5_o28/frame.json",
+      "id": "e0003",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e5_o28",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0004": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e6_o33/frame.json",
+      "id": "e0004",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e6_o33",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 4.1887902047863905
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0005": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e7_o38/frame.json",
+      "id": "e0005",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e7_o38",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.395000457763672,
+          -4.304999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0000",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0006": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e8_o43/frame.json",
+      "id": "e0006",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e8_o43",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0007": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e9_o48/frame.json",
+      "id": "e0007",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e9_o48",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0008": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e10_o53/frame.json",
+      "id": "e0008",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e10_o53",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0009": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e11_o58/frame.json",
+      "id": "e0009",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e11_o58",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0010": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e12_o63/frame.json",
+      "id": "e0010",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e12_o63",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 4.1887902047863905
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0011": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e13_o68/frame.json",
+      "id": "e0011",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e13_o68",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.395000457763672,
+          -1.554999828338623
+        ],
+        "room_id": "r0",
+        "waypoint_id": "w0001",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0012": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e14_o73/frame.json",
+      "id": "e0012",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e14_o73",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r1"
+    },
+    "e0013": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e15_o78/frame.json",
+      "id": "e0013",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e15_o78",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r1"
+    },
+    "e0014": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e16_o83/frame.json",
+      "id": "e0014",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e16_o83",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0015": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e17_o88/frame.json",
+      "id": "e0015",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e17_o88",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0016": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e18_o93/frame.json",
+      "id": "e0016",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e18_o93",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0017": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e19_o98/frame.json",
+      "id": "e0017",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e19_o98",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -11.775006294250488,
+          -2.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0003",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0018": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e20_o103/frame.json",
+      "id": "e0018",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e20_o103",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r1"
+    },
+    "e0019": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e21_o108/frame.json",
+      "id": "e0019",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e21_o108",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0020": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e22_o113/frame.json",
+      "id": "e0020",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e22_o113",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0021": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e23_o118/frame.json",
+      "id": "e0021",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e23_o118",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r1"
+    },
+    "e0022": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e24_o123/frame.json",
+      "id": "e0022",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e24_o123",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0023": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e25_o128/frame.json",
+      "id": "e0023",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e25_o128",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.275006294250488,
+          -0.6350045204162598
+        ],
+        "room_id": "r1",
+        "waypoint_id": "w0004",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0024": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e26_o133/frame.json",
+      "id": "e0024",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e26_o133",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0025": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e27_o138/frame.json",
+      "id": "e0025",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e27_o138",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r2"
+    },
+    "e0026": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e28_o143/frame.json",
+      "id": "e0026",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e28_o143",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0027": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e29_o148/frame.json",
+      "id": "e0027",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e29_o148",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0028": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e30_o153/frame.json",
+      "id": "e0028",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e30_o153",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0029": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e31_o158/frame.json",
+      "id": "e0029",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e31_o158",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -12.175018310546875,
+          -12.895005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0006",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0030": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e32_o163/frame.json",
+      "id": "e0030",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e32_o163",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0031": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e33_o168/frame.json",
+      "id": "e0031",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e33_o168",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0032": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e34_o173/frame.json",
+      "id": "e0032",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e34_o173",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0033": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e35_o178/frame.json",
+      "id": "e0033",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e35_o178",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r2"
+    },
+    "e0034": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e36_o183/frame.json",
+      "id": "e0034",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e36_o183",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 4.1887902047863905
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r2"
+    },
+    "e0035": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e37_o188/frame.json",
+      "id": "e0035",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e37_o188",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -10.675018310546875,
+          -4.145005226135254
+        ],
+        "room_id": "r2",
+        "waypoint_id": "w0007",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0036": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e38_o193/frame.json",
+      "id": "e0036",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e38_o193",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0037": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e39_o198/frame.json",
+      "id": "e0037",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e39_o198",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0038": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e40_o203/frame.json",
+      "id": "e0038",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e40_o203",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0039": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e41_o208/frame.json",
+      "id": "e0039",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e41_o208",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0040": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e42_o213/frame.json",
+      "id": "e0040",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e42_o213",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0041": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e43_o218/frame.json",
+      "id": "e0041",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e43_o218",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.11501145362854,
+          -1.8250064849853516
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0009",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0042": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e44_o223/frame.json",
+      "id": "e0042",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e44_o223",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0043": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e45_o228/frame.json",
+      "id": "e0043",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e45_o228",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0044": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e46_o233/frame.json",
+      "id": "e0044",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e46_o233",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0045": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e47_o238/frame.json",
+      "id": "e0045",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e47_o238",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0046": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e48_o243/frame.json",
+      "id": "e0046",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e48_o243",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0047": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e49_o248/frame.json",
+      "id": "e0047",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e49_o248",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.11501145362854,
+          -6.075006484985352
+        ],
+        "room_id": "r3",
+        "waypoint_id": "w0010",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0048": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e50_o253/frame.json",
+      "id": "e0048",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e50_o253",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r4"
+    },
+    "e0049": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e51_o258/frame.json",
+      "id": "e0049",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e51_o258",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0050": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e52_o263/frame.json",
+      "id": "e0050",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e52_o263",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0051": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e53_o268/frame.json",
+      "id": "e0051",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e53_o268",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r4"
+    },
+    "e0052": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e54_o273/frame.json",
+      "id": "e0052",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e54_o273",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0053": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e55_o278/frame.json",
+      "id": "e0053",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e55_o278",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -5.401503562927246,
+          -6.706518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0012",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r4"
+    },
+    "e0054": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e56_o283/frame.json",
+      "id": "e0054",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e56_o283",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0055": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e57_o288/frame.json",
+      "id": "e0055",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e57_o288",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r4"
+    },
+    "e0056": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e58_o293/frame.json",
+      "id": "e0056",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e58_o293",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0057": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e59_o298/frame.json",
+      "id": "e0057",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e59_o298",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0058": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e60_o303/frame.json",
+      "id": "e0058",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e60_o303",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0059": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e61_o308/frame.json",
+      "id": "e0059",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e61_o308",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.151503562927246,
+          -7.956518173217773
+        ],
+        "room_id": "r4",
+        "waypoint_id": "w0013",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0060": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e62_o313/frame.json",
+      "id": "e0060",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e62_o313",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0061": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e63_o318/frame.json",
+      "id": "e0061",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e63_o318",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0062": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e64_o323/frame.json",
+      "id": "e0062",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e64_o323",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0063": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e65_o328/frame.json",
+      "id": "e0063",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e65_o328",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "e0064": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e66_o333/frame.json",
+      "id": "e0064",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e66_o333",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0065": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e67_o338/frame.json",
+      "id": "e0065",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e67_o338",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -4.605000019073486,
+          -9.325249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0015",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "e0066": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e68_o343/frame.json",
+      "id": "e0066",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e68_o343",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0067": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e69_o348/frame.json",
+      "id": "e0067",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e69_o348",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0068": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e70_o353/frame.json",
+      "id": "e0068",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e70_o353",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 2.0943951023931953
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "e0069": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e71_o358/frame.json",
+      "id": "e0069",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e71_o358",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0070": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e72_o363/frame.json",
+      "id": "e0070",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e72_o363",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0071": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e73_o368/frame.json",
+      "id": "e0071",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e73_o368",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -3.8550000190734863,
+          -11.825249671936035
+        ],
+        "room_id": "r5",
+        "waypoint_id": "w0016",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "e0072": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e74_o373/frame.json",
+      "id": "e0072",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e74_o373",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0073": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e75_o378/frame.json",
+      "id": "e0073",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e75_o378",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0074": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e76_o383/frame.json",
+      "id": "e0074",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e76_o383",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 2.0943951023931953
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0075": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e77_o388/frame.json",
+      "id": "e0075",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e77_o388",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0076": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e78_o393/frame.json",
+      "id": "e0076",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e78_o393",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0077": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e79_o398/frame.json",
+      "id": "e0077",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e79_o398",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -6.725008010864258,
+          -11.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0018",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0078": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e80_o403/frame.json",
+      "id": "e0078",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e80_o403",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 0.0
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0079": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e81_o408/frame.json",
+      "id": "e0079",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e81_o408",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 1.0471975511965976
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0080": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e82_o413/frame.json",
+      "id": "e0080",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e82_o413",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0081": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e83_o418/frame.json",
+      "id": "e0081",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e83_o418",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0082": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e84_o423/frame.json",
+      "id": "e0082",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e84_o423",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 4.1887902047863905
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0083": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e85_o428/frame.json",
+      "id": "e0083",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e85_o428",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -8.975008010864258,
+          -9.075258255004883
+        ],
+        "room_id": "r6",
+        "waypoint_id": "w0019",
+        "yaw": 5.235987755982989
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0084": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e86_o433/frame.json",
+      "id": "e0084",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e86_o433",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0085": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e87_o438/frame.json",
+      "id": "e0085",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e87_o438",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0086": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e88_o443/frame.json",
+      "id": "e0086",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e88_o443",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0087": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e89_o448/frame.json",
+      "id": "e0087",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e89_o448",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0088": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e90_o453/frame.json",
+      "id": "e0088",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e90_o453",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 4.1887902047863905
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0089": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e91_o458/frame.json",
+      "id": "e0089",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e91_o458",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -1.0850083827972412,
+          -10.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0021",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0090": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e92_o463/frame.json",
+      "id": "e0090",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e92_o463",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 0.0
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0091": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e93_o468/frame.json",
+      "id": "e0091",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e93_o468",
+      "note": "Usable region context; no unreviewed object association implied.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 1.0471975511965976
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0092": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e94_o473/frame.json",
+      "id": "e0092",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e94_o473",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 2.0943951023931953
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0093": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e95_o478/frame.json",
+      "id": "e0093",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e95_o478",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0094": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e96_o483/frame.json",
+      "id": "e0094",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e96_o483",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 4.1887902047863905
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0095": {
+      "candidate_object_ids": [],
+      "capture_kind": "room_context",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e97_o488/frame.json",
+      "id": "e0095",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e97_o488",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [],
+        "kind": "room_context",
+        "position": [
+          -2.835008382797241,
+          -12.07525634765625
+        ],
+        "room_id": "r7",
+        "waypoint_id": "w0022",
+        "yaw": 5.235987755982989
+      },
+      "review_status": "unverified",
+      "room_id": "r7"
+    },
+    "e0096": {
+      "candidate_object_ids": [],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e98_o493/frame.json",
+      "id": "e0096",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e98_o493",
+      "note": "Unlabeled geometric primitive excluded from semantic scope; frame retained without object association.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "od20d3429621c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.269996683660046,
+          -1.6499988988158023
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0097": {
+      "candidate_object_ids": [],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e99_o498/frame.json",
+      "id": "e0097",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e99_o498",
+      "note": "Unlabeled geometric primitive excluded from semantic scope; frame retained without object association.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "obf7122d6bedd"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.0699985725389396,
+          -1.4500013458926777
+        ],
+        "room_id": "r3",
+        "yaw": 1.475844157615787
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0098": {
+      "candidate_object_ids": [],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e100_o503/frame.json",
+      "id": "e0098",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e100_o503",
+      "note": "Unlabeled geometric primitive excluded from semantic scope; frame retained without object association.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o4cfec6ca0865"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4699998261488245,
+          -2.5499985572442054
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0099": {
+      "candidate_object_ids": [
+        "o91e9178bf992"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e101_o508/frame.json",
+      "id": "e0099",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e101_o508",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o91e9178bf992"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o91e9178bf992"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.1761454824759314,
+          -1.589105798696604
+        ],
+        "room_id": "r3",
+        "yaw": 1.028566191557801
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0100": {
+      "candidate_object_ids": [
+        "ob8b447ddb735"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e102_o513/frame.json",
+      "id": "e0100",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e102_o513",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob8b447ddb735"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.3958955786903373,
+          -2.046645389804115
+        ],
+        "room_id": "r3",
+        "yaw": 2.6330976609447196
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0101": {
+      "candidate_object_ids": [
+        "o1eb9ff38e1d0"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e103_o518/frame.json",
+      "id": "e0101",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e103_o518",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o1eb9ff38e1d0"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1eb9ff38e1d0"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.3408964861480097,
+          -1.8838519897848858
+        ],
+        "room_id": "r3",
+        "yaw": -2.6527183949530384
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0102": {
+      "candidate_object_ids": [
+        "o5d913eb795ac"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e104_o523/frame.json",
+      "id": "e0102",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e104_o523",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o5d913eb795ac"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.8940021086112437,
+          -1.4150088203307014
+        ],
+        "room_id": "r3",
+        "yaw": 1.2927806896243064
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0103": {
+      "candidate_object_ids": [
+        "o517228fc7b8b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e105_o528/frame.json",
+      "id": "e0103",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e105_o528",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o517228fc7b8b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4753255384777733,
+          -1.4352608882153248
+        ],
+        "room_id": "r3",
+        "yaw": 2.3561945649150293
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0104": {
+      "candidate_object_ids": [
+        "o96fded383e7d"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e106_o533/frame.json",
+      "id": "e0104",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e106_o533",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o96fded383e7d"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.249999648232037,
+          -1.9549986643041226
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0105": {
+      "candidate_object_ids": [
+        "o25ce06581fd6"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e107_o538/frame.json",
+      "id": "e0105",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e107_o538",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o25ce06581fd6"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.7024992046992615,
+          -1.519998438969365
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0106": {
+      "candidate_object_ids": [
+        "o833d9bb9d669"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e108_o543/frame.json",
+      "id": "e0106",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e108_o543",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o833d9bb9d669"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.3113955786894875,
+          -2.047144723218321
+        ],
+        "room_id": "r3",
+        "yaw": 2.5482260456444887
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0107": {
+      "candidate_object_ids": [
+        "oa7deaf0dce50"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e109_o548/frame.json",
+      "id": "e0107",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e109_o548",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa7deaf0dce50"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.3118940976679476,
+          -1.6061470332564842
+        ],
+        "room_id": "r3",
+        "yaw": 2.689749880796901
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0108": {
+      "candidate_object_ids": [
+        "o86ee4d671559"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e110_o553/frame.json",
+      "id": "e0108",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e110_o553",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o86ee4d671559"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.0038510721315683,
+          -1.59910442130972
+        ],
+        "room_id": "r3",
+        "yaw": 2.5202247985659505
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0109": {
+      "candidate_object_ids": [
+        "off87f52feeca"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e111_o558/frame.json",
+      "id": "e0109",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e111_o558",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "off87f52feeca"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.324013744098767,
+          -4.492601944418935
+        ],
+        "room_id": "r0",
+        "yaw": -1.9944731357732648
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0110": {
+      "candidate_object_ids": [
+        "o949ba8e4e9a8"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e112_o563/frame.json",
+      "id": "e0110",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e112_o563",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o949ba8e4e9a8"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.7447273108053265,
+          -1.6005824681729028
+        ],
+        "room_id": "r0",
+        "yaw": -1.9805309062258198
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0111": {
+      "candidate_object_ids": [
+        "oc3a899598a4f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e113_o568/frame.json",
+      "id": "e0111",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e113_o568",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc3a899598a4f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.150338765876876,
+          -2.7122584952455364
+        ],
+        "room_id": "r3",
+        "yaw": -0.4502840483136636
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0112": {
+      "candidate_object_ids": [
+        "o14c71ad64ad3"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e114_o573/frame.json",
+      "id": "e0112",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e114_o573",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o14c71ad64ad3"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.2069807346399415,
+          -1.18373329385371
+        ],
+        "room_id": "r3",
+        "yaw": 1.5263803113735603
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0113": {
+      "candidate_object_ids": [
+        "ofcd66ac028bd"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e115_o578/frame.json",
+      "id": "e0113",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e115_o578",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ofcd66ac028bd"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.30473,
+          -1.188104
+        ],
+        "room_id": "r3",
+        "yaw": 1.5263811115479857
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0114": {
+      "candidate_object_ids": [
+        "ocee6d191cd5f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e116_o583/frame.json",
+      "id": "e0114",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e116_o583",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ocee6d191cd5f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4841706084084727,
+          -1.177153634404276
+        ],
+        "room_id": "r3",
+        "yaw": 1.4777059578669305
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0115": {
+      "candidate_object_ids": [
+        "oa60ec86f709c"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e117_o588/frame.json",
+      "id": "e0115",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e117_o588",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa60ec86f709c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4531567458920716,
+          -2.7308563739909704
+        ],
+        "room_id": "r3",
+        "yaw": -1.1497467191965025
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0116": {
+      "candidate_object_ids": [
+        "o6483dd09ad84"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e118_o593/frame.json",
+      "id": "e0116",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e118_o593",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o6483dd09ad84"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4269636260084897,
+          -2.6338432541084673
+        ],
+        "room_id": "r3",
+        "yaw": -0.42104960759807813
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0117": {
+      "candidate_object_ids": [
+        "o53b3866d89ce"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e119_o598/frame.json",
+      "id": "e0117",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e119_o598",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o53b3866d89ce"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.20489631930125,
+          -0.5097467825981957
+        ],
+        "room_id": "r0",
+        "yaw": 2.7350567395700205
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0118": {
+      "candidate_object_ids": [
+        "o993c39f0edca"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e120_o603/frame.json",
+      "id": "e0118",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e120_o603",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o993c39f0edca"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.766000001529404,
+          -1.0036000367061233
+        ],
+        "room_id": "r0",
+        "yaw": 1.5273218017199108
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0119": {
+      "candidate_object_ids": [
+        "o6df774948f96"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e121_o608/frame.json",
+      "id": "e0119",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e121_o608",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o6df774948f96"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.027296373990971,
+          -7.667853254069568
+        ],
+        "room_id": "r4",
+        "yaw": -2.7218316189220357
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0120": {
+      "candidate_object_ids": [
+        "o1ab542d5bc57"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e122_o613/frame.json",
+      "id": "e0120",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e122_o613",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1ab542d5bc57"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.1198645750507623,
+          -3.8209754249875973
+        ],
+        "room_id": "r3",
+        "yaw": 2.3491230099444493
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0121": {
+      "candidate_object_ids": [
+        "oc312be1b3b93"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e123_o618/frame.json",
+      "id": "e0121",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e123_o618",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc312be1b3b93"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.29217218675874,
+          -3.7907914888804344
+        ],
+        "room_id": "r0",
+        "yaw": 2.3862213466571203
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0122": {
+      "candidate_object_ids": [
+        "o898244a5916f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e124_o623/frame.json",
+      "id": "e0122",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e124_o623",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o898244a5916f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -12.532361783306612,
+          -6.131365583518396
+        ],
+        "room_id": "r2",
+        "yaw": 0.8999092983039739
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0123": {
+      "candidate_object_ids": [
+        "o987f3c2ddaa1"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e125_o628/frame.json",
+      "id": "e0123",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e125_o628",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o987f3c2ddaa1"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.889470264469321,
+          -4.7669099889813555
+        ],
+        "room_id": "r0",
+        "yaw": -0.04347472335123361
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0124": {
+      "candidate_object_ids": [
+        "o19950a7d19a7"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e126_o633/frame.json",
+      "id": "e0124",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e126_o633",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o19950a7d19a7"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.768721544850788,
+          -10.463981588073244
+        ],
+        "room_id": "r5",
+        "yaw": -2.356194525121363
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0125": {
+      "candidate_object_ids": [
+        "ob7415547472f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e127_o638/frame.json",
+      "id": "e0125",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e127_o638",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob7415547472f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.460708529892723,
+          -10.133181662818249
+        ],
+        "room_id": "r5",
+        "yaw": -0.7853980076634649
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0126": {
+      "candidate_object_ids": [
+        "oed265718629e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e128_o643/frame.json",
+      "id": "e0126",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e128_o643",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oed265718629e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.8025907565874935,
+          -5.271784564402514
+        ],
+        "room_id": "r0",
+        "yaw": -2.037457016580441
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0127": {
+      "candidate_object_ids": [
+        "o048b70d33953"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e129_o648/frame.json",
+      "id": "e0127",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e129_o648",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o048b70d33953"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.89809738375203,
+          -2.494350004001124
+        ],
+        "room_id": "r0",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0128": {
+      "candidate_object_ids": [
+        "od7e61f969cfd"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e130_o653/frame.json",
+      "id": "e0128",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e130_o653",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "od7e61f969cfd"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.811199273633462,
+          -5.304814368878961
+        ],
+        "room_id": "r0",
+        "yaw": -1.1041356707011005
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0129": {
+      "candidate_object_ids": [
+        "oe7b5083f1c2d"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e131_o658/frame.json",
+      "id": "e0129",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e131_o658",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oe7b5083f1c2d"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.294293057823127,
+          -5.422424664203771
+        ],
+        "room_id": "r0",
+        "yaw": -1.9814885750111877
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0130": {
+      "candidate_object_ids": [
+        "ofbacb59a52a4"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e132_o663/frame.json",
+      "id": "e0130",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e132_o663",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "ofbacb59a52a4"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ofbacb59a52a4"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -0.7820801064084932,
+          -10.001068785952684
+        ],
+        "room_id": "r7",
+        "yaw": -2.0105104914262992
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0131": {
+      "candidate_object_ids": [
+        "o385546dce243"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e133_o668/frame.json",
+      "id": "e0131",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e133_o668",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o385546dce243"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4634221742160904,
+          -2.392870012600732
+        ],
+        "room_id": "r3",
+        "yaw": -2.6478746029914
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0133": {
+      "candidate_object_ids": [
+        "o9c5be701bffa"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e135_o678/frame.json",
+      "id": "e0133",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e135_o678",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o9c5be701bffa"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o9c5be701bffa"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.9842657819702403,
+          -1.7719017539982955
+        ],
+        "room_id": "r3",
+        "yaw": -1.077078431860933
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0134": {
+      "candidate_object_ids": [
+        "o41234cb849e7"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e136_o683/frame.json",
+      "id": "e0134",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e136_o683",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o41234cb849e7"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.47811850143985,
+          -4.247979571514168
+        ],
+        "room_id": "r3",
+        "yaw": -0.21447721813430023
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0135": {
+      "candidate_object_ids": [
+        "o1c2110edb57c"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e137_o688/frame.json",
+      "id": "e0135",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e137_o688",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o1c2110edb57c"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1c2110edb57c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.7366157458920717,
+          -1.8762683739909702
+        ],
+        "room_id": "r3",
+        "yaw": -0.9266261419883445
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "e0136": {
+      "candidate_object_ids": [
+        "o3783543b01bf"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e138_o693/frame.json",
+      "id": "e0136",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e138_o693",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o3783543b01bf"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.7627514040589478,
+          -1.3752068023204755
+        ],
+        "room_id": "r3",
+        "yaw": 1.4186007155575011
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0137": {
+      "candidate_object_ids": [
+        "o6148aaec11a6"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e139_o698/frame.json",
+      "id": "e0137",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e139_o698",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o6148aaec11a6"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.419922371387133,
+          -1.239845901687805
+        ],
+        "room_id": "r3",
+        "yaw": 2.4039088404176545
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0138": {
+      "candidate_object_ids": [
+        "oa156a6f3397f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e140_o703/frame.json",
+      "id": "e0138",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e140_o703",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa156a6f3397f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.402633254107928,
+          -1.4205536260090295
+        ],
+        "room_id": "r3",
+        "yaw": 2.01755032301803
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0139": {
+      "candidate_object_ids": [
+        "o929a7a62a14e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e141_o708/frame.json",
+      "id": "e0139",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e141_o708",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o929a7a62a14e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.47763023721159,
+          -1.5505536154016044
+        ],
+        "room_id": "r3",
+        "yaw": 2.0975670273450926
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0140": {
+      "candidate_object_ids": [
+        "o422013af2bdd"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e142_o713/frame.json",
+      "id": "e0140",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e142_o713",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o422013af2bdd"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o422013af2bdd"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.669976963921831,
+          -11.021502380007323
+        ],
+        "room_id": "r6",
+        "yaw": -1.7738611179476726
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0141": {
+      "candidate_object_ids": [
+        "o5ca202147bb3"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e143_o718/frame.json",
+      "id": "e0141",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e143_o718",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o5ca202147bb3"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o5ca202147bb3"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.875366373990969,
+          -9.081553254107929
+        ],
+        "room_id": "r6",
+        "yaw": -2.5606478976276326
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0142": {
+      "candidate_object_ids": [
+        "oc32a1d97a14b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e144_o723/frame.json",
+      "id": "e0142",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e144_o723",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "oc32a1d97a14b"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc32a1d97a14b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.305084993134641,
+          -11.343313988230813
+        ],
+        "room_id": "r6",
+        "yaw": -2.0516836074857157
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0143": {
+      "candidate_object_ids": [
+        "o01db7d0fa2ba"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e145_o728/frame.json",
+      "id": "e0143",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e145_o728",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o01db7d0fa2ba"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.375280142746073,
+          -9.613990137648017
+        ],
+        "room_id": "r5",
+        "yaw": 1.1837480181585631
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0144": {
+      "candidate_object_ids": [
+        "od6b257e95f38"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e146_o733/frame.json",
+      "id": "e0144",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e146_o733",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "od6b257e95f38"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "od6b257e95f38"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.1237632579664003,
+          -10.145522988749423
+        ],
+        "room_id": "r7",
+        "yaw": -0.670370218478155
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0145": {
+      "candidate_object_ids": [
+        "o0d97a8b32a53"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e147_o738/frame.json",
+      "id": "e0145",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e147_o738",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o0d97a8b32a53"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.9382755676953116,
+          -7.547075562597253
+        ],
+        "room_id": "r4",
+        "yaw": 0.5048886004403598
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0146": {
+      "candidate_object_ids": [
+        "o9c58634bb27a"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e148_o743/frame.json",
+      "id": "e0146",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e148_o743",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o9c58634bb27a"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.610448152146716,
+          -1.1213497636570442
+        ],
+        "room_id": "r0",
+        "yaw": 2.2411667523546064
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0147": {
+      "candidate_object_ids": [
+        "oa293507db1b0"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e149_o748/frame.json",
+      "id": "e0147",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e149_o748",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa293507db1b0"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.907775908043803,
+          -11.660060189497054
+        ],
+        "room_id": "r6",
+        "yaw": -0.8484869183340374
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0148": {
+      "candidate_object_ids": [
+        "oa2a296369cbe"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e150_o753/frame.json",
+      "id": "e0148",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e150_o753",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa2a296369cbe"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.48327935591634,
+          -11.636001533707232
+        ],
+        "room_id": "r6",
+        "yaw": -1.0241205537457516
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0149": {
+      "candidate_object_ids": [
+        "o1849ce56f9ec"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e151_o758/frame.json",
+      "id": "e0149",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e151_o758",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o1849ce56f9ec"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1849ce56f9ec"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.942669794004798,
+          -12.32907732625651
+        ],
+        "room_id": "r6",
+        "yaw": -0.36686496871133506
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0150": {
+      "candidate_object_ids": [
+        "o171b9eb4fe1f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e152_o763/frame.json",
+      "id": "e0150",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e152_o763",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o171b9eb4fe1f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.7809712544017415,
+          -11.676691999057862
+        ],
+        "room_id": "r6",
+        "yaw": -0.7962199023715363
+      },
+      "review_status": "unverified",
+      "room_id": "r6"
+    },
+    "e0151": {
+      "candidate_object_ids": [
+        "o0c9bebc2cc81"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e153_o768/frame.json",
+      "id": "e0151",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e153_o768",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o0c9bebc2cc81"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.1800016319573707,
+          -1.394999734641496
+        ],
+        "room_id": "r3",
+        "yaw": -0.38704825859939757
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0152": {
+      "candidate_object_ids": [
+        "o2b49cce1f7d5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e154_o773/frame.json",
+      "id": "e0152",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e154_o773",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o2b49cce1f7d5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.970031,
+          -1.496157
+        ],
+        "room_id": "r0",
+        "yaw": 1.3734007669450157
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0153": {
+      "candidate_object_ids": [
+        "of6e8b2ed2b72"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e155_o778/frame.json",
+      "id": "e0153",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e155_o778",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "of6e8b2ed2b72"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "of6e8b2ed2b72"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.63375,
+          -9.125399999999999
+        ],
+        "room_id": "r6",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0154": {
+      "candidate_object_ids": [
+        "of9956931fc4f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e156_o783/frame.json",
+      "id": "e0154",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e156_o783",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "of9956931fc4f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.081571064021738,
+          -0.7024892082213339
+        ],
+        "room_id": "r1",
+        "yaw": -1.6443332426304218
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0155": {
+      "candidate_object_ids": [
+        "o7badab22fcdd"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e157_o788/frame.json",
+      "id": "e0155",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e157_o788",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o7badab22fcdd"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.6161,
+          -2.54786
+        ],
+        "room_id": "r1",
+        "yaw": 1.4505008498669432
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0156": {
+      "candidate_object_ids": [
+        "o224cb5aab9c1"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e158_o793/frame.json",
+      "id": "e0156",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e158_o793",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o224cb5aab9c1"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.1313736260090295,
+          -4.047826745892071
+        ],
+        "room_id": "r3",
+        "yaw": 0.4556972941223837
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0157": {
+      "candidate_object_ids": [
+        "o65163be659d6"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e159_o798/frame.json",
+      "id": "e0157",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e159_o798",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o65163be659d6"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.35694,
+          -2.64324
+        ],
+        "room_id": "r3",
+        "yaw": -0.120295476927954
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0158": {
+      "candidate_object_ids": [
+        "o118015e06627"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e160_o803/frame.json",
+      "id": "e0158",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e160_o803",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o118015e06627"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.069459192575835,
+          -4.07215275898487
+        ],
+        "room_id": "r3",
+        "yaw": 0.3847999948879515
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0159": {
+      "candidate_object_ids": [
+        "o674197ebf403"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e161_o808/frame.json",
+      "id": "e0159",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e161_o808",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o674197ebf403"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.2784336260090297,
+          -2.5724432541079283
+        ],
+        "room_id": "r3",
+        "yaw": -0.40956989580208253
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0160": {
+      "candidate_object_ids": [
+        "o43d1cc30bd3e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e162_o813/frame.json",
+      "id": "e0160",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e162_o813",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o43d1cc30bd3e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.311865424949238,
+          -2.667914575050762
+        ],
+        "room_id": "r3",
+        "yaw": -0.7853981633974485
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0161": {
+      "candidate_object_ids": [
+        "o5dff93fbea45"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e163_o818/frame.json",
+      "id": "e0161",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e163_o818",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o5dff93fbea45"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.728315424949238,
+          -4.291165424949238
+        ],
+        "room_id": "r3",
+        "yaw": 0.785398163397448
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0162": {
+      "candidate_object_ids": [
+        "oac5c1ccc0393"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e164_o823/frame.json",
+      "id": "e0162",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e164_o823",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oac5c1ccc0393"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.389975240418287,
+          -2.723800018354047
+        ],
+        "room_id": "r3",
+        "yaw": -0.06915515997411478
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0163": {
+      "candidate_object_ids": [
+        "odaf468ba081d"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e165_o828/frame.json",
+      "id": "e0163",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e165_o828",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "odaf468ba081d"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.1101505586682374,
+          -3.828666745886869
+        ],
+        "room_id": "r3",
+        "yaw": 0.3645068578698018
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0164": {
+      "candidate_object_ids": [
+        "o48ab40b09b5b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e166_o833/frame.json",
+      "id": "e0164",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e166_o833",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o48ab40b09b5b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.3107599190264743,
+          -1.8578430602037208
+        ],
+        "room_id": "r3",
+        "yaw": -1.584207746990182
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0165": {
+      "candidate_object_ids": [
+        "ob2bcce6f0837"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e167_o838/frame.json",
+      "id": "e0165",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e167_o838",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob2bcce6f0837"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.690414575050761,
+          -2.3135454249492384
+        ],
+        "room_id": "r0",
+        "yaw": 2.356194490192345
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0166": {
+      "candidate_object_ids": [
+        "o17ef4a4c5661"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e168_o843/frame.json",
+      "id": "e0166",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e168_o843",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o17ef4a4c5661"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.513514575050761,
+          -0.622154575050762
+        ],
+        "room_id": "r1",
+        "yaw": -2.356194490192345
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0167": {
+      "candidate_object_ids": [
+        "o1824be8c316b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e169_o848/frame.json",
+      "id": "e0167",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e169_o848",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1824be8c316b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.60534674589207,
+          -2.776943626009029
+        ],
+        "room_id": "r1",
+        "yaw": 1.1150990326725132
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0168": {
+      "candidate_object_ids": [
+        "obf945429f37c"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e170_o853/frame.json",
+      "id": "e0168",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e170_o853",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "obf945429f37c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.895346745892072,
+          -2.776943626009029
+        ],
+        "room_id": "r1",
+        "yaw": 1.1150990326725132
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0169": {
+      "candidate_object_ids": [
+        "oafbbdcc6a8c5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e171_o858/frame.json",
+      "id": "e0169",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e171_o858",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oafbbdcc6a8c5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.154885424949239,
+          -0.6321545750507617
+        ],
+        "room_id": "r1",
+        "yaw": -0.7853981633974484
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0170": {
+      "candidate_object_ids": [
+        "od93a1faeb0d5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e172_o863/frame.json",
+      "id": "e0170",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e172_o863",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "od93a1faeb0d5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.093514575050762,
+          -0.6321545750507618
+        ],
+        "room_id": "r0",
+        "yaw": -2.356194490192345
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0171": {
+      "candidate_object_ids": [
+        "odf5af7b4e632"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e173_o868/frame.json",
+      "id": "e0171",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e173_o868",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "odf5af7b4e632"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.353053254107929,
+          -2.7969436260090292
+        ],
+        "room_id": "r0",
+        "yaw": 2.02649362091728
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0172": {
+      "candidate_object_ids": [
+        "oa484888df938"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e174_o873/frame.json",
+      "id": "e0172",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e174_o873",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa484888df938"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.7167,
+          -2.6546700000485837
+        ],
+        "room_id": "r0",
+        "yaw": 1.5289046816996543
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0173": {
+      "candidate_object_ids": [
+        "o812be41c26d6"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e175_o878/frame.json",
+      "id": "e0173",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e175_o878",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o812be41c26d6"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.152373254107928,
+          -0.7763763740121455
+        ],
+        "room_id": "r0",
+        "yaw": -1.985888730033954
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0174": {
+      "candidate_object_ids": [
+        "oa9a6875f781e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e176_o883/frame.json",
+      "id": "e0174",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e176_o883",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oa9a6875f781e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.4167,
+          -2.6546700000485837
+        ],
+        "room_id": "r1",
+        "yaw": 1.5289046816996543
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0175": {
+      "candidate_object_ids": [
+        "o9dbe65a8b800"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e177_o888/frame.json",
+      "id": "e0175",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e177_o888",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o9dbe65a8b800"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.0967,
+          -2.6546700000485837
+        ],
+        "room_id": "r1",
+        "yaw": 1.5289046816996543
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0176": {
+      "candidate_object_ids": [
+        "of8ba3725433b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e178_o893/frame.json",
+      "id": "e0176",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e178_o893",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "of8ba3725433b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.746146745892071,
+          -2.529813626057613
+        ],
+        "room_id": "r1",
+        "yaw": 1.155703923555839
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0177": {
+      "candidate_object_ids": [
+        "of999fdeb66e5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e179_o898/frame.json",
+      "id": "e0177",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e179_o898",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "of999fdeb66e5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.2667,
+          -0.5846700000211749
+        ],
+        "room_id": "r1",
+        "yaw": -1.612687971890139
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0178": {
+      "candidate_object_ids": [
+        "o7205e6dc44eb"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e180_o903/frame.json",
+      "id": "e0178",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e180_o903",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o7205e6dc44eb"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.5967,
+          -0.5846700000211749
+        ],
+        "room_id": "r1",
+        "yaw": -1.612687971890139
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0179": {
+      "candidate_object_ids": [
+        "oda6b7ce7f045"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e181_o908/frame.json",
+      "id": "e0179",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e181_o908",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oda6b7ce7f045"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -9.8467,
+          -0.5846700000211749
+        ],
+        "room_id": "r0",
+        "yaw": -1.612687971890139
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0180": {
+      "candidate_object_ids": [
+        "o2516c41c2cd3"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e182_o913/frame.json",
+      "id": "e0180",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e182_o913",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o2516c41c2cd3"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.189151254107928,
+          -0.6475413739909704
+        ],
+        "room_id": "r1",
+        "yaw": -2.096132523260148
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0181": {
+      "candidate_object_ids": [
+        "oaa3c3ca60568"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e183_o918/frame.json",
+      "id": "e0181",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e183_o918",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oaa3c3ca60568"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.18311011908727,
+          -0.7021207573622668
+        ],
+        "room_id": "r1",
+        "yaw": -2.6162563837402164
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0182": {
+      "candidate_object_ids": [
+        "oc7b630ef0e7b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e184_o923/frame.json",
+      "id": "e0182",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e184_o923",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc7b630ef0e7b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.344908821182537,
+          -2.8478584205168995
+        ],
+        "room_id": "r1",
+        "yaw": 2.3457591636516337
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0183": {
+      "candidate_object_ids": [
+        "oc6cbcaf20ec0"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e185_o928/frame.json",
+      "id": "e0183",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e185_o928",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc6cbcaf20ec0"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.266328311006474,
+          -2.8479294205168983
+        ],
+        "room_id": "r1",
+        "yaw": 0.7958334899381589
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0184": {
+      "candidate_object_ids": [
+        "o9b5d0583f01b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e186_o933/frame.json",
+      "id": "e0184",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e186_o933",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o9b5d0583f01b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.934908821182537,
+          -2.847999420516899
+        ],
+        "room_id": "r0",
+        "yaw": 2.345759163651634
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0185": {
+      "candidate_object_ids": [
+        "o3d94d41228c2"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e187_o938/frame.json",
+      "id": "e0185",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e187_o938",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o3d94d41228c2"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.785695119087272,
+          -0.6721227573622666
+        ],
+        "room_id": "r0",
+        "yaw": -2.6162563837402164
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0186": {
+      "candidate_object_ids": [
+        "oc4c352ddc6c5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e188_o943/frame.json",
+      "id": "e0186",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e188_o943",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc4c352ddc6c5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.301178714940187,
+          -0.43574207830510014
+        ],
+        "room_id": "r1",
+        "yaw": -0.7958347238171845
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0187": {
+      "candidate_object_ids": [
+        "od90ea848d19e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e189_o948/frame.json",
+      "id": "e0187",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e189_o948",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "od90ea848d19e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.613148850089326,
+          -2.5842839767510934
+        ],
+        "room_id": "r0",
+        "yaw": 2.096139191192917
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0188": {
+      "candidate_object_ids": [
+        "ocd2763f0da9e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e190_o953/frame.json",
+      "id": "e0188",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e190_o953",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ocd2763f0da9e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.300224703442119,
+          -2.613394997374442
+        ],
+        "room_id": "r1",
+        "yaw": 1.395161770994114
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0189": {
+      "candidate_object_ids": [
+        "o37926cf31f8e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e191_o958/frame.json",
+      "id": "e0189",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e191_o958",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o37926cf31f8e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -0.8065207427254558,
+          -2.889978738682946
+        ],
+        "room_id": "r3",
+        "yaw": -2.3656556427840782
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0190": {
+      "candidate_object_ids": [
+        "o0560f5373101"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e192_o963/frame.json",
+      "id": "e0190",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e192_o963",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o0560f5373101"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.092970042625092,
+          -4.274632707715011
+        ],
+        "room_id": "r3",
+        "yaw": 0.7796882947203491
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0191": {
+      "candidate_object_ids": [
+        "oe16e5728a984"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e193_o968/frame.json",
+      "id": "e0191",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e193_o968",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oe16e5728a984"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -0.7546256482119739,
+          -2.9705352943283074
+        ],
+        "room_id": "r3",
+        "yaw": -2.3599174396012823
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0192": {
+      "candidate_object_ids": [
+        "oae8c7b60ede0"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e194_o973/frame.json",
+      "id": "e0192",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e194_o973",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oae8c7b60ede0"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.03472488732484,
+          -0.7234053305180943
+        ],
+        "room_id": "r1",
+        "yaw": -1.637264175177764
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0193": {
+      "candidate_object_ids": [
+        "ob20d15b10991"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e195_o978/frame.json",
+      "id": "e0193",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e195_o978",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob20d15b10991"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -0.7190150019382467,
+          -2.8376175561273387
+        ],
+        "room_id": "r3",
+        "yaw": -2.356194468234382
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0194": {
+      "candidate_object_ids": [
+        "o3038b7e3a755"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e196_o983/frame.json",
+      "id": "e0194",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e196_o983",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o3038b7e3a755"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.6600645750509715,
+          -1.6799945750509708
+        ],
+        "room_id": "r0",
+        "yaw": -2.356194490192345
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0195": {
+      "candidate_object_ids": [
+        "o4748a508a764"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e197_o988/frame.json",
+      "id": "e0195",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e197_o988",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o4748a508a764"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.25501,
+          -1.7229399999999997
+        ],
+        "room_id": "r0",
+        "yaw": -1.6089503298613004
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0196": {
+      "candidate_object_ids": [
+        "o4ab7b3ee8dbc"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e198_o993/frame.json",
+      "id": "e0196",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e198_o993",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o4ab7b3ee8dbc"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.005420000000065,
+          -2.19725
+        ],
+        "room_id": "r0",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0197": {
+      "candidate_object_ids": [
+        "o09ab3ce5dba5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e199_o998/frame.json",
+      "id": "e0197",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e199_o998",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o09ab3ce5dba5"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o09ab3ce5dba5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.1664951219269282,
+          -9.80788
+        ],
+        "room_id": "r7",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "e0198": {
+      "candidate_object_ids": [
+        "o24d4690a780c"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e200_o1003/frame.json",
+      "id": "e0198",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e200_o1003",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o24d4690a780c"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o24d4690a780c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.547088365270797,
+          -5.697580648539582
+        ],
+        "room_id": "r0",
+        "yaw": 2.185736185377341
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0199": {
+      "candidate_object_ids": [
+        "o5c07c79a01d1"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e201_o1008/frame.json",
+      "id": "e0199",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e201_o1008",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o5c07c79a01d1"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o5c07c79a01d1"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.714586744300741,
+          -1.9278105436625488
+        ],
+        "room_id": "r0",
+        "yaw": 2.342717230904752
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0200": {
+      "candidate_object_ids": [
+        "o56579b519b83"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e202_o1013/frame.json",
+      "id": "e0200",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e202_o1013",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o56579b519b83"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o56579b519b83"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.114888745892072,
+          -4.152611626009029
+        ],
+        "room_id": "r0",
+        "yaw": 1.1137127299213614
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0201": {
+      "candidate_object_ids": [
+        "o1a6abf400c6e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e203_o1018/frame.json",
+      "id": "e0201",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e203_o1018",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1a6abf400c6e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -12.011701836596481,
+          -9.405203305881221
+        ],
+        "room_id": "r2",
+        "yaw": 0.9652518982764366
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "e0202": {
+      "candidate_object_ids": [
+        "o3f2617a97c16"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e204_o1023/frame.json",
+      "id": "e0202",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e204_o1023",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o3f2617a97c16"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.342592849546986,
+          -1.0518024384163034
+        ],
+        "room_id": "r0",
+        "yaw": -0.7745760715387119
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "e0203": {
+      "candidate_object_ids": [
+        "o4730b3cc65e5"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e205_o1028/frame.json",
+      "id": "e0203",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e205_o1028",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o4730b3cc65e5"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o4730b3cc65e5"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.978954626009029,
+          -0.9601757458920717
+        ],
+        "room_id": "r0",
+        "yaw": 0.4824697983113834
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0204": {
+      "candidate_object_ids": [
+        "o974f1ff61d5b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e206_o1033/frame.json",
+      "id": "e0204",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e206_o1033",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o974f1ff61d5b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -10.770923999999997,
+          -0.53674
+        ],
+        "room_id": "r1",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0205": {
+      "candidate_object_ids": [
+        "o496231353e82"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e207_o1038/frame.json",
+      "id": "e0205",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e207_o1038",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o496231353e82"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o496231353e82"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.631509745892071,
+          -11.37038137399097
+        ],
+        "room_id": "r6",
+        "yaw": -1.0427197500735725
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "e0206": {
+      "candidate_object_ids": [
+        "oeb90140c4065"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e208_o1043/frame.json",
+      "id": "e0206",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e208_o1043",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oeb90140c4065"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.61931457505076,
+          -2.775685424949238
+        ],
+        "room_id": "r1",
+        "yaw": 2.115181059380733
+      },
+      "review_status": "unverified",
+      "room_id": "r1"
+    },
+    "e0207": {
+      "candidate_object_ids": [
+        "o325dabfb29f2"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e209_o1048/frame.json",
+      "id": "e0207",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e209_o1048",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o325dabfb29f2"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.005356771382242,
+          -7.532474044051294
+        ],
+        "room_id": "r4",
+        "yaw": 0.8177849072631915
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0208": {
+      "candidate_object_ids": [
+        "o22584e17f400"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e210_o1053/frame.json",
+      "id": "e0208",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e210_o1053",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o22584e17f400"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -3.3515888377171397,
+          -4.0860386190873115
+        ],
+        "room_id": "r3",
+        "yaw": -0.6263144328253033
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0209": {
+      "candidate_object_ids": [
+        "o630e6520823c"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e211_o1058/frame.json",
+      "id": "e0209",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e211_o1058",
+      "note": "The intended object is not visible in this candidate view; lower cabinet/table underside/wall is shown instead.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o630e6520823c"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.83197495280375,
+          -3.260856878569801
+        ],
+        "room_id": "r0",
+        "yaw": 0.7960806632855232
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "not_visible",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "e0210": {
+      "candidate_object_ids": [
+        "o435aa3879ff3"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e212_o1063/frame.json",
+      "id": "e0210",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e212_o1063",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o435aa3879ff3"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.3118180972086848,
+          -7.732971247513245
+        ],
+        "room_id": "r4",
+        "yaw": -0.413278077281208
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0211": {
+      "candidate_object_ids": [
+        "o7615c211521e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e213_o1068/frame.json",
+      "id": "e0211",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e213_o1068",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o7615c211521e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -5.338702164668944,
+          -6.490000005071982
+        ],
+        "room_id": "r4",
+        "yaw": -0.10021404630515851
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0212": {
+      "candidate_object_ids": [
+        "oecc381815da8"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e214_o1073/frame.json",
+      "id": "e0212",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e214_o1073",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oecc381815da8"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.678156745892072,
+          -4.507156373990971
+        ],
+        "room_id": "r3",
+        "yaw": -1.032548324155324
+      },
+      "review_status": "unverified",
+      "room_id": "r3"
+    },
+    "e0213": {
+      "candidate_object_ids": [
+        "o52b1be83f348"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e215_o1078/frame.json",
+      "id": "e0213",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e215_o1078",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o52b1be83f348"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.26477037399097,
+          -9.328442254107927
+        ],
+        "room_id": "r5",
+        "yaw": -2.5413576828983606
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0214": {
+      "candidate_object_ids": [
+        "o8cb16b238f55"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e216_o1083/frame.json",
+      "id": "e0214",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e216_o1083",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o8cb16b238f55"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.52501,
+          -10.235399999999998
+        ],
+        "room_id": "r5",
+        "yaw": -1.8305093555607856
+      },
+      "review_status": "unverified",
+      "room_id": "r5"
+    },
+    "e0215": {
+      "candidate_object_ids": [
+        "o2ced05fa8e51"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e217_o1088/frame.json",
+      "id": "e0215",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e217_o1088",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o2ced05fa8e51"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.163226999999997,
+          -7.466646999999999
+        ],
+        "room_id": "r4",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "e0216": {
+      "candidate_object_ids": [
+        "o6c6b1f34f60e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_a42458b84dcd4dd2807e23739c1a76ed_e218_o1093/frame.json",
+      "id": "e0216",
+      "image_id": "img_a42458b84dcd4dd2807e23739c1a76ed_e218_o1093",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o6c6b1f34f60e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.688852896223139,
+          -7.929103620910723
+        ],
+        "room_id": "r4",
+        "yaw": 2.1710313374789934
+      },
+      "review_status": "unverified",
+      "room_id": "r4"
+    },
+    "s0000": {
+      "candidate_object_ids": [
+        "o0825c7dced10"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e2_o13/frame.json",
+      "id": "s0000",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e2_o13",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o0825c7dced10"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o0825c7dced10"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.310000379069691,
+          -1.673995904445887
+        ],
+        "room_id": "r3",
+        "yaw": 1.3836809215127814
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0001": {
+      "candidate_object_ids": [
+        "ob3673f5bea2a"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e3_o18/frame.json",
+      "id": "s0001",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e3_o18",
+      "note": "Partial or occluded cabinetry does not support a confident instance association.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob3673f5bea2a"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.3069019959022317,
+          -1.863851571742608
+        ],
+        "room_id": "r3",
+        "yaw": -2.675666966569623
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "unverifiable",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0002": {
+      "candidate_object_ids": [
+        "o002790d10b67"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e4_o23/frame.json",
+      "id": "s0002",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e4_o23",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o002790d10b67"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o002790d10b67"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.0038510619396495,
+          -1.413099191434124
+        ],
+        "room_id": "r3",
+        "yaw": 2.348669187335738
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0003": {
+      "candidate_object_ids": [
+        "oc1cf5b247e98"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e5_o28/frame.json",
+      "id": "s0003",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e5_o28",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "oc1cf5b247e98"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc1cf5b247e98"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.4130051230516694,
+          -1.9299983206937759
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0004": {
+      "candidate_object_ids": [
+        "o719d9861c344"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e6_o33/frame.json",
+      "id": "s0004",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e6_o33",
+      "note": "Partial or occluded cabinetry does not support a confident instance association.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o719d9861c344"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.473902475873338,
+          -2.3438515748012048
+        ],
+        "room_id": "r3",
+        "yaw": -2.642175321623019
+      },
+      "review_method": "visual_inspection_of_actual_rgb",
+      "review_status": "unverifiable",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0005": {
+      "candidate_object_ids": [
+        "o938ca0d50ce2"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e7_o38/frame.json",
+      "id": "s0005",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e7_o38",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o938ca0d50ce2"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o938ca0d50ce2"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -2.2365659328609393,
+          -1.509998490969751
+        ],
+        "room_id": "r3",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0006": {
+      "candidate_object_ids": [
+        "ofc1f0d727b5d"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e8_o43/frame.json",
+      "id": "s0006",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e8_o43",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "ofc1f0d727b5d"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ofc1f0d727b5d"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.4940565527234915,
+          -10.486485424947743
+        ],
+        "room_id": "r5",
+        "yaw": 0.9128088207422707
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "s0007": {
+      "candidate_object_ids": [
+        "o7e6f32a0f95a"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e9_o48/frame.json",
+      "id": "s0007",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e9_o48",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o7e6f32a0f95a"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o7e6f32a0f95a"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.4940565527234915,
+          -9.44511351361634
+        ],
+        "room_id": "r5",
+        "yaw": -0.9128088207422707
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "s0008": {
+      "candidate_object_ids": [
+        "o871504c4c437"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e10_o53/frame.json",
+      "id": "s0008",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e10_o53",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o871504c4c437"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o871504c4c437"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.098296373993837,
+          -5.692991692998458
+        ],
+        "room_id": "r0",
+        "yaw": -2.7314537708966222
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "s0009": {
+      "candidate_object_ids": [
+        "ob18d3bfe8499"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e11_o58/frame.json",
+      "id": "s0009",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e11_o58",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "ob18d3bfe8499"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob18d3bfe8499"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.702400000003373,
+          -5.199138163400147
+        ],
+        "room_id": "r0",
+        "yaw": -2.0344437888655986
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "s0010": {
+      "candidate_object_ids": [
+        "o0b4f155fd1e0"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e12_o63/frame.json",
+      "id": "s0010",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e12_o63",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o0b4f155fd1e0"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o0b4f155fd1e0"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.156724575054133,
+          -5.433452738450909
+        ],
+        "room_id": "r0",
+        "yaw": -2.518563287511824
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "s0011": {
+      "candidate_object_ids": [
+        "o864997e1ce0f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e13_o68/frame.json",
+      "id": "s0011",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e13_o68",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o864997e1ce0f"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o864997e1ce0f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.2521862820568908,
+          -10.085685424947828
+        ],
+        "room_id": "r7",
+        "yaw": 0.8644396299556081
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "s0012": {
+      "candidate_object_ids": [
+        "o8a6d7da48098"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e14_o73/frame.json",
+      "id": "s0012",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e14_o73",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o8a6d7da48098"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o8a6d7da48098"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.38969468201037,
+          -9.290459254107928
+        ],
+        "room_id": "r5",
+        "yaw": -2.4748766211762128
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r5"
+    },
+    "s0013": {
+      "candidate_object_ids": [
+        "oc60db8d1085d"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e15_o78/frame.json",
+      "id": "s0013",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e15_o78",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "oc60db8d1085d"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oc60db8d1085d"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -6.887976282056891,
+          -11.139085424947831
+        ],
+        "room_id": "r6",
+        "yaw": 0.8644396299556082
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "s0014": {
+      "candidate_object_ids": [
+        "o811e77f20b81"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e16_o83/frame.json",
+      "id": "s0014",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e16_o83",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o811e77f20b81"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o811e77f20b81"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -0.6061467458920723,
+          -2.889103626009029
+        ],
+        "room_id": "r3",
+        "yaw": 1.1158408001719833
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r3"
+    },
+    "s0015": {
+      "candidate_object_ids": [
+        "o275df9105887"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e17_o88/frame.json",
+      "id": "s0015",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e17_o88",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o275df9105887"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o275df9105887"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -1.0391036260090294,
+          -10.063853254107928
+        ],
+        "room_id": "r7",
+        "yaw": -0.6598157791164022
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r7"
+    },
+    "s0016": {
+      "candidate_object_ids": [
+        "ob14fc0aad490"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e18_o93/frame.json",
+      "id": "s0016",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e18_o93",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "ob14fc0aad490"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -12.250000201961281,
+          -4.580000740525546
+        ],
+        "room_id": "r2",
+        "yaw": 0.785398408199282
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "s0017": {
+      "candidate_object_ids": [
+        "o6e83f3c59421"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e19_o98/frame.json",
+      "id": "s0017",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e19_o98",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o6e83f3c59421"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o6e83f3c59421"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.86089637399097,
+          -3.323853254107929
+        ],
+        "room_id": "r0",
+        "yaw": -2.2072023294892746
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "s0018": {
+      "candidate_object_ids": [
+        "o532a3b3ca2ce"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e20_o103/frame.json",
+      "id": "s0018",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e20_o103",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o532a3b3ca2ce"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o532a3b3ca2ce"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -7.44385305214651,
+          -1.039103962611513
+        ],
+        "room_id": "r0",
+        "yaw": 2.2306120703586743
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    },
+    "s0019": {
+      "candidate_object_ids": [
+        "o1afc9a2f891e"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e21_o108/frame.json",
+      "id": "s0019",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e21_o108",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o1afc9a2f891e"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o1afc9a2f891e"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -11.971220582486191,
+          -2.871299217512035
+        ],
+        "room_id": "r1",
+        "yaw": 0.67245996624472
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r1"
+    },
+    "s0020": {
+      "candidate_object_ids": [
+        "o7749aa256c2b"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e22_o113/frame.json",
+      "id": "s0020",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e22_o113",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "o7749aa256c2b"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o7749aa256c2b"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -8.606089999999998,
+          -9.09224
+        ],
+        "room_id": "r6",
+        "yaw": 3.141592653589793
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r6"
+    },
+    "s0021": {
+      "candidate_object_ids": [
+        "oe966fd794aa4"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e23_o118/frame.json",
+      "id": "s0021",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e23_o118",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "oe966fd794aa4"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -12.487100407845812,
+          -6.442449388231022
+        ],
+        "room_id": "r2",
+        "yaw": -0.27829998605132716
+      },
+      "review_status": "unverified",
+      "room_id": "r2"
+    },
+    "s0022": {
+      "candidate_object_ids": [
+        "o47bc8d9d2f31"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e24_o123/frame.json",
+      "id": "s0022",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e24_o123",
+      "note": "Geometric candidate only; visibility has not been inferred from projection.",
+      "object_ids": [],
+      "requested_view": {
+        "candidate_object_ids": [
+          "o47bc8d9d2f31"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.814093,
+          -2.658387
+        ],
+        "room_id": "r0",
+        "yaw": 3.141592653589793
+      },
+      "review_status": "unverified",
+      "room_id": "r0"
+    },
+    "s0023": {
+      "candidate_object_ids": [
+        "odee40adb4c6f"
+      ],
+      "capture_kind": "object_candidate",
+      "frame_path": "evidence/images/img_ecd6633905fe44c583c59f1f1a9c67ef_e25_o128/frame.json",
+      "id": "s0023",
+      "image_id": "img_ecd6633905fe44c583c59f1f1a9c67ef_e25_o128",
+      "note": "Visible object surface/structure matches the catalog instance in this capture.",
+      "object_ids": [
+        "odee40adb4c6f"
+      ],
+      "requested_view": {
+        "candidate_object_ids": [
+          "odee40adb4c6f"
+        ],
+        "kind": "object_candidate",
+        "position": [
+          -4.779412072685561,
+          -1.9162036260072686
+        ],
+        "room_id": "r0",
+        "yaw": 1.1830018733625312
+      },
+      "review_method": "visual_inspection_of_actual_rgb_and_catalog_identity",
+      "review_status": "verified",
+      "reviewer": "assistant",
+      "room_id": "r0"
+    }
+  },
+  "schema_version": 2
+}

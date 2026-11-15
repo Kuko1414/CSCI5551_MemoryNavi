@@ -1,0 +1,135 @@
+{
+  "answers": {
+    "P01": {
+      "acceptable_target_ids": [
+        "o1eb9ff38e1d0",
+        "o5d913eb795ac"
+      ],
+      "evidence_ids": [
+        "e0101"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "P02": {
+      "acceptable_target_ids": [
+        "o09ab3ce5dba5"
+      ],
+      "evidence_ids": [
+        "e0197"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "P03": {
+      "acceptable_target_ids": [
+        "oc60db8d1085d"
+      ],
+      "evidence_ids": [
+        "s0013"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "P04": {
+      "acceptable_target_ids": [
+        "oc32a1d97a14b"
+      ],
+      "evidence_ids": [
+        "e0142"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T01": {
+      "acceptable_target_ids": [
+        "o91e9178bf992"
+      ],
+      "evidence_ids": [
+        "e0099"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T02": {
+      "acceptable_target_ids": [
+        "o630e6520823c"
+      ],
+      "evidence_ids": [
+        "e0000"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T03": {
+      "acceptable_target_ids": [
+        "o56579b519b83",
+        "o5c07c79a01d1"
+      ],
+      "evidence_ids": [
+        "e0199",
+        "e0200"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T04": {
+      "acceptable_target_ids": [
+        "o1849ce56f9ec"
+      ],
+      "evidence_ids": [
+        "e0149"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T05": {
+      "acceptable_target_ids": [
+        "o5ca202147bb3"
+      ],
+      "evidence_ids": [
+        "e0141"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T06": {
+      "acceptable_target_ids": [
+        "ofbacb59a52a4"
+      ],
+      "evidence_ids": [
+        "e0130"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T07": {
+      "acceptable_target_ids": [
+        "o24d4690a780c"
+      ],
+      "evidence_ids": [
+        "e0198"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T08": {
+      "acceptable_target_ids": [
+        "o864997e1ce0f"
+      ],
+      "evidence_ids": [
+        "s0011"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T09": {
+      "acceptable_target_ids": [
+        "of6e8b2ed2b72"
+      ],
+      "evidence_ids": [
+        "e0153"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    },
+    "T10": {
+      "acceptable_target_ids": [
+        "o7749aa256c2b"
+      ],
+      "evidence_ids": [
+        "s0020"
+      ],
+      "qualification": "pending_geometry_and_initial_view_check"
+    }
+  },
+  "schema_version": 2,
+  "snapshot_id": "0ccffe17f2f1a08721e3"
+}

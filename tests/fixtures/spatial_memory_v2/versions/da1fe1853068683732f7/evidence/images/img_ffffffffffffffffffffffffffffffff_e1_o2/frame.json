@@ -1,0 +1,117 @@
+{
+  "T_map_camera": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      4.12
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.6
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_info": {
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "distortion_model": "plumb_bob",
+    "k": [
+      400.0,
+      0.0,
+      320.0,
+      0.0,
+      400.0,
+      240.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      400.0,
+      0.0,
+      320.0,
+      0.0,
+      0.0,
+      400.0,
+      240.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "capture_session_id": "ffffffffffffffffffffffffffffffff",
+  "episode": 1,
+  "frame_id": "camera_optical_frame",
+  "height": 480,
+  "image_id": "img_ffffffffffffffffffffffffffffffff_e1_o2",
+  "layout_id": "synthetic_fixture",
+  "observation_id": 2,
+  "record_type": "frame",
+  "resources": {
+    "depth": {
+      "encoding": "16UC1",
+      "invalid_value": 0,
+      "mime_type": "image/png",
+      "path": "depth_mm.png",
+      "sha256": "81e9c16c2c8a53fab14536cc6f6611babb11a1f6a5e1abf1862db030f16e166d",
+      "unit_m": 0.001
+    },
+    "raw": {
+      "depth_encoding": "32FC1",
+      "depth_unit_m": 1.0,
+      "path": "raw.npz",
+      "rgb_encoding": "rgb8",
+      "sha256": "6a46749f8f851fd3863fa1f84b48aba5c55ece45c3193011daf617449202990a"
+    },
+    "rgb": {
+      "mime_type": "image/jpeg",
+      "path": "rgb.jpg",
+      "quality": 85,
+      "sha256": "e1700114744bdbf4c4dfa90631c11c23db9ddeb02d6c012bb52a2e0ca9537ea5"
+    }
+  },
+  "robot_pose": {
+    "frame_id": "map",
+    "orientation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "position": [
+      4.0,
+      1.0,
+      0.1
+    ]
+  },
+  "schema_version": 2,
+  "source_kind": "synthetic_fixture",
+  "stamp": {
+    "nanosec": 0,
+    "sec": 2
+  },
+  "transform_convention": "p_map = T_map_camera @ p_camera_optical",
+  "width": 640,
+  "world_sha256": "326dab9b2d3559662cb0c44a8d1f9fc261d208f505804f074778fe8c85734495"
+}

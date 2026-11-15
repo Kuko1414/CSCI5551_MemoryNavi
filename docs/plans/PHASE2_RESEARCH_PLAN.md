@@ -5,7 +5,7 @@
 - Origin Skill / Mode: academic-research-suite / experiment-agent / plan
 - Origin Date: 2026-11-14（America/Chicago）
 - Version Label: phase2_plan_v1
-- Verification Status: UNVERIFIED（研究计划；代码、数据及72次运行尚未实施）
+- Verification Status: 计划保留；2026-11-15本方数据与B3–B5底层已实现并单独验证，策略接入／72次研究运行尚未完成，见[实施记录](../PHASE2_B345_VALIDATION.md)。
 - 依据：[原始proposal](../../CSCI_5551_RoomMemory_Proposal.pdf)、[项目思想](../../PROJECT_INTENT.md)、[最新复测](../AGENT_RETEST_2026-11-12.md)、既有工程审查。原proposal和送审工程计划保留原样。
 
 ## 1. 目标、已确认选择与完成定义
@@ -30,7 +30,7 @@
 
 ## 2. 共用基线与团队交付
 
-2026-11-14用户已要求把34cedf3整合到main。合并逐项保留已测执行器与main研究／运维资料；后续从整合后的main派生`work/phase2-memory`及双方功能分支。复用现有快照、检索和评估模块，不把测试工作树当发布包。代码整合不等于第二阶段实施，研究功能分支及72次实验仍待开始。
+2026-11-14用户已要求把34cedf3整合到main。合并逐项保留已测执行器与main研究／运维资料；已从整合后的main派生`work/phase2-memory`实施本方B1–B5，详见[交接](../PHASE2_B345_HANDOFF.md)。复用现有快照、检索和评估模块，不把测试工作树当发布包。72次研究实验尚未开始，完整位姿运动与队友策略仍需联调。
 
 本阶段冻结**队友实际受测world**，初始SHA-256为`9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870`。它的门状态、屋顶和执行配置与main保留的官方原样附件不同，不能混称同一world。三策略统一使用同一研究world、静态地图、机器人轮廓及Nav2参数；本轮不混入另一套APF链路或切回简化地图。数据标注如需改变world文件，应形成唯一的新版本并在pilot前冻结，环境物理几何不随策略变化。
 

@@ -1,6 +1,6 @@
 """Blocking task-facing adapters; ROS callbacks run on a dedicated executor."""
 from __future__ import annotations
-import math,threading,time
+import json,math,threading,time
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import MultiThreadedExecutor
@@ -11,6 +11,8 @@ from nav2_msgs.srv import ClearEntireCostmap
 from lifecycle_msgs.srv import GetState
 from std_srvs.srv import SetBool
 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
+from rclpy.qos import QoSProfile,DurabilityPolicy
 from room_memory_interfaces.srv import Observation,ResetEpisode,QueryMemory
 
 
@@ -30,6 +32,9 @@ class RosClient(Node):
         self.nav=ActionClient(self,NavigateToPose,'/navigate_to_pose');self.active_nav=None
         self.nav_state=self.create_client(GetState,'/bt_navigator/get_state')
         self.zero=self.create_publisher(Twist,'/cmd_vel',10)
+        self.sim_status={};self.frame_metadata_cache={}
+        self.create_subscription(String,'/sim/status',self._sim_status,QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.create_subscription(String,'/camera/frame_info',self._frame_info,QoSProfile(depth=32,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self._runner_executor=MultiThreadedExecutor(num_threads=2);self._runner_executor.add_node(self)
         self.thread=threading.Thread(target=self._runner_executor.spin,daemon=True);self.thread.start()
 
@@ -41,6 +46,28 @@ class RosClient(Node):
             if clock()>deadline:raise TimeoutError('ros_operation_timeout')
             time.sleep(.02)
         return future.result()
+
+    def _sim_status(self,msg):
+        self.sim_status=json.loads(msg.data)
+
+    def _frame_info(self,msg):
+        meta=json.loads(msg.data)
+        self.frame_metadata_cache[(meta['capture_session_id'],meta['episode'],meta['observation_id'])]=meta
+        while len(self.frame_metadata_cache)>64:self.frame_metadata_cache.pop(next(iter(self.frame_metadata_cache)))
+
+    def observation_metadata(self,obs,timeout=3.):
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            session=self.sim_status.get('capture_session_id')
+            meta=self.frame_metadata_cache.get((session,obs.episode,obs.observation_id))
+            if meta is not None:
+                stamps=[m.header.stamp for m in (obs.rgb,obs.depth,obs.camera_info,obs.pose)]
+                if not all((s.sec,s.nanosec)==(meta['stamp']['sec'],meta['stamp']['nanosec']) for s in stamps):
+                    raise ValueError('observation_stamp_mismatch')
+                if self.sim_status.get('episode')!=obs.episode:raise ValueError('stale_observation_episode')
+                return meta
+            time.sleep(.01)
+        raise TimeoutError('matching_frame_metadata_unavailable')
 
     def service(self,client,req,timeout=10.,cancelled=lambda:False):
         if not client.wait_for_service(timeout_sec=timeout):raise TimeoutError('service_unavailable:'+client.srv_name)

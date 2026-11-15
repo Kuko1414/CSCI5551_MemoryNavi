@@ -1,5 +1,11 @@
 # 当前闭环契约
 
+## 2026-11-15 空间记忆和研究底层
+
+当前分支增加 [v2 数据与图像契约](SPATIAL_MEMORY_V2.md)、[B3–B5 接口](PHASE2_B345_HANDOFF.md)。native bridge 提供同帧 /camera/frame_info，工具保存唯一 image_id 对应的原尺寸 RGB-D 和采集变换；不会因此启用下文历史 APF 或独立压缩 topic。开发记忆查询能加载 v2 全量快照，尚不具研究策略权限。
+
+共用几何入口提供 plan_approach／execute_goal_pose；评价端具备独占 scene reset、隐藏真值、进程预算监控和可重评分日志。完整 [x,y,yaw] 实际执行仍有超时；agent.runner 研究能力预检未通过。计划矩阵为 12＋60，已执行研究次数为 0；不要把底层 mock 或几何诊断当成正式策略实验。下文未更新的旧接口按其历史日期阅读。
+
 ## 2026-11-14 main整合后的当前入口
 
 用户已要求整合队友34cedf3。当前main使用原生agent、sim_bridge／ros_client及native Nav2参数，入口为make robot-up后执行main.py；/set_motion_enabled由native bridge提供，速度链为Nav2→cmd_vel_nav→velocity_smoother→cmd_vel→bridge。代理工具通过run_ros_tool.py避免宿主同名Toolkit遮蔽ROS包。原始RGB-D和观察服务有效；下文第一阶段的压缩topic、RelativeGoal、robot/stop和APF不是此launch的活动接口。相关源码／测试仍保留，原整套栈见f7fc2de。活动研究world与官方原样附件分开保存，详见README与assets/sources.json。

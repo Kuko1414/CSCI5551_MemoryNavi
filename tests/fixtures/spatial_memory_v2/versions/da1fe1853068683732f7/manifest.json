@@ -1,0 +1,29 @@
+{
+  "coverage": {
+    "regions": 2,
+    "registered_objects": 2,
+    "verified_objects": 0
+  },
+  "files": {
+    "evidence.json": "9c34b85e9f7c816d41e5ae7da681576621aa7e64012ab149e8296e2b88f41094",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o1/depth_mm.png": "483f2b8c3fddb7c39878abe9687408d6e37bd81f2577175f73c1e265a71212f5",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o1/frame.json": "8b0d883757bc07c67f3b8e8e2af2401c46333c617e6fd28da271b6c999b9fa88",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o1/raw.npz": "ccd4021393aec9ce63532f0f31c2be411b5d22155a6f3fdc454bce652d30bbbe",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o1/rgb.jpg": "44d5afcb7c5cd0ffa2dfba84dc34fd16733edb923e428219824c6fef6412a098",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o2/depth_mm.png": "81e9c16c2c8a53fab14536cc6f6611babb11a1f6a5e1abf1862db030f16e166d",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o2/frame.json": "a0722d58fbaa242d4c6ea65c360deebe903c58c678cf70744fa1da804f969d27",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o2/raw.npz": "6a46749f8f851fd3863fa1f84b48aba5c55ece45c3193011daf617449202990a",
+    "evidence/images/img_ffffffffffffffffffffffffffffffff_e1_o2/rgb.jpg": "e1700114744bdbf4c4dfa90631c11c23db9ddeb02d6c012bb52a2e0ca9537ea5",
+    "geometry.json": "b1b53e163f3fd52e1325287c47878a1a2588a7d900eecf9703cde3c44f0f247c",
+    "rooms/r0.json": "327dadabdf51b46c6f7cc796d93d2ce341f560b212c8a60e65271b28ea0b30ea",
+    "rooms/r1.json": "b635fb2e434725e1c08cc25e38e90b097d3e3e1f71a1cd09f1f7b6001aaeb9f6",
+    "topology.json": "b6dab52bbe265532f18494bd15865f210e81522e9f2f47ba7af9c2b0c6b29247"
+  },
+  "frame_id": "map",
+  "layout_id": "synthetic_fixture",
+  "map_sha256": "326dab9b2d3559662cb0c44a8d1f9fc261d208f505804f074778fe8c85734495",
+  "schema_version": 2,
+  "snapshot_id": "da1fe1853068683732f7",
+  "source": "synthetic_fixture",
+  "world_sha256": "326dab9b2d3559662cb0c44a8d1f9fc261d208f505804f074778fe8c85734495"
+}

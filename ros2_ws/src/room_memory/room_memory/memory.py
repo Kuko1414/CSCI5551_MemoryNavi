@@ -8,24 +8,11 @@ POLICIES=('task_only','complete','selective')
 
 class MemoryStore:
     def __init__(self,root,top_k=1):
-        root=Path(root).resolve()
-        if (root/'CURRENT').exists():
-            resolved=(root/(root/'CURRENT').read_text().strip()).resolve()
-            if root not in resolved.parents:raise ValueError('invalid_snapshot_pointer')
-            root=resolved
-        self.root=root;self.top_k=top_k
-        self.manifest=json.loads((self.root/'manifest.json').read_text())
-        if self.manifest['schema_version']!=1:raise ValueError('unsupported_snapshot')
-        for name,digest in self.manifest['files'].items():
-            p=self.root/name
-            if p.resolve().parent!=self.root.resolve() and self.root.resolve() not in p.resolve().parents:raise ValueError('invalid_snapshot_path')
-            if hashlib.sha256(p.read_bytes()).hexdigest()!=digest:raise ValueError('snapshot_hash_mismatch:'+name)
-        self.rooms={p.stem:json.loads(p.read_text()) for p in sorted((self.root/'rooms').glob('*.json'))}
-        self.topology=json.loads((self.root/'topology.json').read_text())
-        self.objects={o['id']:o for r in self.rooms.values() for o in r['objects']}
-        if len(self.objects)!=sum(len(r['objects']) for r in self.rooms.values()):raise ValueError('duplicate_object_id')
-        for e in self.topology['edges']:
-            if any(r not in self.rooms for r in e['rooms']):raise ValueError('unknown_portal_room')
+        from spatial_memory.snapshot import Snapshot
+        loaded=Snapshot(root)
+        self.root=loaded.root;self.top_k=top_k
+        self.manifest=loaded.manifest;self.rooms=loaded.rooms
+        self.topology=loaded.topology;self.objects=loaded.objects
 
     def ranked_rooms(self,instruction):
         q=instruction.casefold();words=set(re.findall(r'\w+',q));rank=[]

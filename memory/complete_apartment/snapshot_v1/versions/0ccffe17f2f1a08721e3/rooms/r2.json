@@ -1,0 +1,1032 @@
+{
+  "aliases": [
+    "花园"
+  ],
+  "bounds": [
+    -12.550018310546875,
+    -13.270005226135254,
+    -9.949981689453125,
+    -3.4699952602386475
+  ],
+  "evidence_ids": [
+    "e0025",
+    "e0033",
+    "e0034"
+  ],
+  "evidence_status": "verified",
+  "label": "garden",
+  "objects": [
+    {
+      "aliases": [
+        "grill",
+        "烧烤架"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -11.966676358357374,
+            -5.565680158569157,
+            -0.0035886477567634856
+          ],
+          [
+            -11.438755512997945,
+            -4.606470394149788,
+            1.2487929052066524
+          ]
+        ],
+        "footprint": [
+          [
+            -11.438755989074707,
+            -5.543102264404297
+          ],
+          [
+            -11.450029373168945,
+            -4.626160621643066
+          ],
+          [
+            -11.450788497924805,
+            -4.621016025543213
+          ],
+          [
+            -11.452857971191406,
+            -4.616236686706543
+          ],
+          [
+            -11.456094741821289,
+            -4.612148761749268
+          ],
+          [
+            -11.460280418395996,
+            -4.609029769897461
+          ],
+          [
+            -11.465128898620605,
+            -4.60709285736084
+          ],
+          [
+            -11.47031021118164,
+            -4.606470584869385
+          ],
+          [
+            -11.87069034576416,
+            -4.614331245422363
+          ],
+          [
+            -11.87586498260498,
+            -4.615014553070068
+          ],
+          [
+            -11.966676712036133,
+            -4.6363301277160645
+          ],
+          [
+            -11.966676712036133,
+            -5.536330223083496
+          ],
+          [
+            -11.869176864624023,
+            -5.565005302429199
+          ],
+          [
+            -11.86400032043457,
+            -5.565680027008057
+          ],
+          [
+            -11.458645820617676,
+            -5.56320858001709
+          ],
+          [
+            -11.453482627868652,
+            -5.562484264373779
+          ],
+          [
+            -11.448676109313965,
+            -5.560450553894043
+          ],
+          [
+            -11.444554328918457,
+            -5.557246685028076
+          ],
+          [
+            -11.44139575958252,
+            -5.553091049194336
+          ],
+          [
+            -11.43941879272461,
+            -5.548266410827637
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o898244a5916f",
+      "label": "barbecue",
+      "position": [
+        -11.70271593567766,
+        -5.086075276359473,
+        0.6226021287249445
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": [
+        0.5279208453594286,
+        0.9592097644193691,
+        1.252381552963416
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "barbecue",
+        "proto_type": "Barbecue",
+        "source_key": "root/children[25]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -11.7017,
+          -5.08633,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "窗户"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -10.200000121243555,
+            -7.810000103923041,
+            0.0
+          ],
+          [
+            -9.599999878756446,
+            -7.109999896076959,
+            2.4
+          ]
+        ],
+        "footprint": [
+          [
+            -9.59999942779541,
+            -7.809999942779541
+          ],
+          [
+            -9.600000381469727,
+            -7.110000133514404
+          ],
+          [
+            -10.199999809265137,
+            -7.110000133514404
+          ],
+          [
+            -10.199999809265137,
+            -7.809999942779541
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o2258755d9c45",
+      "label": "window",
+      "position": [
+        -9.9,
+        -7.46,
+        1.2
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "largest_footprint_overlap",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": [
+        0.6000002424871091,
+        0.7000002078460827,
+        2.4
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "window 1(3)",
+        "proto_type": "Window",
+        "source_key": "root/children[58]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.9999999999999851,
+          1.7320510343216404e-07
+        ],
+        "position": [
+          -9.9,
+          -7.46,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "窗户"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -12.250000201961281,
+            -3.7800007405255456,
+            0.0
+          ],
+          [
+            -10.04999979803872,
+            -3.1799992594744544,
+            2.3999999999999995
+          ]
+        ],
+        "footprint": [
+          [
+            -10.050000190734863,
+            -3.179999351501465
+          ],
+          [
+            -12.25,
+            -3.1800007820129395
+          ],
+          [
+            -12.25,
+            -3.780000686645508
+          ],
+          [
+            -10.050000190734863,
+            -3.779999256134033
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "ob14fc0aad490",
+      "label": "window",
+      "position": [
+        -11.15,
+        -3.48,
+        1.1999999999999997
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": [
+        2.2000004039225622,
+        0.6000014810510912,
+        2.3999999999999995
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "window 1(2)",
+        "proto_type": "Window",
+        "source_key": "root/children[62]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071070192004543,
+          0.7071065431725606
+        ],
+        "position": [
+          -11.15,
+          -3.48,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "桌子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -11.687100407845811,
+            -7.242450611768978,
+            0.020000000000000028
+          ],
+          [
+            -10.487099592154188,
+            -6.442449388231022,
+            0.55
+          ]
+        ],
+        "footprint": [
+          [
+            -10.487099647521973,
+            -7.142449378967285
+          ],
+          [
+            -10.487100601196289,
+            -6.442449569702148
+          ],
+          [
+            -10.5871000289917,
+            -6.442449569702148
+          ],
+          [
+            -11.687100410461426,
+            -6.442450523376465
+          ],
+          [
+            -11.687100410461426,
+            -6.542450428009033
+          ],
+          [
+            -11.68709945678711,
+            -7.242450714111328
+          ],
+          [
+            -11.5871000289917,
+            -7.242450714111328
+          ],
+          [
+            -10.487099647521973,
+            -7.2424492835998535
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oe966fd794aa4",
+      "label": "table",
+      "position": [
+        -11.0871,
+        -6.84245,
+        0.28500000000000003
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": [
+        1.2000008156916238,
+        0.8000012235379561,
+        0.53
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "table",
+        "proto_type": "Table",
+        "source_key": "root/children[167]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -11.0871,
+          -6.84245,
+          0.02
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "couch",
+        "多人长沙发"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.827451,
+          0.843137,
+          0.811765
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -12.011701836596481,
+            -8.60520330588122,
+            0.0
+          ],
+          [
+            -10.21169816340352,
+            -7.60519669411878,
+            0.8140230171099353
+          ]
+        ],
+        "footprint": [
+          [
+            -10.211698532104492,
+            -8.605196952819824
+          ],
+          [
+            -10.211701393127441,
+            -7.605196475982666
+          ],
+          [
+            -12.011701583862305,
+            -7.605203151702881
+          ],
+          [
+            -12.011697769165039,
+            -8.605203628540039
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o1a6abf400c6e",
+      "label": "sofa",
+      "position": [
+        -11.1117,
+        -8.1052,
+        0.40701150855496765
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": [
+        1.8000036731929612,
+        1.0000066117624407,
+        0.8140230171099353
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "sofa 2(1)",
+        "proto_type": "Sofa",
+        "source_key": "root/children[178]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071080798594737,
+          0.7071054825112365
+        ],
+        "position": [
+          -11.1117,
+          -8.1052,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o2aeca3598707",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -4.26,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[0]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.2588188188736477,
+          0.9659258869068836
+        ],
+        "position": [
+          -12.53,
+          -4.26,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o712d67d0e548",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -4.76,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(1)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[1]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -12.53,
+          -4.76,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "od327d6ba4ee4",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -5.279999999999999,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(2)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[2]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.3826833568853093,
+          0.9238795637760319
+        ],
+        "position": [
+          -12.53,
+          -5.279999999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o9d32b2244ac2",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -5.85,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(3)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[3]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.13052615225512582,
+          0.991444866635292
+        ],
+        "position": [
+          -12.53,
+          -5.85,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o13ac5ef888e7",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -6.37,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(4)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[4]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.4999998943375309,
+          0.866025464788685
+        ],
+        "position": [
+          -12.53,
+          -6.37,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "oee13e3eee674",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -6.85,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(5)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[5]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.6087614532076844,
+          0.7933533217227168
+        ],
+        "position": [
+          -12.53,
+          -6.85,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o44d52e9b78d5",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -7.319999999999999,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(6)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[6]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.38268349878377617,
+          0.9238795049997633
+        ],
+        "position": [
+          -12.53,
+          -7.319999999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o08c6f39ce20e",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -7.9799999999999995,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(7)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[7]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.25881915348021844,
+          0.9659257972493452
+        ],
+        "position": [
+          -12.53,
+          -7.9799999999999995,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "o77f307eb43f5",
+      "label": "cypress",
+      "position": [
+        -12.53,
+        -8.5,
+        0.0
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r2",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cypress tree(8)",
+        "proto_type": "Cypress",
+        "source_key": "root/children[207]/children[8]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -12.53,
+          -8.5,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    }
+  ],
+  "polygon": [
+    [
+      -9.949981689453125,
+      -13.26999568939209
+    ],
+    [
+      -9.950017929077148,
+      -3.4699952602386475
+    ],
+    [
+      -12.550018310546875,
+      -3.4700047969818115
+    ],
+    [
+      -12.549982070922852,
+      -13.270005226135254
+    ]
+  ],
+  "record_type": "room",
+  "region_basis": "declared_simulator_floor_region",
+  "room_id": "r2",
+  "schema_version": 2,
+  "source": "frozen_simulator_scene",
+  "timestamp": {
+    "simulation_seconds": 1425.44
+  }
+}

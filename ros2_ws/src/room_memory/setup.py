@@ -1,5 +1,4 @@
 from setuptools import setup
-
 setup(name='room_memory', version='0.1.0', packages=['room_memory'],
       data_files=[('share/ament_index/resource_index/packages',['resource/room_memory']),
                   ('share/room_memory',['package.xml'])],

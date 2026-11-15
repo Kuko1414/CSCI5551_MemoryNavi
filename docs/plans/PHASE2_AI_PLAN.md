@@ -2,6 +2,8 @@
 
 日期：2026-11-14。状态：待实施。共享规则以[阶段研究计划](PHASE2_RESEARCH_PLAN.md)为准；本方交付见[数据／评估计划](PHASE2_DATA_EVAL_PLAN.md)。不重做MCP或机器人执行框架。
 
+2026-11-15对接更新：本方已提供[真实快照与合成fixture／图像入口](../SPATIAL_MEMORY_V2.md)、[几何与研究runner精确接口](../PHASE2_B345_HANDOFF.md)，请据此实施A1–A6并包装几何工具／恢复skill。当前agent.runner预检不通过，不能仅声明capabilities冒充实现；完整位姿实际执行仍有失败，见[验证记录](../PHASE2_B345_VALIDATION.md)。
+
 | 顺序 | 任务 | 完成交付与验收 |
 |---|---|---|
 | A1 | 从34cedf3的原生factory／runner接入研究配置 | run_task/arun_task接受固定policy、snapshot_id、run_id、limits；保留旧开发调用；一次任务固定一个快照和策略 |

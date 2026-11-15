@@ -2,6 +2,8 @@
 
 # from datetime import datetime, timezone
 import json
+import os
+from pathlib import Path
 from typing import Literal
 # from uuid import uuid4
 
@@ -25,6 +27,17 @@ COLLECTIONS = {'room': 'rooms', 'object': 'objects', 'connection': 'connections'
 
 
 def _load_memory():
+    from spatial_memory.snapshot import Snapshot
+    snapshot=Path(os.getenv('ROOM_MEMORY_SNAPSHOT',str(PROJECT_DIR/'memory'/ROOM_MEMORY_LAYOUT/'snapshot_v1')))
+    if (snapshot/'CURRENT').exists() or (snapshot/'manifest.json').exists():
+        loaded=Snapshot(snapshot)
+        if loaded.manifest['schema_version']==2 or os.getenv('ROOM_MEMORY_SNAPSHOT'):
+            rooms={rid:{k:v for k,v in room.items() if k!='objects'} for rid,room in loaded.rooms.items()}
+            for rid,room in rooms.items():room['id']=rid
+            return dict(layout_id=loaded.manifest['layout_id'],rooms=rooms,objects=loaded.objects,
+                        connections={e['id']:e for e in loaded.topology['edges']},
+                        source='snapshot:'+loaded.manifest['snapshot_id'],source_snapshot=loaded.manifest['snapshot_id'],
+                        public_geometry=loaded.geometry)
     path = RUNTIME_DIR / 'room_memory' / f'{ROOM_MEMORY_LAYOUT}.json'
     if path.exists():
         return {**json.loads(path.read_text(encoding='utf-8')), 'source': str(path)}
@@ -54,6 +67,13 @@ def _geometry_rooms(geometry):
     obstacles = np.asarray(geometry['obstacles'])
     rooms = {}
     for region in geometry['rooms']:
+        if geometry.get('schema_version')==2:
+            candidates=[p for p in geometry.get('waypoints',[]) if p['room_id']==region['id']]
+            point=candidates[0] if candidates else None
+            rooms[region['id']]=dict(id=region['id'],label=region['id'],bounds=region['bounds'],
+                source='known_geometric_map',objects=[],navigation_target=None if point is None else
+                dict(x=point['position'][0],y=point['position'][1],frame_id='map',method=point['method']))
+            continue
         x0,y0,x1,y1 = region['bounds']
         x,y = np.meshgrid(np.arange(x0+.125,x1,.25),np.arange(y0+.125,y1,.25))
         points = np.column_stack([x.ravel(),y.ravel()])
@@ -154,7 +174,9 @@ class RoomMemoryTools(Toolkit):
         memory = _load_memory()
         counts = {name: len(memory[name]) for name in COLLECTIONS.values()}
         map_path = PROJECT_DIR / 'assets/maps' / f'{ROOM_MEMORY_LAYOUT}.geometry.json'
-        geometry = json.loads(map_path.read_text(encoding='utf-8')) if map_path.exists() else None
+        geometry = memory.get('public_geometry')
+        if geometry is None:
+            geometry = json.loads(map_path.read_text(encoding='utf-8')) if map_path.exists() else None
         combined = _combined_records(memory, geometry)
         records = combined[COLLECTIONS[kind]]
         matches = []
@@ -172,11 +194,11 @@ class RoomMemoryTools(Toolkit):
                 matches.append(record)
         status = 'geometry_only' if not any(counts.values()) and geometry else (
             'empty_memory' if not any(counts.values()) else 'ok' if matches else 'no_match')
-        return dict(layout_id=ROOM_MEMORY_LAYOUT,kind=kind,count=len(matches),records=matches,status=status,
+        return dict(layout_id=memory['layout_id'],kind=kind,count=len(matches),records=matches,status=status,
                     records_source='geometry_and_semantic_memory' if geometry and any(counts.values()) else
                                    'known_geometric_map' if geometry else 'semantic_memory',
                     semantic_source=memory['source'],semantic_counts=counts,
-                    geometry_map=dict(source=str(map_path.relative_to(PROJECT_DIR)),
+                    geometry_map=dict(source=('snapshot:'+memory['source_snapshot']+'/geometry.json') if memory.get('public_geometry') is not None else str(map_path.relative_to(PROJECT_DIR)),
                                       frame_id='map',bounds=geometry.get('bounds'),resolution=geometry.get('resolution'),
                                       map_yaml=f'assets/maps/{ROOM_MEMORY_LAYOUT}.yaml',
                                       room_count=len(geometry['rooms']),portal_count=len(geometry.get('portals', [])),

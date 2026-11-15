@@ -1,0 +1,1449 @@
+{
+  "doors": [
+    {
+      "candidate_rooms": [
+        "r4",
+        "r6"
+      ],
+      "center": [
+        -6.24,
+        -8.43
+      ],
+      "door_angle_rad": 1.5687521475959294,
+      "id": "p0000",
+      "source_key": "root/children[92]",
+      "status": "connection"
+    },
+    {
+      "candidate_rooms": [
+        "r0",
+        "r3"
+      ],
+      "center": [
+        -3.89,
+        -3.95
+      ],
+      "door_angle_rad": -1.304351050665759,
+      "id": "p0001",
+      "source_key": "root/children[93]",
+      "status": "connection"
+    },
+    {
+      "candidate_rooms": [
+        "r4",
+        "r5"
+      ],
+      "center": [
+        -4.94,
+        -8.43
+      ],
+      "door_angle_rad": -1.4953320119553843,
+      "id": "p0002",
+      "source_key": "root/children[94]",
+      "status": "connection"
+    },
+    {
+      "candidate_rooms": [
+        "r4",
+        "r4"
+      ],
+      "center": [
+        -6.97,
+        -7.24
+      ],
+      "door_angle_rad": -1.4953320119552678,
+      "source_key": "root/children[95]",
+      "status": "outside_or_same_region"
+    },
+    {
+      "candidate_rooms": [
+        "r4",
+        "r3"
+      ],
+      "center": [
+        -0.91,
+        -6.6
+      ],
+      "door_angle_rad": -1.4953320119552538,
+      "id": "p0004",
+      "source_key": "root/children[96]",
+      "status": "connection"
+    },
+    {
+      "candidate_rooms": [
+        "r4",
+        null
+      ],
+      "center": [
+        0.0,
+        -7.49
+      ],
+      "door_angle_rad": -1.4953320119552644,
+      "source_key": "root/children[97]",
+      "status": "outside_or_same_region"
+    },
+    {
+      "candidate_rooms": [
+        "r4",
+        "r7"
+      ],
+      "center": [
+        -2.14977,
+        -8.43
+      ],
+      "door_angle_rad": -1.4953320119553757,
+      "id": "p0006",
+      "source_key": "root/children[98]",
+      "status": "connection"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "root/children[2]",
+      "reason": "structural_or_rendering",
+      "type": "TexturedBackground"
+    },
+    {
+      "path": "root/children[3]",
+      "reason": "floor_or_robot",
+      "type": "Solid"
+    },
+    {
+      "path": "root/children[4]/children[9]",
+      "reason": "structural_or_rendering",
+      "type": "SolidBox"
+    },
+    {
+      "path": "root/children[4]/children[10]",
+      "reason": "structural_or_rendering",
+      "type": "SolidBox"
+    },
+    {
+      "path": "root/children[4]/children[12]",
+      "reason": "structural_or_rendering",
+      "type": "SolidBox"
+    },
+    {
+      "path": "root/children[4]/children[13]",
+      "reason": "structural_or_rendering",
+      "type": "SolidBox"
+    },
+    {
+      "path": "root/children[56]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[75]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[76]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[77]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[78]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[79]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[80]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[81]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[82]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[83]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[84]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[85]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[86]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[87]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[88]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[89]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[90]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[91]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[99]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[100]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[101]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[102]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[103]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[104]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[105]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[106]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[107]",
+      "reason": "structural_or_rendering",
+      "type": "Wall"
+    },
+    {
+      "path": "root/children[208]",
+      "reason": "floor_or_robot",
+      "type": "Robot"
+    }
+  ],
+  "objects": [
+    {
+      "id": "o0825c7dced10",
+      "node_name": "cabinet(6)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[2]"
+    },
+    {
+      "id": "ob3673f5bea2a",
+      "node_name": "cabinet(2)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[3]"
+    },
+    {
+      "id": "o002790d10b67",
+      "node_name": "cabinet(3)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[4]"
+    },
+    {
+      "id": "oc1cf5b247e98",
+      "node_name": "cabinet(4)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[5]"
+    },
+    {
+      "id": "o719d9861c344",
+      "node_name": "cabinet(1)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[6]"
+    },
+    {
+      "id": "o938ca0d50ce2",
+      "node_name": "cabinet(5)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[7]"
+    },
+    {
+      "id": "o7a814f6aacfb",
+      "node_name": "cabinet(7)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[4]/children[8]"
+    },
+    {
+      "id": "o91e9178bf992",
+      "node_name": "fridge(1)",
+      "proto_type": "Fridge",
+      "source_key": "root/children[4]/children[14]"
+    },
+    {
+      "id": "ob8b447ddb735",
+      "node_name": "sink(1)",
+      "proto_type": "Sink",
+      "source_key": "root/children[4]/children[17]"
+    },
+    {
+      "id": "o1eb9ff38e1d0",
+      "node_name": "oven(1)",
+      "proto_type": "Oven",
+      "source_key": "root/children[4]/children[18]"
+    },
+    {
+      "id": "o5d913eb795ac",
+      "node_name": "oven(2)",
+      "proto_type": "Oven",
+      "source_key": "root/children[4]/children[19]"
+    },
+    {
+      "id": "o517228fc7b8b",
+      "node_name": "hot plate(1)",
+      "proto_type": "HotPlate",
+      "source_key": "root/children[4]/children[20]"
+    },
+    {
+      "id": "o96fded383e7d",
+      "node_name": "worktop(1)",
+      "proto_type": "Worktop",
+      "source_key": "root/children[4]/children[21]"
+    },
+    {
+      "id": "o25ce06581fd6",
+      "node_name": "worktop(2)",
+      "proto_type": "Worktop",
+      "source_key": "root/children[4]/children[22]"
+    },
+    {
+      "id": "o833d9bb9d669",
+      "node_name": "worktop(3)",
+      "proto_type": "Worktop",
+      "source_key": "root/children[4]/children[23]"
+    },
+    {
+      "id": "oa7deaf0dce50",
+      "node_name": "worktop(4)",
+      "proto_type": "Worktop",
+      "source_key": "root/children[4]/children[24]"
+    },
+    {
+      "id": "o86ee4d671559",
+      "node_name": "worktop",
+      "proto_type": "Worktop",
+      "source_key": "root/children[4]/children[25]"
+    },
+    {
+      "id": "o003074c1769c",
+      "node_name": "straight stairs",
+      "proto_type": "StraightStairs",
+      "source_key": "root/children[5]"
+    },
+    {
+      "id": "off87f52feeca",
+      "node_name": "paper boat",
+      "proto_type": "PaperBoat",
+      "source_key": "root/children[6]"
+    },
+    {
+      "id": "o18d2fac43c43",
+      "node_name": "biscuit box",
+      "proto_type": "BiscuitBox",
+      "source_key": "root/children[7]"
+    },
+    {
+      "id": "o949ba8e4e9a8",
+      "node_name": "biscuit box(1)",
+      "proto_type": "BiscuitBox",
+      "source_key": "root/children[8]"
+    },
+    {
+      "id": "oc3a899598a4f",
+      "node_name": "cereal box",
+      "proto_type": "CerealBox",
+      "source_key": "root/children[9]"
+    },
+    {
+      "id": "o14c71ad64ad3",
+      "node_name": "cereal box(1)",
+      "proto_type": "CerealBox",
+      "source_key": "root/children[10]"
+    },
+    {
+      "id": "ofcd66ac028bd",
+      "node_name": "cereal box(2)",
+      "proto_type": "CerealBox",
+      "source_key": "root/children[11]"
+    },
+    {
+      "id": "ocee6d191cd5f",
+      "node_name": "cereal box(3)",
+      "proto_type": "CerealBox",
+      "source_key": "root/children[12]"
+    },
+    {
+      "id": "oa60ec86f709c",
+      "node_name": "honey jar",
+      "proto_type": "HoneyJar",
+      "source_key": "root/children[13]"
+    },
+    {
+      "id": "o6483dd09ad84",
+      "node_name": "jam jar",
+      "proto_type": "JamJar",
+      "source_key": "root/children[14]"
+    },
+    {
+      "id": "o53b3866d89ce",
+      "node_name": "wall plug",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[15]"
+    },
+    {
+      "id": "o993c39f0edca",
+      "node_name": "wall plug(1)",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[16]"
+    },
+    {
+      "id": "o6df774948f96",
+      "node_name": "wall plug(2)",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[17]"
+    },
+    {
+      "id": "o1ab542d5bc57",
+      "node_name": "wall plug(3)",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[18]"
+    },
+    {
+      "id": "o9ca36543ba80",
+      "node_name": "wall plug(4)",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[19]"
+    },
+    {
+      "id": "oc312be1b3b93",
+      "node_name": "laptop",
+      "proto_type": "Laptop",
+      "source_key": "root/children[20]"
+    },
+    {
+      "id": "oee6d155aeb8d",
+      "node_name": "cardboard box",
+      "proto_type": "CardboardBox",
+      "source_key": "root/children[21]"
+    },
+    {
+      "id": "o7ba7ea235203",
+      "node_name": "manhole",
+      "proto_type": "SquareManhole",
+      "source_key": "root/children[22]"
+    },
+    {
+      "id": "oc52d49076c20",
+      "node_name": "pipe section",
+      "proto_type": "PipeSection",
+      "source_key": "root/children[23]"
+    },
+    {
+      "id": "o7141242727eb",
+      "node_name": "cardboard box(1)",
+      "proto_type": "CardboardBox",
+      "source_key": "root/children[24]"
+    },
+    {
+      "id": "o898244a5916f",
+      "node_name": "barbecue",
+      "proto_type": "Barbecue",
+      "source_key": "root/children[25]"
+    },
+    {
+      "id": "o987f3c2ddaa1",
+      "node_name": "wall plug(5)",
+      "proto_type": "WallPlug",
+      "source_key": "root/children[26]"
+    },
+    {
+      "id": "ofc1f0d727b5d",
+      "node_name": "cabinet 4(3)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[27]"
+    },
+    {
+      "id": "o7e6f32a0f95a",
+      "node_name": "cabinet 4(6)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[28]"
+    },
+    {
+      "id": "o19950a7d19a7",
+      "node_name": "rubber duck",
+      "proto_type": "RubberDuck",
+      "source_key": "root/children[29]"
+    },
+    {
+      "id": "ob7415547472f",
+      "node_name": "rubber duck(1)",
+      "proto_type": "RubberDuck",
+      "source_key": "root/children[30]"
+    },
+    {
+      "id": "o871504c4c437",
+      "node_name": "cabinet 4(4)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[31]"
+    },
+    {
+      "id": "o2dcdda4ec827",
+      "node_name": "cabinet 4(2)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[32]"
+    },
+    {
+      "id": "ob18d3bfe8499",
+      "node_name": "cabinet 4(5)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[33]"
+    },
+    {
+      "id": "oed265718629e",
+      "node_name": "book(2)",
+      "proto_type": "Book",
+      "source_key": "root/children[34]"
+    },
+    {
+      "id": "o048b70d33953",
+      "node_name": "book(3)",
+      "proto_type": "Book",
+      "source_key": "root/children[35]"
+    },
+    {
+      "id": "od7e61f969cfd",
+      "node_name": "book(5)",
+      "proto_type": "Book",
+      "source_key": "root/children[36]"
+    },
+    {
+      "id": "oe7b5083f1c2d",
+      "node_name": "book(4)",
+      "proto_type": "Book",
+      "source_key": "root/children[37]"
+    },
+    {
+      "id": "o0b4f155fd1e0",
+      "node_name": "cabinet 4(1)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[38]"
+    },
+    {
+      "id": "o864997e1ce0f",
+      "node_name": "cabinet",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[39]"
+    },
+    {
+      "id": "ofbacb59a52a4",
+      "node_name": "bed(1)",
+      "proto_type": "Bed",
+      "source_key": "root/children[40]"
+    },
+    {
+      "id": "o8a6d7da48098",
+      "node_name": "cabinet(9)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[41]"
+    },
+    {
+      "id": "oc60db8d1085d",
+      "node_name": "cabinet(8)",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[42]"
+    },
+    {
+      "id": "o385546dce243",
+      "node_name": "wooden chair(4)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[43]"
+    },
+    {
+      "id": "o3cc25cd2ba22",
+      "node_name": "wooden chair(6)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[44]"
+    },
+    {
+      "id": "oe5d406cf6763",
+      "node_name": "wooden chair(1)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[45]"
+    },
+    {
+      "id": "o9c5be701bffa",
+      "node_name": "wooden chair(3)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[46]"
+    },
+    {
+      "id": "o41234cb849e7",
+      "node_name": "wooden chair(5)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[47]"
+    },
+    {
+      "id": "o1c2110edb57c",
+      "node_name": "round table",
+      "proto_type": "RoundTable",
+      "source_key": "root/children[48]"
+    },
+    {
+      "id": "o3783543b01bf",
+      "node_name": "cookware",
+      "proto_type": "Cookware",
+      "source_key": "root/children[49]"
+    },
+    {
+      "id": "o6148aaec11a6",
+      "node_name": "cookware(1)",
+      "proto_type": "Cookware",
+      "source_key": "root/children[50]"
+    },
+    {
+      "id": "oa156a6f3397f",
+      "node_name": "lid",
+      "proto_type": "Lid",
+      "source_key": "root/children[51]"
+    },
+    {
+      "id": "o929a7a62a14e",
+      "node_name": "wooden spoon",
+      "proto_type": "WoodenSpoon",
+      "source_key": "root/children[52]"
+    },
+    {
+      "id": "o422013af2bdd",
+      "node_name": "wooden chair(2)",
+      "proto_type": "WoodenChair",
+      "source_key": "root/children[53]"
+    },
+    {
+      "id": "o5ca202147bb3",
+      "node_name": "bed",
+      "proto_type": "Bed",
+      "source_key": "root/children[54]"
+    },
+    {
+      "id": "oc32a1d97a14b",
+      "node_name": "desk(2)",
+      "proto_type": "Desk",
+      "source_key": "root/children[55]"
+    },
+    {
+      "id": "o811e77f20b81",
+      "node_name": "window 1",
+      "proto_type": "Window",
+      "source_key": "root/children[57]"
+    },
+    {
+      "id": "o2258755d9c45",
+      "node_name": "window 1(3)",
+      "proto_type": "Window",
+      "source_key": "root/children[58]"
+    },
+    {
+      "id": "ob544444b9b4d",
+      "node_name": "window 1(7)",
+      "proto_type": "Window",
+      "source_key": "root/children[59]"
+    },
+    {
+      "id": "o1fdc6ca805be",
+      "node_name": "window 1(1)",
+      "proto_type": "Window",
+      "source_key": "root/children[60]"
+    },
+    {
+      "id": "o275df9105887",
+      "node_name": "window 1(4)",
+      "proto_type": "Window",
+      "source_key": "root/children[61]"
+    },
+    {
+      "id": "ob14fc0aad490",
+      "node_name": "window 1(2)",
+      "proto_type": "Window",
+      "source_key": "root/children[62]"
+    },
+    {
+      "id": "o6e83f3c59421",
+      "node_name": "window 1(6)",
+      "proto_type": "Window",
+      "source_key": "root/children[63]"
+    },
+    {
+      "id": "o532a3b3ca2ce",
+      "node_name": "window 1(5)",
+      "proto_type": "Window",
+      "source_key": "root/children[64]"
+    },
+    {
+      "id": "o01db7d0fa2ba",
+      "node_name": "radiator",
+      "proto_type": "Radiator",
+      "source_key": "root/children[65]"
+    },
+    {
+      "id": "od6b257e95f38",
+      "node_name": "radiator(5)",
+      "proto_type": "Radiator",
+      "source_key": "root/children[66]"
+    },
+    {
+      "id": "o0d97a8b32a53",
+      "node_name": "radiator(4)",
+      "proto_type": "Radiator",
+      "source_key": "root/children[67]"
+    },
+    {
+      "id": "oe2d94cd46067",
+      "node_name": "radiator(3)",
+      "proto_type": "Radiator",
+      "source_key": "root/children[68]"
+    },
+    {
+      "id": "o9c58634bb27a",
+      "node_name": "radiator(2)",
+      "proto_type": "Radiator",
+      "source_key": "root/children[69]"
+    },
+    {
+      "id": "oa293507db1b0",
+      "node_name": "desktop computer",
+      "proto_type": "DesktopComputer",
+      "source_key": "root/children[70]"
+    },
+    {
+      "id": "oa2a296369cbe",
+      "node_name": "keyboard",
+      "proto_type": "Keyboard",
+      "source_key": "root/children[71]"
+    },
+    {
+      "id": "o1849ce56f9ec",
+      "node_name": "monitor",
+      "proto_type": "Monitor",
+      "source_key": "root/children[72]"
+    },
+    {
+      "id": "o171b9eb4fe1f",
+      "node_name": "computer mouse",
+      "proto_type": "ComputerMouse",
+      "source_key": "root/children[73]"
+    },
+    {
+      "id": "o0c9bebc2cc81",
+      "node_name": "radiator(1)",
+      "proto_type": "Radiator",
+      "source_key": "root/children[74]"
+    },
+    {
+      "id": "o6c204b8cfe51",
+      "node_name": "ceiling light 1",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[108]"
+    },
+    {
+      "id": "odf252fba20cf",
+      "node_name": "ceiling light 2",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[109]"
+    },
+    {
+      "id": "od653f58c1a98",
+      "node_name": "ceiling light 2(5)",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[110]"
+    },
+    {
+      "id": "o583645acf427",
+      "node_name": "ceiling light 2(1)",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[111]"
+    },
+    {
+      "id": "o26f9afa59e4a",
+      "node_name": "ceiling light 2(2)",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[112]"
+    },
+    {
+      "id": "ofb13406d1398",
+      "node_name": "ceiling light 2(3)",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[113]"
+    },
+    {
+      "id": "oad62ec3e952a",
+      "node_name": "ceiling light 2(4)",
+      "proto_type": "CeilingLight",
+      "source_key": "root/children[114]"
+    },
+    {
+      "id": "o2b49cce1f7d5",
+      "node_name": "floor light",
+      "proto_type": "FloorLight",
+      "source_key": "root/children[115]"
+    },
+    {
+      "id": "o3fad2bf94aa4",
+      "node_name": "floor light(1)",
+      "proto_type": "FloorLight",
+      "source_key": "root/children[116]"
+    },
+    {
+      "id": "oc850a2229544",
+      "node_name": "floor light(2)",
+      "proto_type": "FloorLight",
+      "source_key": "root/children[117]/children[0]"
+    },
+    {
+      "id": "o6cb21a0e1fb5",
+      "node_name": "floor light(4)",
+      "proto_type": "FloorLight",
+      "source_key": "root/children[118]/children[0]"
+    },
+    {
+      "id": "of6e8b2ed2b72",
+      "node_name": "floor light(3)",
+      "proto_type": "FloorLight",
+      "source_key": "root/children[119]/children[0]"
+    },
+    {
+      "id": "o1afc9a2f891e",
+      "node_name": "table(1)",
+      "proto_type": "Table",
+      "source_key": "root/children[120]"
+    },
+    {
+      "id": "of9956931fc4f",
+      "node_name": "carafe",
+      "proto_type": "Carafe",
+      "source_key": "root/children[121]"
+    },
+    {
+      "id": "o7badab22fcdd",
+      "node_name": "plate",
+      "proto_type": "Plate",
+      "source_key": "root/children[122]"
+    },
+    {
+      "id": "o224cb5aab9c1",
+      "node_name": "plate(9)",
+      "proto_type": "Plate",
+      "source_key": "root/children[123]"
+    },
+    {
+      "id": "o65163be659d6",
+      "node_name": "plate(10)",
+      "proto_type": "Plate",
+      "source_key": "root/children[124]"
+    },
+    {
+      "id": "o118015e06627",
+      "node_name": "knife",
+      "proto_type": "Knife",
+      "source_key": "root/children[125]"
+    },
+    {
+      "id": "o674197ebf403",
+      "node_name": "glass",
+      "proto_type": "Glass",
+      "source_key": "root/children[126]"
+    },
+    {
+      "id": "o43d1cc30bd3e",
+      "node_name": "water bottle",
+      "proto_type": "WaterBottle",
+      "source_key": "root/children[127]"
+    },
+    {
+      "id": "o5dff93fbea45",
+      "node_name": "glass(8)",
+      "proto_type": "Glass",
+      "source_key": "root/children[128]"
+    },
+    {
+      "id": "oac5c1ccc0393",
+      "node_name": "knife(1)",
+      "proto_type": "Knife",
+      "source_key": "root/children[129]"
+    },
+    {
+      "id": "odaf468ba081d",
+      "node_name": "fork",
+      "proto_type": "Fork",
+      "source_key": "root/children[130]"
+    },
+    {
+      "id": "o48ab40b09b5b",
+      "node_name": "fork(1)",
+      "proto_type": "Fork",
+      "source_key": "root/children[131]"
+    },
+    {
+      "id": "ob2bcce6f0837",
+      "node_name": "plate(8)",
+      "proto_type": "Plate",
+      "source_key": "root/children[132]"
+    },
+    {
+      "id": "o17ef4a4c5661",
+      "node_name": "plate(2)",
+      "proto_type": "Plate",
+      "source_key": "root/children[133]"
+    },
+    {
+      "id": "o1824be8c316b",
+      "node_name": "plate(3)",
+      "proto_type": "Plate",
+      "source_key": "root/children[134]"
+    },
+    {
+      "id": "obf945429f37c",
+      "node_name": "plate(4)",
+      "proto_type": "Plate",
+      "source_key": "root/children[135]"
+    },
+    {
+      "id": "oafbbdcc6a8c5",
+      "node_name": "plate(5)",
+      "proto_type": "Plate",
+      "source_key": "root/children[136]"
+    },
+    {
+      "id": "od93a1faeb0d5",
+      "node_name": "plate(6)",
+      "proto_type": "Plate",
+      "source_key": "root/children[137]"
+    },
+    {
+      "id": "odf5af7b4e632",
+      "node_name": "plate(7)",
+      "proto_type": "Plate",
+      "source_key": "root/children[138]"
+    },
+    {
+      "id": "oa484888df938",
+      "node_name": "wine glass",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[139]"
+    },
+    {
+      "id": "o812be41c26d6",
+      "node_name": "wine glass(7)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[140]"
+    },
+    {
+      "id": "oa9a6875f781e",
+      "node_name": "wine glass(1)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[141]"
+    },
+    {
+      "id": "o9dbe65a8b800",
+      "node_name": "wine glass(2)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[142]"
+    },
+    {
+      "id": "of8ba3725433b",
+      "node_name": "wine glass(3)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[143]"
+    },
+    {
+      "id": "of999fdeb66e5",
+      "node_name": "wine glass(6)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[144]"
+    },
+    {
+      "id": "o7205e6dc44eb",
+      "node_name": "wine glass(4)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[145]"
+    },
+    {
+      "id": "oda6b7ce7f045",
+      "node_name": "wine glass(5)",
+      "proto_type": "Wineglass",
+      "source_key": "root/children[146]"
+    },
+    {
+      "id": "o59516f2e858d",
+      "node_name": "carafe(1)",
+      "proto_type": "Carafe",
+      "source_key": "root/children[147]"
+    },
+    {
+      "id": "o7749aa256c2b",
+      "node_name": "table(2)",
+      "proto_type": "Table",
+      "source_key": "root/children[148]"
+    },
+    {
+      "id": "o62a21d7f68d8",
+      "node_name": "table(3)",
+      "proto_type": "Table",
+      "source_key": "root/children[149]"
+    },
+    {
+      "id": "o9a02524247a9",
+      "node_name": "table(4)",
+      "proto_type": "Table",
+      "source_key": "root/children[150]"
+    },
+    {
+      "id": "o0766b515781f",
+      "node_name": "book",
+      "proto_type": "Book",
+      "source_key": "root/children[151]"
+    },
+    {
+      "id": "o2516c41c2cd3",
+      "node_name": "chair 1(1)",
+      "proto_type": "Chair",
+      "source_key": "root/children[152]"
+    },
+    {
+      "id": "oaa3c3ca60568",
+      "node_name": "chair 1(2)",
+      "proto_type": "Chair",
+      "source_key": "root/children[153]"
+    },
+    {
+      "id": "oc7b630ef0e7b",
+      "node_name": "chair 1(5)",
+      "proto_type": "Chair",
+      "source_key": "root/children[154]"
+    },
+    {
+      "id": "oc6cbcaf20ec0",
+      "node_name": "chair 1(6)",
+      "proto_type": "Chair",
+      "source_key": "root/children[155]"
+    },
+    {
+      "id": "o9b5d0583f01b",
+      "node_name": "chair 1(7)",
+      "proto_type": "Chair",
+      "source_key": "root/children[156]"
+    },
+    {
+      "id": "o3d94d41228c2",
+      "node_name": "chair 1(3)",
+      "proto_type": "Chair",
+      "source_key": "root/children[157]"
+    },
+    {
+      "id": "oc4c352ddc6c5",
+      "node_name": "chair 1(4)",
+      "proto_type": "Chair",
+      "source_key": "root/children[158]"
+    },
+    {
+      "id": "od90ea848d19e",
+      "node_name": "chair 4(1)",
+      "proto_type": "Chair",
+      "source_key": "root/children[159]"
+    },
+    {
+      "id": "ocd2763f0da9e",
+      "node_name": "fruit bowl",
+      "proto_type": "FruitBowl",
+      "source_key": "root/children[160]"
+    },
+    {
+      "id": "o402d1158ca8d",
+      "node_name": "apple",
+      "proto_type": "Apple",
+      "source_key": "root/children[161]"
+    },
+    {
+      "id": "o37926cf31f8e",
+      "node_name": "orange",
+      "proto_type": "Orange",
+      "source_key": "root/children[162]"
+    },
+    {
+      "id": "o0560f5373101",
+      "node_name": "orange(2)",
+      "proto_type": "Orange",
+      "source_key": "root/children[163]"
+    },
+    {
+      "id": "oe16e5728a984",
+      "node_name": "orange(3)",
+      "proto_type": "Orange",
+      "source_key": "root/children[164]"
+    },
+    {
+      "id": "oae8c7b60ede0",
+      "node_name": "orange(1)",
+      "proto_type": "Orange",
+      "source_key": "root/children[165]"
+    },
+    {
+      "id": "ob20d15b10991",
+      "node_name": "fruit bowl(1)",
+      "proto_type": "FruitBowl",
+      "source_key": "root/children[166]"
+    },
+    {
+      "id": "oe966fd794aa4",
+      "node_name": "table",
+      "proto_type": "Table",
+      "source_key": "root/children[167]"
+    },
+    {
+      "id": "o47bc8d9d2f31",
+      "node_name": "table(5)",
+      "proto_type": "Table",
+      "source_key": "root/children[168]"
+    },
+    {
+      "id": "o3038b7e3a755",
+      "node_name": "beer bottle",
+      "proto_type": "BeerBottle",
+      "source_key": "root/children[169]"
+    },
+    {
+      "id": "o4748a508a764",
+      "node_name": "can",
+      "proto_type": "Can",
+      "source_key": "root/children[170]"
+    },
+    {
+      "id": "o4ab7b3ee8dbc",
+      "node_name": "beer bottle(1)",
+      "proto_type": "BeerBottle",
+      "source_key": "root/children[171]"
+    },
+    {
+      "id": "o6d6af02ff19d",
+      "node_name": "beer bottle(2)",
+      "proto_type": "BeerBottle",
+      "source_key": "root/children[172]"
+    },
+    {
+      "id": "o09ab3ce5dba5",
+      "node_name": "armchair(1)",
+      "proto_type": "Armchair",
+      "source_key": "root/children[173]"
+    },
+    {
+      "id": "o24d4690a780c",
+      "node_name": "armchair(4)",
+      "proto_type": "Armchair",
+      "source_key": "root/children[174]"
+    },
+    {
+      "id": "o5a0462cc4de6",
+      "node_name": "armchair(3)",
+      "proto_type": "Armchair",
+      "source_key": "root/children[175]"
+    },
+    {
+      "id": "o5c07c79a01d1",
+      "node_name": "sofa",
+      "proto_type": "Sofa",
+      "source_key": "root/children[176]"
+    },
+    {
+      "id": "o56579b519b83",
+      "node_name": "sofa 2",
+      "proto_type": "Sofa",
+      "source_key": "root/children[177]"
+    },
+    {
+      "id": "o1a6abf400c6e",
+      "node_name": "sofa 2(1)",
+      "proto_type": "Sofa",
+      "source_key": "root/children[178]"
+    },
+    {
+      "id": "o3f2617a97c16",
+      "node_name": "carpet",
+      "proto_type": "Carpet",
+      "source_key": "root/children[179]"
+    },
+    {
+      "id": "o4730b3cc65e5",
+      "node_name": "bunch of sunflowers",
+      "proto_type": "BunchOfSunFlowers",
+      "source_key": "root/children[180]"
+    },
+    {
+      "id": "odee40adb4c6f",
+      "node_name": "cabinet 4",
+      "proto_type": "Cabinet",
+      "source_key": "root/children[181]"
+    },
+    {
+      "id": "o974f1ff61d5b",
+      "node_name": "potted tree",
+      "proto_type": "PottedTree",
+      "source_key": "root/children[182]"
+    },
+    {
+      "id": "o496231353e82",
+      "node_name": "potted tree(1)",
+      "proto_type": "PottedTree",
+      "source_key": "root/children[183]"
+    },
+    {
+      "id": "oeb90140c4065",
+      "node_name": "portrait painting",
+      "proto_type": "PortraitPainting",
+      "source_key": "root/children[184]"
+    },
+    {
+      "id": "o325dabfb29f2",
+      "node_name": "portrait painting(1)",
+      "proto_type": "PortraitPainting",
+      "source_key": "root/children[185]"
+    },
+    {
+      "id": "o81b3dc0a77ff",
+      "node_name": "landscape painting",
+      "proto_type": "LandscapePainting",
+      "source_key": "root/children[186]"
+    },
+    {
+      "id": "o22584e17f400",
+      "node_name": "landscape painting(1)",
+      "proto_type": "LandscapePainting",
+      "source_key": "root/children[187]"
+    },
+    {
+      "id": "o630e6520823c",
+      "node_name": "television",
+      "proto_type": "Television",
+      "source_key": "root/children[188]"
+    },
+    {
+      "id": "o435aa3879ff3",
+      "node_name": "fire extinguisher",
+      "proto_type": "FireExtinguisher",
+      "source_key": "root/children[189]"
+    },
+    {
+      "id": "o9bf54ae74dc5",
+      "node_name": "clock",
+      "proto_type": "Clock",
+      "source_key": "root/children[190]"
+    },
+    {
+      "id": "o7615c211521e",
+      "node_name": "office telephone",
+      "proto_type": "OfficeTelephone",
+      "source_key": "root/children[191]"
+    },
+    {
+      "id": "oecc381815da8",
+      "node_name": "whashing machine",
+      "proto_type": "WashingMachine",
+      "source_key": "root/children[192]"
+    },
+    {
+      "id": "o52b1be83f348",
+      "node_name": "sink(2)",
+      "proto_type": "BathroomSink",
+      "source_key": "root/children[193]"
+    },
+    {
+      "id": "o8cb16b238f55",
+      "node_name": "bathtube",
+      "proto_type": "Bathtube",
+      "source_key": "root/children[194]"
+    },
+    {
+      "id": "o2ced05fa8e51",
+      "node_name": "toilet",
+      "proto_type": "Toilet",
+      "source_key": "root/children[195]"
+    },
+    {
+      "id": "o65c94cf9c029",
+      "node_name": "toilet(1)",
+      "proto_type": "Toilet",
+      "source_key": "root/children[196]"
+    },
+    {
+      "id": "o6c6b1f34f60e",
+      "node_name": "sink",
+      "proto_type": "BathroomSink",
+      "source_key": "root/children[197]"
+    },
+    {
+      "id": "o73c0de6b3d68",
+      "node_name": "ceiling light",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[198]"
+    },
+    {
+      "id": "ob9a214b85c8b",
+      "node_name": "ceiling light(5)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[199]"
+    },
+    {
+      "id": "o8d5dd1114ebc",
+      "node_name": "ceiling light(6)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[200]"
+    },
+    {
+      "id": "o03de17ba56b3",
+      "node_name": "ceiling light(7)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[201]"
+    },
+    {
+      "id": "ofeecd4eb693f",
+      "node_name": "ceiling light(8)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[202]"
+    },
+    {
+      "id": "o59177bdfd189",
+      "node_name": "ceiling light(2)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[203]"
+    },
+    {
+      "id": "o2c28cc507c2d",
+      "node_name": "ceiling light(3)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[204]"
+    },
+    {
+      "id": "o392fce4c550f",
+      "node_name": "ceiling light(4)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[205]"
+    },
+    {
+      "id": "o7727874e8afe",
+      "node_name": "ceiling light(1)",
+      "proto_type": "CeilingSpotLight",
+      "source_key": "root/children[206]"
+    },
+    {
+      "id": "o2aeca3598707",
+      "node_name": "cypress tree",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[0]"
+    },
+    {
+      "id": "o712d67d0e548",
+      "node_name": "cypress tree(1)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[1]"
+    },
+    {
+      "id": "od327d6ba4ee4",
+      "node_name": "cypress tree(2)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[2]"
+    },
+    {
+      "id": "o9d32b2244ac2",
+      "node_name": "cypress tree(3)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[3]"
+    },
+    {
+      "id": "o13ac5ef888e7",
+      "node_name": "cypress tree(4)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[4]"
+    },
+    {
+      "id": "oee13e3eee674",
+      "node_name": "cypress tree(5)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[5]"
+    },
+    {
+      "id": "o44d52e9b78d5",
+      "node_name": "cypress tree(6)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[6]"
+    },
+    {
+      "id": "o08c6f39ce20e",
+      "node_name": "cypress tree(7)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[7]"
+    },
+    {
+      "id": "o77f307eb43f5",
+      "node_name": "cypress tree(8)",
+      "proto_type": "Cypress",
+      "source_key": "root/children[207]/children[8]"
+    }
+  ],
+  "schema_version": 2,
+  "source_rooms": {
+    "r0": "LIVING_ROOM_1",
+    "r1": "LIVING_ROOM_2",
+    "r2": "GARDEN",
+    "r3": "KITCHEN",
+    "r4": "CORRIDOR",
+    "r5": "BATHROOM_1",
+    "r6": "ROOM_1",
+    "r7": "ROOM_2"
+  }
+}

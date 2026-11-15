@@ -26,14 +26,18 @@ exec /usr/bin/python3 agent/tools/pose_projection.py
 
 async def pose_projection(x: float | None = None, y: float | None = None,
                           observation_id: int | None = None,
-                          bbox: list[float] | None = None, standoff: float = .60) -> dict | ToolResult:
+                          bbox: list[float] | None = None, standoff: float = .60,
+                          image_id: str | None = None) -> dict | ToolResult:
     """Measure a known map point, or the visible object selected in a camera frame.
 
     Args:
         x: Known target x coordinate in the map frame, in metres.
         y: Known target y coordinate in the map frame, in metres.
         observation_id: Camera frame ID returned by get_observation. Required
-            with bbox; depth and robot pose are from that same frame.
+            with bbox unless image_id is supplied; resolves in the current
+            capture session and episode only.
+        image_id: Globally unique image reference returned by get_observation.
+            Preferred for bbox projection; depth and pose come from that frame.
         bbox: Object box [left, top, right, bottom], normalized to 0..1000.
             Select the visible target in the returned RGB image. The central
             region must lie on that object's surface, not floor/background.
@@ -61,9 +65,10 @@ async def pose_projection(x: float | None = None, y: float | None = None,
     )
     request = {'x': x, 'y': y}
     if bbox is not None:
-        request = dict(observation_id=observation_id, bbox=bbox, standoff=standoff)
+        request = dict(observation_id=observation_id, bbox=bbox, standoff=standoff,image_id=image_id)
     stdout, _ = await process.communicate(json.dumps(request).encode())
     result = json.loads(stdout)
+    if result.get('status')=='error':return result
     if bbox is not None:
         images = result.pop('images')
         return ToolResult(content=json.dumps(result),images=[
@@ -71,14 +76,14 @@ async def pose_projection(x: float | None = None, y: float | None = None,
     return result
 
 
-def project_ros(x=None, y=None, observation_id=None, bbox=None, standoff=.60):
+def project_ros(x=None, y=None, observation_id=None, bbox=None, standoff=.60,image_id=None):
     if bbox is not None:
         if __package__:
             from .observation_geometry import project_observation, projection_images
         else:
             from observation_geometry import project_observation, projection_images
-        result = project_observation(observation_id, bbox, standoff)
-        return {**result, 'images':projection_images(observation_id,bbox),
+        result = project_observation(observation_id, bbox, standoff,image_id=image_id)
+        return {**result, 'images':projection_images(observation_id,bbox,image_id=result['image_id']),
                 'image_order':['bbox_on_original','selected_region']}
     import rclpy
     from room_memory.ros_client import RosClient, pose_xyyaw
@@ -100,4 +105,8 @@ def project_ros(x=None, y=None, observation_id=None, bbox=None, standoff=.60):
 
 
 if __name__ == '__main__':
-    print(json.dumps(project_ros(**json.load(sys.stdin))))
+    request=json.load(sys.stdin)
+    try:result=project_ros(**request)
+    except FileNotFoundError:result={'status':'error','error':'observation_not_found','image_id':request.get('image_id'),'observation_id':request.get('observation_id')}
+    except ValueError as exc:result={'status':'error','error':str(exc)}
+    print(json.dumps(result))

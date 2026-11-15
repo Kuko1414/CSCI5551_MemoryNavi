@@ -10,6 +10,7 @@ import json
 import math
 import os
 import time
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +27,7 @@ from std_srvs.srv import SetBool
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from room_memory_interfaces.srv import Observation, ResetEpisode, LoadWorld
 from .geometry import filter_scan
+from spatial_memory.frames import frame_metadata, default_store
 
 
 def stamp(seconds):
@@ -42,6 +44,9 @@ class SimBridge(Node):
         self.root=Path(self.declare_parameter('project_root','/project').value)
         self.layout=self.declare_parameter('layout','layout_a').value
         self.scene=json.loads((self.root/'assets/scenes'/f'{self.layout}.json').read_text())
+        self.capture_session_id=uuid.uuid4().hex
+        self.frame_store=default_store()
+        self.latest_frame_metadata=None
         for obj in self.scene['objects']:
             node=robot.getFromDef(obj['id'])
             if node is None or math.dist(node.getPosition(),obj['position'])>1e-5:
@@ -71,6 +76,7 @@ class SimBridge(Node):
         self.pub_rgb=self.create_publisher(Image,'/camera/image_raw',sensor_qos)
         self.pub_depth=self.create_publisher(Image,'/camera/depth',sensor_qos)
         self.pub_info=self.create_publisher(CameraInfo,'/camera/camera_info',sensor_qos)
+        self.pub_frame_info=self.create_publisher(String,'/camera/frame_info',QoSProfile(depth=32,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.pub_eval=self.create_publisher(String,'/evaluation/telemetry',10)
         self.pub_state=self.create_publisher(String,'/sim/status',QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.tf=TransformBroadcaster(self);self.static=StaticTransformBroadcaster(self)
@@ -93,7 +99,9 @@ class SimBridge(Node):
         return t
 
     def publish_status(self):
-        self.pub_state.publish(String(data=json.dumps(dict(layout=self.layout,episode=self.episode,world_sha256=self.scene['world_sha256']))))
+        self.frame_store.set_active(self.layout,self.scene['world_sha256'],self.capture_session_id,self.episode)
+        self.pub_state.publish(String(data=json.dumps(dict(layout=self.layout,episode=self.episode,
+            capture_session_id=self.capture_session_id,world_sha256=self.scene['world_sha256']))))
 
     def on_velocity(self,msg):
         if not all(math.isfinite(v) for v in [msg.linear.x,msg.linear.y,msg.angular.z]): return
@@ -155,7 +163,7 @@ class SimBridge(Node):
         pose=PoseStamped();pose.header.frame_id='map';pose.header.stamp=stamp(now)
         pose.pose.position.x,pose.pose.position.y,pose.pose.position.z=xyz
         pose.pose.orientation.z=q[2];pose.pose.orientation.w=q[3]
-        odom=Odometry();odom.header=pose.header;odom.header.frame_id='odom';odom.child_frame_id='base_link';odom.pose.pose=pose.pose
+        odom=Odometry();odom.header.stamp=pose.header.stamp;odom.header.frame_id='odom';odom.child_frame_id='base_link';odom.pose.pose=pose.pose
         odom.twist.twist.linear.x=vx;odom.twist.twist.angular.z=vel[5]
         odom.twist.twist.linear.y=-math.sin(yaw)*vel[0]+math.cos(yaw)*vel[1]
         self.pub_odom.publish(odom);self.tf.sendTransform(self.transform('odom','base_link',xyz,q))
@@ -191,6 +199,9 @@ class SimBridge(Node):
         f=width/(2*math.tan(self.camera.getFov()/2));info.k=[f,0.,width/2,0.,f,height/2,0.,0.,1.]
         info.p=[f,0.,width/2,0.,0.,f,height/2,0.,0.,0.,1.,0.];info.distortion_model='plumb_bob';info.d=[0.]*5
         self.observation_id+=1;self.latest=(pose,rgbmsg,depmsg,info,self.observation_id,odom.twist.twist)
+        self.latest_frame_metadata=frame_metadata(self.layout,self.scene['world_sha256'],self.capture_session_id,
+                                                 self.episode,self.observation_id,pose,info)
+        self.pub_frame_info.publish(String(data=json.dumps(self.latest_frame_metadata,allow_nan=False)))
         self.pub_rgb.publish(rgbmsg);self.pub_depth.publish(depmsg);self.pub_info.publish(info)
         visible={}
         segbuf=self.camera.getRecognitionSegmentationImage()

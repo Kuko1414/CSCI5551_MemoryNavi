@@ -1,0 +1,1095 @@
+{
+  "schema_version": 2,
+  "seed": 5551,
+  "planned_runs": 72,
+  "executed_runs": 0,
+  "execution_ready": false,
+  "scope": "single_model_phase2",
+  "blockers": [
+    "agent_contract_not_ready",
+    "task_qualification_pending",
+    "pilot_budget_not_frozen"
+  ],
+  "rows": [
+    {
+      "run_id": "p2_qwen36_35b_P01_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "P01",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P01_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "P01",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P01_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "P01",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P02_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "P02",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P02_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "P02",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P02_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "P02",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P03_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "P03",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P03_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "P03",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P03_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "P03",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P04_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "P04",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P04_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "P04",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_P04_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "P04",
+      "split": "pilot",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T01_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T01",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T02_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T02",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T03_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T03",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T04_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T04",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T05_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T05",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T06_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T06",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T07_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T07",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -6.725008010864258,
+        -11.075258255004883,
+        3.141592653589793
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T08_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T08",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -2.11501145362854,
+        -1.8250064849853516,
+        4.71238898038469
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T09_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T09",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -8.395000457763672,
+        -4.304999828338623,
+        0.0
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_0_selective",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "selective",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_0_complete",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "complete",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_0_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 0,
+      "policy": "task_only",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_1_task_only",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "task_only",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_1_selective",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "selective",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    },
+    {
+      "run_id": "p2_qwen36_35b_T10_1_complete",
+      "model": "qwen36_35b",
+      "task_id": "T10",
+      "split": "comparison",
+      "repeat": 1,
+      "policy": "complete",
+      "start": [
+        -1.0850083827972412,
+        -10.07525634765625,
+        1.5707963267948966
+      ],
+      "snapshot_id": "0ccffe17f2f1a08721e3",
+      "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870"
+    }
+  ]
+}

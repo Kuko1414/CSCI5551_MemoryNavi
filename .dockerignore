@@ -20,6 +20,8 @@
 !clients/**
 !scripts/
 !scripts/**
+!spatial_memory/
+!spatial_memory/**
 # Optional local input for docker/Qwen36.Dockerfile; never committed to Git.
 !vllm-0.28.0-cp38-abi3-manylinux_2_28_aarch64.whl
 

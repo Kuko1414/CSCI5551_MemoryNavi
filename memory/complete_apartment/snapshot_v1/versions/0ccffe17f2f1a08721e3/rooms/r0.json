@@ -1,0 +1,4967 @@
+{
+  "aliases": [
+    "客厅",
+    "起居室"
+  ],
+  "bounds": [
+    -10.020000457763672,
+    -6.429999828338623,
+    -3.7200000286102295,
+    -0.17000000178813934
+  ],
+  "evidence_ids": [
+    "e0000",
+    "e0001",
+    "e0002",
+    "e0004",
+    "e0009",
+    "e0010",
+    "e0198",
+    "e0199",
+    "e0200",
+    "e0203",
+    "s0008",
+    "s0009",
+    "s0010",
+    "s0017",
+    "s0018",
+    "s0023"
+  ],
+  "evidence_status": "verified",
+  "label": "living room",
+  "objects": [
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -8.846595362306928,
+            -5.591074713467078,
+            -9.808480715078943e-05
+          ],
+          [
+            -8.630160489939753,
+            -5.231705570399359,
+            0.1424704576876427
+          ]
+        ],
+        "footprint": [
+          [
+            -8.630160331726074,
+            -5.581507682800293
+          ],
+          [
+            -8.63516902923584,
+            -5.490366458892822
+          ],
+          [
+            -8.755168914794922,
+            -5.282520294189453
+          ],
+          [
+            -8.831595420837402,
+            -5.232612133026123
+          ],
+          [
+            -8.833866119384766,
+            -5.231858253479004
+          ],
+          [
+            -8.836345672607422,
+            -5.231705665588379
+          ],
+          [
+            -8.838865280151367,
+            -5.23216438293457
+          ],
+          [
+            -8.841254234313965,
+            -5.233203887939453
+          ],
+          [
+            -8.843348503112793,
+            -5.234752655029297
+          ],
+          [
+            -8.845005989074707,
+            -5.236705780029297
+          ],
+          [
+            -8.846113204956055,
+            -5.238929271697998
+          ],
+          [
+            -8.846595764160156,
+            -5.241272449493408
+          ],
+          [
+            -8.842055320739746,
+            -5.332684516906738
+          ],
+          [
+            -8.722054481506348,
+            -5.540529727935791
+          ],
+          [
+            -8.645160675048828,
+            -5.590167999267578
+          ],
+          [
+            -8.642889976501465,
+            -5.590921878814697
+          ],
+          [
+            -8.640410423278809,
+            -5.5910749435424805
+          ],
+          [
+            -8.637890815734863,
+            -5.590615749359131
+          ],
+          [
+            -8.635501861572266,
+            -5.589576244354248
+          ],
+          [
+            -8.633407592773438,
+            -5.588027477264404
+          ],
+          [
+            -8.631750106811523,
+            -5.5860748291015625
+          ],
+          [
+            -8.630642890930176,
+            -5.583850860595703
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "off87f52feeca",
+      "label": "paper boat",
+      "position": [
+        -8.738377926123341,
+        -5.411390141933218,
+        0.07118618644024595
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.2164348723671754,
+        0.3593691430677195,
+        0.14256854249479348
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "paper boat",
+        "proto_type": "PaperBoat",
+        "source_key": "root/children[6]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          1.1102230246251565e-16,
+          -0.5000000175263314,
+          0.8660253936656063
+        ],
+        "position": [
+          -8.73837793608608,
+          -5.411390126276561,
+          -9.808480715078546e-05
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "饼干盒"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.1902659433026015,
+            -2.5922139058180673,
+            0.5498430399999998
+          ],
+          [
+            -6.050874056697398,
+            -2.3396860941819324,
+            0.5898430399999999
+          ]
+        ],
+        "footprint": [
+          [
+            -6.05087423324585,
+            -2.3603920936584473
+          ],
+          [
+            -6.128148078918457,
+            -2.339686155319214
+          ],
+          [
+            -6.190266132354736,
+            -2.5715079307556152
+          ],
+          [
+            -6.112991809844971,
+            -2.5922138690948486
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o949ba8e4e9a8",
+      "label": "biscuit box",
+      "position": [
+        -6.12057,
+        -2.46595,
+        0.5698430399999999
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.1393918866052033,
+        0.2525278116361349,
+        0.040000000000000036
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "biscuit box(1)",
+        "proto_type": "BiscuitBox",
+        "source_key": "root/children[8]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          -3.885780586188048e-16,
+          -0.1305291265891386,
+          0.9914444750523738
+        ],
+        "position": [
+          -6.12057,
+          -2.46595,
+          0.5498430399999998
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -10.016000001529404,
+            -0.20360003670612334,
+            0.09399999982738373
+          ],
+          [
+            -9.94399994531028,
+            -0.1484999632938496,
+            0.1660000001726163
+          ]
+        ],
+        "footprint": [
+          [
+            -9.944000244140625,
+            -0.1484999656677246
+          ],
+          [
+            -10.015999794006348,
+            -0.14850004017353058
+          ],
+          [
+            -10.015999794006348,
+            -0.20360003411769867
+          ],
+          [
+            -10.0,
+            -0.20360001921653748
+          ],
+          [
+            -9.944000244140625,
+            -0.2035999596118927
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o53b3866d89ce",
+      "label": "wall plug",
+      "position": [
+        -9.979999973419842,
+        -0.17604999999998647,
+        0.13
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.07200005621912453,
+        0.05510007341227374,
+        0.07200000034523256
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wall plug",
+        "proto_type": "WallPlug",
+        "source_key": "root/children[15]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -9.98,
+          -0.15,
+          0.13
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.766000001529405,
+            -0.20360003670612334,
+            0.09399999982738373
+          ],
+          [
+            -7.69399994531028,
+            -0.1484999632938496,
+            0.1660000001726163
+          ]
+        ],
+        "footprint": [
+          [
+            -7.693999767303467,
+            -0.1484999656677246
+          ],
+          [
+            -7.765999794006348,
+            -0.14850004017353058
+          ],
+          [
+            -7.765999794006348,
+            -0.20360003411769867
+          ],
+          [
+            -7.75,
+            -0.20360001921653748
+          ],
+          [
+            -7.693999767303467,
+            -0.2035999596118927
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o993c39f0edca",
+      "label": "wall plug",
+      "position": [
+        -7.729999973419842,
+        -0.17604999999998647,
+        0.13
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.07200005621912542,
+        0.05510007341227374,
+        0.07200000034523256
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wall plug(1)",
+        "proto_type": "WallPlug",
+        "source_key": "root/children[16]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -7.73,
+          -0.15,
+          0.13
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "laptop computer",
+        "笔记本电脑"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.265899892893914,
+            -3.225106077746874,
+            0.5487028404656672
+          ],
+          [
+            -5.819332512083838,
+            -2.784465513453541,
+            0.7576014346965614
+          ]
+        ],
+        "footprint": [
+          [
+            -5.819332599639893,
+            -2.8773558139801025
+          ],
+          [
+            -6.166106700897217,
+            -2.7844655513763428
+          ],
+          [
+            -6.205597877502441,
+            -2.9068424701690674
+          ],
+          [
+            -6.2056121826171875,
+            -2.906892776489258
+          ],
+          [
+            -6.265899658203125,
+            -3.1319570541381836
+          ],
+          [
+            -5.918159484863281,
+            -3.2251060009002686
+          ],
+          [
+            -5.852604866027832,
+            -3.0015406608581543
+          ],
+          [
+            -5.821774482727051,
+            -2.8864736557006836
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oc312be1b3b93",
+      "label": "laptop",
+      "position": [
+        -6.042616202488876,
+        -3.0047857956002075,
+        0.6531521375811142
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.44656738081007585,
+        0.4406405642933331,
+        0.20889859423089419
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "laptop",
+        "proto_type": "Laptop",
+        "source_key": "root/children[20]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -0.0010053272081439338,
+          -0.0007868037475383671,
+          -0.7932957315519331,
+          0.6088351604158145
+        ],
+        "position": [
+          -6.04688413487325,
+          -3.0099726258091,
+          0.5488657698403203
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -4.0894702644693215,
+            -4.838910393804975,
+            0.09399999982738373
+          ],
+          [
+            -4.034369735529273,
+            -4.7669099889813555,
+            0.1660000001726163
+          ]
+        ],
+        "footprint": [
+          [
+            -4.034369945526123,
+            -4.838910102844238
+          ],
+          [
+            -4.034370422363281,
+            -4.766910076141357
+          ],
+          [
+            -4.036470413208008,
+            -4.766910076141357
+          ],
+          [
+            -4.089470386505127,
+            -4.766910552978516
+          ],
+          [
+            -4.089469909667969,
+            -4.8389105796813965
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o987f3c2ddaa1",
+      "label": "wall plug",
+      "position": [
+        -4.061919999999297,
+        -4.802910191393165,
+        0.13
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.055100528940048576,
+        0.07200040482361914,
+        0.07200000034523256
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wall plug(5)",
+        "proto_type": "WallPlug",
+        "source_key": "root/children[26]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.9999999999932538,
+          3.673205103469039e-06
+        ],
+        "position": [
+          -4.03587,
+          -4.80291,
+          0.13
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "柜子"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0008"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.687401469279174,
+            -6.399141561112169,
+            0.0
+          ],
+          [
+            -6.837400000002867,
+            -5.99913843889053,
+            0.84
+          ]
+        ],
+        "footprint": [
+          [
+            -6.837399959564209,
+            -6.379138469696045
+          ],
+          [
+            -6.837401390075684,
+            -5.999138355255127
+          ],
+          [
+            -6.857401371002197,
+            -5.999138355255127
+          ],
+          [
+            -7.687401294708252,
+            -5.999141693115234
+          ],
+          [
+            -7.687399864196777,
+            -6.399141788482666
+          ],
+          [
+            -6.837399959564209,
+            -6.399138450622559
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o871504c4c437",
+      "label": "cabinet",
+      "position": [
+        -7.26240073464102,
+        -6.19914000000135,
+        0.42
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.8500014692763074,
+        0.4000031222216398,
+        0.84
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cabinet 4(4)",
+        "proto_type": "Cabinet",
+        "source_key": "root/children[31]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071080798594737,
+          0.7071054825112365
+        ],
+        "position": [
+          -7.2623999999999995,
+          -6.39914,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "柜子"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0009"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -8.70240146927867,
+            -6.399141836602552,
+            0.0
+          ],
+          [
+            -7.702400000003374,
+            -5.999138163400147,
+            1.32
+          ]
+        ],
+        "footprint": [
+          [
+            -7.702400207519531,
+            -6.379137992858887
+          ],
+          [
+            -7.702401638031006,
+            -5.999138355255127
+          ],
+          [
+            -7.7224016189575195,
+            -5.999138355255127
+          ],
+          [
+            -8.702401161193848,
+            -5.999141693115234
+          ],
+          [
+            -8.702400207519531,
+            -6.399141788482666
+          ],
+          [
+            -7.702400207519531,
+            -6.3991379737854
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "ob18d3bfe8499",
+      "label": "cabinet",
+      "position": [
+        -8.20240073464102,
+        -6.19914000000135,
+        0.66
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.0000014692752952,
+        0.4000036732024048,
+        1.32
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cabinet 4(5)",
+        "proto_type": "Cabinet",
+        "source_key": "root/children[33]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071080798594737,
+          0.7071054825112365
+        ],
+        "position": [
+          -8.2024,
+          -6.39914,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "书"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -8.356942536209408,
+            -6.240791846541547,
+            0.01988227999999996
+          ],
+          [
+            -8.108737502479586,
+            -6.010888190411566,
+            0.03988228000000004
+          ]
+        ],
+        "footprint": [
+          [
+            -8.10873794555664,
+            -6.1108880043029785
+          ],
+          [
+            -8.281942367553711,
+            -6.01088809967041
+          ],
+          [
+            -8.356942176818848,
+            -6.140791893005371
+          ],
+          [
+            -8.183737754821777,
+            -6.2407917976379395
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oed265718629e",
+      "label": "book",
+      "position": [
+        -8.232840019344497,
+        -6.1258400184765565,
+        0.02988228
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.24820503372982117,
+        0.22990365612998076,
+        0.02000000000000008
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "book(2)",
+        "proto_type": "Book",
+        "source_key": "root/children[34]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -0.6830128457949802,
+          0.18301216483895877,
+          0.68301284579498,
+          0.1830121648389589
+        ],
+        "position": [
+          -8.232840019344497,
+          -6.1258400184765565,
+          0.02988228
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "书"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -5.946302527741332,
+            -2.6093020131142572,
+            0.5498822799999998
+          ],
+          [
+            -5.698097383752031,
+            -2.3793979948879955,
+            0.5698822799999999
+          ]
+        ],
+        "footprint": [
+          [
+            -5.773097515106201,
+            -2.3793981075286865
+          ],
+          [
+            -5.94630241394043,
+            -2.479398250579834
+          ],
+          [
+            -5.871302127838135,
+            -2.609302043914795
+          ],
+          [
+            -5.698097229003906,
+            -2.5093016624450684
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o048b70d33953",
+      "label": "book",
+      "position": [
+        -5.822199955746681,
+        -2.4943500040011264,
+        0.5598822799999998
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.24820514398930094,
+        0.22990401822626172,
+        0.020000000000000018
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "book(3)",
+        "proto_type": "Book",
+        "source_key": "root/children[35]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.6830125083974967,
+          0.1830134240228285,
+          -0.6830125083974969,
+          0.18301342402282844
+        ],
+        "position": [
+          -5.822199955746681,
+          -2.4943500040011264,
+          0.5598822799999998
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "书"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.505052527741336,
+            -6.273822013114255,
+            0.019882279999999936
+          ],
+          [
+            -7.256847383752035,
+            -6.043917994887994,
+            0.039882280000000075
+          ]
+        ],
+        "footprint": [
+          [
+            -7.331847667694092,
+            -6.043918132781982
+          ],
+          [
+            -7.50505256652832,
+            -6.143918514251709
+          ],
+          [
+            -7.430052280426025,
+            -6.273821830749512
+          ],
+          [
+            -7.256847381591797,
+            -6.173821449279785
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "od7e61f969cfd",
+      "label": "book",
+      "position": [
+        -7.3809499557466856,
+        -6.158870004001124,
+        0.029882280000000004
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.24820514398930094,
+        0.22990401822626083,
+        0.02000000000000014
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "book(5)",
+        "proto_type": "Book",
+        "source_key": "root/children[36]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.6830125083974969,
+          0.18301342402282827,
+          -0.6830125083974964,
+          0.1830134240228282
+        ],
+        "position": [
+          -7.3809499557466856,
+          -6.158870004001124,
+          0.029882280000000008
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "书"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.692760058925412,
+            -6.301432222421051,
+            0.019882279999999933
+          ],
+          [
+            -9.600439803715279,
+            -6.161528290213317,
+            0.21988227999999999
+          ]
+        ],
+        "footprint": [
+          [
+            -9.60044002532959,
+            -6.2914323806762695
+          ],
+          [
+            -9.675439834594727,
+            -6.16152811050415
+          ],
+          [
+            -9.692760467529297,
+            -6.171528339385986
+          ],
+          [
+            -9.61776065826416,
+            -6.301432132720947
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oe7b5083f1c2d",
+      "label": "book",
+      "position": [
+        -9.646599931320345,
+        -6.231480256317184,
+        0.11988227999999995
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.09232025521013298,
+        0.13990393220773356,
+        0.20000000000000007
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "book(4)",
+        "proto_type": "Book",
+        "source_key": "root/children[37]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.9659260992004925,
+          0.25881802658107145,
+          2.0495354652773932e-17,
+          6.123233995736767e-17
+        ],
+        "position": [
+          -9.646599931320345,
+          -6.231480256317184,
+          0.11988227999999995
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "柜子"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0010"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.722411469278669,
+            -6.399141836602552,
+            0.0
+          ],
+          [
+            -8.722410000003373,
+            -5.999138163400147,
+            1.8
+          ]
+        ],
+        "footprint": [
+          [
+            -8.722410202026367,
+            -6.379137992858887
+          ],
+          [
+            -8.722411155700684,
+            -5.999138355255127
+          ],
+          [
+            -8.742411613464355,
+            -5.999138355255127
+          ],
+          [
+            -9.722411155700684,
+            -5.999141693115234
+          ],
+          [
+            -9.722410202026367,
+            -6.399141788482666
+          ],
+          [
+            -8.722410202026367,
+            -6.3991379737854
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o0b4f155fd1e0",
+      "label": "cabinet",
+      "position": [
+        -9.22241073464102,
+        -6.19914000000135,
+        0.9
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.0000014692752952,
+        0.4000036732024048,
+        1.8
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cabinet 4(1)",
+        "proto_type": "Cabinet",
+        "source_key": "root/children[38]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071080798594737,
+          0.7071054825112365
+        ],
+        "position": [
+          -9.22241,
+          -6.39914,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "窗户"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0017"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -10.200000000000001,
+            -5.83,
+            0.0
+          ],
+          [
+            -9.6,
+            -3.6300000000000003,
+            2.3999999999999995
+          ]
+        ],
+        "footprint": [
+          [
+            -9.600000381469727,
+            -3.630000114440918
+          ],
+          [
+            -10.199999809265137,
+            -3.630000114440918
+          ],
+          [
+            -10.199999809265137,
+            -5.829999923706055
+          ],
+          [
+            -9.600000381469727,
+            -5.829999923706055
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o6e83f3c59421",
+      "label": "window",
+      "position": [
+        -9.9,
+        -4.73,
+        1.1999999999999997
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.6000000000000014,
+        2.1999999999999997,
+        2.3999999999999995
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "window 1(6)",
+        "proto_type": "Window",
+        "source_key": "root/children[63]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -9.9,
+          -4.73,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "窗户"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0018"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -8.750000201961418,
+            -0.30000033660248365,
+            0.0
+          ],
+          [
+            -7.749999798038583,
+            0.30000033660248365,
+            2.4
+          ]
+        ],
+        "footprint": [
+          [
+            -7.75,
+            0.3000003397464752
+          ],
+          [
+            -8.75,
+            0.2999996542930603
+          ],
+          [
+            -8.75,
+            -0.3000003397464752
+          ],
+          [
+            -7.75,
+            -0.2999996542930603
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o532a3b3ca2ce",
+      "label": "window",
+      "position": [
+        -8.25,
+        0.0,
+        1.2
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "largest_footprint_overlap",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.0000004039228356,
+        0.6000006732049673,
+        2.4
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "window 1(5)",
+        "proto_type": "Window",
+        "source_key": "root/children[64]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071070192004543,
+          0.7071065431725606
+        ],
+        "position": [
+          -8.25,
+          0.0,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "暖气片"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -8.666595142746072,
+            -0.3822461376480149,
+            0.07
+          ],
+          [
+            -7.916594898038788,
+            -0.14224537293665684,
+            0.6499999999999999
+          ]
+        ],
+        "footprint": [
+          [
+            -7.916594982147217,
+            -0.1422453671693802
+          ],
+          [
+            -8.666595458984375,
+            -0.14224614202976227
+          ],
+          [
+            -8.666594505310059,
+            -0.38224613666534424
+          ],
+          [
+            -7.916594982147217,
+            -0.38224536180496216
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o9c58634bb27a",
+      "label": "radiator",
+      "position": [
+        -8.29159502039243,
+        -0.26224575529233585,
+        0.36
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.7500002447072838,
+        0.24000076471135806,
+        0.5799999999999998
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "radiator(2)",
+        "proto_type": "Radiator",
+        "source_key": "root/children[69]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -8.531595,
+          -0.282246,
+          0.36
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "od653f58c1a98",
+      "label": "ceiling light",
+      "position": [
+        -7.411517,
+        -4.344069,
+        2.4
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "ceiling light 2(5)",
+        "proto_type": "CeilingLight",
+        "source_key": "root/children[110]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -7.411517,
+          -4.344069,
+          2.4
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "落地灯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -4.970031,
+            -0.6961569999999999,
+            0.0
+          ],
+          [
+            -4.570030999999999,
+            -0.29615699999999995,
+            1.724
+          ]
+        ],
+        "footprint": [
+          [
+            -4.57003116607666,
+            -0.4961569905281067
+          ],
+          [
+            -4.576845645904541,
+            -0.44439318776130676
+          ],
+          [
+            -4.596826076507568,
+            -0.39615699648857117
+          ],
+          [
+            -4.628609657287598,
+            -0.3547356426715851
+          ],
+          [
+            -4.6700310707092285,
+            -0.32295191287994385
+          ],
+          [
+            -4.71826696395874,
+            -0.30297183990478516
+          ],
+          [
+            -4.770030975341797,
+            -0.29615700244903564
+          ],
+          [
+            -4.8217949867248535,
+            -0.30297183990478516
+          ],
+          [
+            -4.870030879974365,
+            -0.32295191287994385
+          ],
+          [
+            -4.911452293395996,
+            -0.3547356426715851
+          ],
+          [
+            -4.943235874176025,
+            -0.39615699648857117
+          ],
+          [
+            -4.963216304779053,
+            -0.44439318776130676
+          ],
+          [
+            -4.970030784606934,
+            -0.4961569905281067
+          ],
+          [
+            -4.963216304779053,
+            -0.547920823097229
+          ],
+          [
+            -4.943235874176025,
+            -0.5961570143699646
+          ],
+          [
+            -4.911452293395996,
+            -0.6375783681869507
+          ],
+          [
+            -4.870030879974365,
+            -0.6693620681762695
+          ],
+          [
+            -4.8217949867248535,
+            -0.6893421411514282
+          ],
+          [
+            -4.770030975341797,
+            -0.6961569786071777
+          ],
+          [
+            -4.71826696395874,
+            -0.6893421411514282
+          ],
+          [
+            -4.6700310707092285,
+            -0.6693620681762695
+          ],
+          [
+            -4.628609657287598,
+            -0.6375783681869507
+          ],
+          [
+            -4.596826076507568,
+            -0.5961570143699646
+          ],
+          [
+            -4.576845645904541,
+            -0.547920823097229
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o2b49cce1f7d5",
+      "label": "floor light",
+      "position": [
+        -4.7700309999999995,
+        -0.49615699999999996,
+        0.862
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.40000000000000036,
+        0.39999999999999997,
+        1.724
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "floor light",
+        "proto_type": "FloorLight",
+        "source_key": "root/children[115]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -4.7700309999999995,
+          -0.49615699999999996,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "盘子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.476099999999999,
+            -1.7478600000000002,
+            0.73994114910885
+          ],
+          [
+            -9.2561,
+            -1.5278600000000002,
+            0.7509411491088532
+          ]
+        ],
+        "footprint": [
+          [
+            -9.256099700927734,
+            -1.6378599405288696
+          ],
+          [
+            -9.259848594665527,
+            -1.6093899011611938
+          ],
+          [
+            -9.27083683013916,
+            -1.582859992980957
+          ],
+          [
+            -9.288318634033203,
+            -1.5600782632827759
+          ],
+          [
+            -9.311100006103516,
+            -1.5425971746444702
+          ],
+          [
+            -9.337630271911621,
+            -1.5316081047058105
+          ],
+          [
+            -9.366100311279297,
+            -1.5278600454330444
+          ],
+          [
+            -9.394570350646973,
+            -1.5316081047058105
+          ],
+          [
+            -9.421099662780762,
+            -1.5425971746444702
+          ],
+          [
+            -9.44388198852539,
+            -1.5600782632827759
+          ],
+          [
+            -9.461362838745117,
+            -1.582859992980957
+          ],
+          [
+            -9.472352027893066,
+            -1.6093899011611938
+          ],
+          [
+            -9.476099967956543,
+            -1.6378599405288696
+          ],
+          [
+            -9.472352027893066,
+            -1.666330099105835
+          ],
+          [
+            -9.461362838745117,
+            -1.6928600072860718
+          ],
+          [
+            -9.44388198852539,
+            -1.715641736984253
+          ],
+          [
+            -9.421099662780762,
+            -1.7331228256225586
+          ],
+          [
+            -9.394570350646973,
+            -1.7441118955612183
+          ],
+          [
+            -9.366100311279297,
+            -1.7478599548339844
+          ],
+          [
+            -9.337630271911621,
+            -1.7441118955612183
+          ],
+          [
+            -9.311100006103516,
+            -1.7331228256225586
+          ],
+          [
+            -9.288318634033203,
+            -1.715641736984253
+          ],
+          [
+            -9.27083683013916,
+            -1.6928600072860718
+          ],
+          [
+            -9.259848594665527,
+            -1.666330099105835
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "ob2bcce6f0837",
+      "label": "plate",
+      "position": [
+        -9.3661,
+        -1.6378600000000003,
+        0.7454411491088516
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.21999999999999886,
+        0.21999999999999997,
+        0.01100000000000323
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "plate(8)",
+        "proto_type": "Plate",
+        "source_key": "root/children[132]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          2.6679277950202524e-15,
+          8.215650382226158e-15,
+          1.0801078626601744e-17,
+          1.0
+        ],
+        "position": [
+          -9.3661,
+          -1.63786,
+          0.7399411491088513
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "盘子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.879199999999999,
+            -1.4178399999999998,
+            0.7399411491088508
+          ],
+          [
+            -9.6592,
+            -1.1978399999999998,
+            0.750941149108852
+          ]
+        ],
+        "footprint": [
+          [
+            -9.659199714660645,
+            -1.3078399896621704
+          ],
+          [
+            -9.662948608398438,
+            -1.2793699502944946
+          ],
+          [
+            -9.67393684387207,
+            -1.2528400421142578
+          ],
+          [
+            -9.691418647766113,
+            -1.2300583124160767
+          ],
+          [
+            -9.714200019836426,
+            -1.212577223777771
+          ],
+          [
+            -9.740730285644531,
+            -1.2015881538391113
+          ],
+          [
+            -9.769200325012207,
+            -1.1978399753570557
+          ],
+          [
+            -9.797670364379883,
+            -1.2015881538391113
+          ],
+          [
+            -9.824199676513672,
+            -1.212577223777771
+          ],
+          [
+            -9.8469820022583,
+            -1.2300583124160767
+          ],
+          [
+            -9.864462852478027,
+            -1.2528400421142578
+          ],
+          [
+            -9.875452041625977,
+            -1.2793699502944946
+          ],
+          [
+            -9.879199981689453,
+            -1.3078399896621704
+          ],
+          [
+            -9.875452041625977,
+            -1.3363101482391357
+          ],
+          [
+            -9.864462852478027,
+            -1.3628400564193726
+          ],
+          [
+            -9.8469820022583,
+            -1.3856217861175537
+          ],
+          [
+            -9.824199676513672,
+            -1.4031027555465698
+          ],
+          [
+            -9.797670364379883,
+            -1.4140918254852295
+          ],
+          [
+            -9.769200325012207,
+            -1.4178400039672852
+          ],
+          [
+            -9.740730285644531,
+            -1.4140918254852295
+          ],
+          [
+            -9.714200019836426,
+            -1.4031027555465698
+          ],
+          [
+            -9.691418647766113,
+            -1.3856217861175537
+          ],
+          [
+            -9.67393684387207,
+            -1.3628400564193726
+          ],
+          [
+            -9.662948608398438,
+            -1.3363101482391357
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "od93a1faeb0d5",
+      "label": "plate",
+      "position": [
+        -9.7692,
+        -1.3078399999999997,
+        0.7454411491088514
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.21999999999999886,
+        0.21999999999999997,
+        0.011000000000001231
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "plate(6)",
+        "proto_type": "Plate",
+        "source_key": "root/children[137]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -2.451340952115697e-15,
+          2.220446049250313e-15,
+          8.205672988083802e-18,
+          1.0
+        ],
+        "position": [
+          -9.7692,
+          -1.30784,
+          0.7399411491088513
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "盘子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.879199999999999,
+            -2.05784,
+            0.7399411491088491
+          ],
+          [
+            -9.6592,
+            -1.8378400000000001,
+            0.7509411491088546
+          ]
+        ],
+        "footprint": [
+          [
+            -9.659199714660645,
+            -1.9478399753570557
+          ],
+          [
+            -9.662948608398438,
+            -1.9193699359893799
+          ],
+          [
+            -9.67393684387207,
+            -1.892840027809143
+          ],
+          [
+            -9.691418647766113,
+            -1.870058298110962
+          ],
+          [
+            -9.714200019836426,
+            -1.8525772094726562
+          ],
+          [
+            -9.740730285644531,
+            -1.8415881395339966
+          ],
+          [
+            -9.769200325012207,
+            -1.837839961051941
+          ],
+          [
+            -9.797670364379883,
+            -1.8415881395339966
+          ],
+          [
+            -9.824199676513672,
+            -1.8525772094726562
+          ],
+          [
+            -9.8469820022583,
+            -1.870058298110962
+          ],
+          [
+            -9.864462852478027,
+            -1.892840027809143
+          ],
+          [
+            -9.875452041625977,
+            -1.9193699359893799
+          ],
+          [
+            -9.879199981689453,
+            -1.9478399753570557
+          ],
+          [
+            -9.875452041625977,
+            -1.976310133934021
+          ],
+          [
+            -9.864462852478027,
+            -2.002840042114258
+          ],
+          [
+            -9.8469820022583,
+            -2.0256216526031494
+          ],
+          [
+            -9.824199676513672,
+            -2.043102741241455
+          ],
+          [
+            -9.797670364379883,
+            -2.0540919303894043
+          ],
+          [
+            -9.769200325012207,
+            -2.05784010887146
+          ],
+          [
+            -9.740730285644531,
+            -2.0540919303894043
+          ],
+          [
+            -9.714200019836426,
+            -2.043102741241455
+          ],
+          [
+            -9.691418647766113,
+            -2.0256216526031494
+          ],
+          [
+            -9.67393684387207,
+            -2.002840042114258
+          ],
+          [
+            -9.662948608398438,
+            -1.976310133934021
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "odf5af7b4e632",
+      "label": "plate",
+      "position": [
+        -9.7692,
+        -1.9478400000000002,
+        0.7454411491088518
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.21999999999999886,
+        0.21999999999999997,
+        0.01100000000000545
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "plate(7)",
+        "proto_type": "Plate",
+        "source_key": "root/children[138]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          5.711826253418109e-15,
+          -1.3655743202889425e-14,
+          1.7722767759929387e-18,
+          1.0
+        ],
+        "position": [
+          -9.7692,
+          -1.94784,
+          0.7399411491088513
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "wine glass",
+        "酒杯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.7167,
+            -1.8546700008844401,
+            0.7399607658909285
+          ],
+          [
+            -9.6467,
+            -1.7846700004088885,
+            0.8705607663121314
+          ]
+        ],
+        "footprint": [
+          [
+            -9.646699905395508,
+            -1.8196699619293213
+          ],
+          [
+            -9.647892951965332,
+            -1.810611367225647
+          ],
+          [
+            -9.651389122009277,
+            -1.8021700382232666
+          ],
+          [
+            -9.656950950622559,
+            -1.7949212789535522
+          ],
+          [
+            -9.664199829101562,
+            -1.7893590927124023
+          ],
+          [
+            -9.67264175415039,
+            -1.7858625650405884
+          ],
+          [
+            -9.681699752807617,
+            -1.7846699953079224
+          ],
+          [
+            -9.69075870513916,
+            -1.7858625650405884
+          ],
+          [
+            -9.699199676513672,
+            -1.7893590927124023
+          ],
+          [
+            -9.706448554992676,
+            -1.7949212789535522
+          ],
+          [
+            -9.712011337280273,
+            -1.8021700382232666
+          ],
+          [
+            -9.715507507324219,
+            -1.810611367225647
+          ],
+          [
+            -9.716699600219727,
+            -1.8196699619293213
+          ],
+          [
+            -9.715507507324219,
+            -1.8287286758422852
+          ],
+          [
+            -9.712011337280273,
+            -1.8371700048446655
+          ],
+          [
+            -9.706448554992676,
+            -1.8444187641143799
+          ],
+          [
+            -9.699199676513672,
+            -1.8499808311462402
+          ],
+          [
+            -9.69075870513916,
+            -1.8534773588180542
+          ],
+          [
+            -9.681699752807617,
+            -1.8546700477600098
+          ],
+          [
+            -9.67264175415039,
+            -1.8534773588180542
+          ],
+          [
+            -9.664199829101562,
+            -1.8499808311462402
+          ],
+          [
+            -9.656950950622559,
+            -1.8444187641143799
+          ],
+          [
+            -9.651389122009277,
+            -1.8371700048446655
+          ],
+          [
+            -9.647892951965332,
+            -1.8287286758422852
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oa484888df938",
+      "label": "wineglass",
+      "position": [
+        -9.6817,
+        -1.8196700006466644,
+        0.80526076610153
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.07000000000000028,
+        0.07000000047555166,
+        0.1306000004212029
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wine glass",
+        "proto_type": "Wineglass",
+        "source_key": "root/children[139]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          3.3967972583687852e-09,
+          -5.551115123125783e-16,
+          7.681040715725884e-16,
+          0.9999999999999998
+        ],
+        "position": [
+          -9.6817,
+          -1.8196699999944792,
+          0.7395607660743556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "wine glass",
+        "酒杯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.52852,
+            -1.5854800008844407,
+            0.7399607658909282
+          ],
+          [
+            -9.45852,
+            -1.5154800004088884,
+            0.8705607663121319
+          ]
+        ],
+        "footprint": [
+          [
+            -9.45851993560791,
+            -1.5504800081253052
+          ],
+          [
+            -9.459712982177734,
+            -1.5414212942123413
+          ],
+          [
+            -9.46320915222168,
+            -1.532979965209961
+          ],
+          [
+            -9.468770980834961,
+            -1.5257312059402466
+          ],
+          [
+            -9.476019859313965,
+            -1.5201691389083862
+          ],
+          [
+            -9.484461784362793,
+            -1.5166726112365723
+          ],
+          [
+            -9.49351978302002,
+            -1.5154800415039062
+          ],
+          [
+            -9.502578735351562,
+            -1.5166726112365723
+          ],
+          [
+            -9.511019706726074,
+            -1.5201691389083862
+          ],
+          [
+            -9.518268585205078,
+            -1.5257312059402466
+          ],
+          [
+            -9.52383041381836,
+            -1.532979965209961
+          ],
+          [
+            -9.527327537536621,
+            -1.5414212942123413
+          ],
+          [
+            -9.528519630432129,
+            -1.5504800081253052
+          ],
+          [
+            -9.527327537536621,
+            -1.559538722038269
+          ],
+          [
+            -9.52383041381836,
+            -1.5679800510406494
+          ],
+          [
+            -9.518268585205078,
+            -1.5752286911010742
+          ],
+          [
+            -9.511019706726074,
+            -1.5807908773422241
+          ],
+          [
+            -9.502578735351562,
+            -1.584287405014038
+          ],
+          [
+            -9.49351978302002,
+            -1.585479974746704
+          ],
+          [
+            -9.484461784362793,
+            -1.584287405014038
+          ],
+          [
+            -9.476019859313965,
+            -1.5807908773422241
+          ],
+          [
+            -9.468770980834961,
+            -1.5752286911010742
+          ],
+          [
+            -9.46320915222168,
+            -1.5679800510406494
+          ],
+          [
+            -9.459712982177734,
+            -1.559538722038269
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o812be41c26d6",
+      "label": "wineglass",
+      "position": [
+        -9.49352,
+        -1.5504800006466646,
+        0.8052607661015301
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.07000000000000028,
+        0.07000000047555233,
+        0.13060000042120368
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wine glass(7)",
+        "proto_type": "Wineglass",
+        "source_key": "root/children[140]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          3.396803605003427e-09,
+          -1.5543122344752192e-15,
+          1.064912021311534e-15,
+          1.0
+        ],
+        "position": [
+          -9.49352,
+          -1.5504799999944783,
+          0.7395607660743556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "wine glass",
+        "酒杯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.9167,
+            -1.4546700008844409,
+            0.7399607658909285
+          ],
+          [
+            -9.8467,
+            -1.3846700004088892,
+            0.8705607663121315
+          ]
+        ],
+        "footprint": [
+          [
+            -9.846699714660645,
+            -1.4196699857711792
+          ],
+          [
+            -9.847892761230469,
+            -1.4106113910675049
+          ],
+          [
+            -9.851388931274414,
+            -1.402169942855835
+          ],
+          [
+            -9.856951713562012,
+            -1.3949213027954102
+          ],
+          [
+            -9.8641996383667,
+            -1.3893591165542603
+          ],
+          [
+            -9.872641563415527,
+            -1.3858625888824463
+          ],
+          [
+            -9.881699562072754,
+            -1.3846700191497803
+          ],
+          [
+            -9.890758514404297,
+            -1.3858625888824463
+          ],
+          [
+            -9.899200439453125,
+            -1.3893591165542603
+          ],
+          [
+            -9.906448364257812,
+            -1.3949213027954102
+          ],
+          [
+            -9.91201114654541,
+            -1.402169942855835
+          ],
+          [
+            -9.915507316589355,
+            -1.4106113910675049
+          ],
+          [
+            -9.91670036315918,
+            -1.4196699857711792
+          ],
+          [
+            -9.915507316589355,
+            -1.428728699684143
+          ],
+          [
+            -9.91201114654541,
+            -1.4371700286865234
+          ],
+          [
+            -9.906448364257812,
+            -1.4444187879562378
+          ],
+          [
+            -9.899200439453125,
+            -1.4499808549880981
+          ],
+          [
+            -9.890758514404297,
+            -1.453477382659912
+          ],
+          [
+            -9.881699562072754,
+            -1.4546699523925781
+          ],
+          [
+            -9.872641563415527,
+            -1.453477382659912
+          ],
+          [
+            -9.8641996383667,
+            -1.4499808549880981
+          ],
+          [
+            -9.856951713562012,
+            -1.4444187879562378
+          ],
+          [
+            -9.851388931274414,
+            -1.4371700286865234
+          ],
+          [
+            -9.847892761230469,
+            -1.428728699684143
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "oda6b7ce7f045",
+      "label": "wineglass",
+      "position": [
+        -9.8817,
+        -1.419670000646665,
+        0.8052607661015301
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.07000000000000028,
+        0.07000000047555166,
+        0.130600000421203
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "wine glass(5)",
+        "proto_type": "Wineglass",
+        "source_key": "root/children[146]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          3.3967984873238215e-09,
+          4.440892098500626e-16,
+          3.362225331276838e-16,
+          1.0
+        ],
+        "position": [
+          -9.8817,
+          -1.4196699999944797,
+          0.7395607660743556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "水壶"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.850387133148816,
+            -1.7112189293052047,
+            0.7398014032991405
+          ],
+          [
+            -9.689252595245474,
+            -1.5500826006819466,
+            0.9150109581268246
+          ]
+        ],
+        "footprint": [
+          [
+            -9.689252853393555,
+            -1.6160826683044434
+          ],
+          [
+            -9.69150161743164,
+            -1.5990005731582642
+          ],
+          [
+            -9.698095321655273,
+            -1.583082675933838
+          ],
+          [
+            -9.70858383178711,
+            -1.5694135427474976
+          ],
+          [
+            -9.72225284576416,
+            -1.558924913406372
+          ],
+          [
+            -9.738170623779297,
+            -1.552331566810608
+          ],
+          [
+            -9.755252838134766,
+            -1.5500825643539429
+          ],
+          [
+            -9.772335052490234,
+            -1.5523314476013184
+          ],
+          [
+            -9.788252830505371,
+            -1.558924913406372
+          ],
+          [
+            -9.801921844482422,
+            -1.5694135427474976
+          ],
+          [
+            -9.802064895629883,
+            -1.5695585012435913
+          ],
+          [
+            -9.812553405761719,
+            -1.583227515220642
+          ],
+          [
+            -9.819147109985352,
+            -1.5991454124450684
+          ],
+          [
+            -9.850213050842285,
+            -1.7000223398208618
+          ],
+          [
+            -9.850387573242188,
+            -1.7022188901901245
+          ],
+          [
+            -9.84997844696045,
+            -1.7044464349746704
+          ],
+          [
+            -9.849015235900879,
+            -1.7065529823303223
+          ],
+          [
+            -9.847563743591309,
+            -1.7083951234817505
+          ],
+          [
+            -9.845721244812012,
+            -1.7098472118377686
+          ],
+          [
+            -9.84361457824707,
+            -1.7108104228973389
+          ],
+          [
+            -9.841386795043945,
+            -1.7112189531326294
+          ],
+          [
+            -9.839190483093262,
+            -1.7110450267791748
+          ],
+          [
+            -9.738313674926758,
+            -1.679978609085083
+          ],
+          [
+            -9.722395896911621,
+            -1.6733852624893188
+          ],
+          [
+            -9.70872688293457,
+            -1.6628966331481934
+          ],
+          [
+            -9.70858383178711,
+            -1.66275155544281
+          ],
+          [
+            -9.698095321655273,
+            -1.6490825414657593
+          ],
+          [
+            -9.69150161743164,
+            -1.633164644241333
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o59516f2e858d",
+      "label": "carafe",
+      "position": [
+        -9.769819864197146,
+        -1.6306507649935758,
+        0.8274061807129826
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.16113453790334198,
+        0.1611363286232581,
+        0.1752095548276842
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "carafe(1)",
+        "proto_type": "Carafe",
+        "source_key": "root/children[147]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.00034142966403189384,
+          -0.0008088371412833251,
+          0.3826831820956607,
+          0.9238792190267091
+        ],
+        "position": [
+          -9.780707122651886,
+          -1.6415370981422361,
+          0.7388540804737261
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "椅子"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -10.000642886057236,
+            -2.282313995567661,
+            -0.004489055724774941
+          ],
+          [
+            -9.500594246131776,
+            -1.747856246131775,
+            0.9969969797586709
+          ]
+        ],
+        "footprint": [
+          [
+            -9.500594139099121,
+            -1.7479017972946167
+          ],
+          [
+            -9.56059455871582,
+            -1.7478963136672974
+          ],
+          [
+            -10.000594139099121,
+            -1.7478562593460083
+          ],
+          [
+            -10.00059986114502,
+            -1.8078562021255493
+          ],
+          [
+            -10.000639915466309,
+            -2.2472970485687256
+          ],
+          [
+            -10.000642776489258,
+            -2.282268524169922
+          ],
+          [
+            -9.500642776489258,
+            -2.2823140621185303
+          ],
+          [
+            -9.50063705444336,
+            -2.222460985183716
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o9b5d0583f01b",
+      "label": "chair",
+      "position": [
+        -9.750618566094506,
+        -2.015085120849718,
+        0.49625396201694794
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.5000486399254598,
+        0.534457749435886,
+        1.0014860354834458
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "chair 1(7)",
+        "proto_type": "Chair",
+        "source_key": "root/children[156]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -0.0,
+          -2.220446049250313e-16,
+          0.7070746001606955,
+          0.7071389607478804
+        ],
+        "position": [
+          -9.750617,
+          -1.997879,
+          -0.004489055724774926
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "椅子"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -10.024799289990947,
+            -1.5126822549036976,
+            -0.004489055724775054
+          ],
+          [
+            -9.524798745096302,
+            -0.9782695032543386,
+            0.9969969797586709
+          ]
+        ],
+        "footprint": [
+          [
+            -9.524798393249512,
+            -1.4526817798614502
+          ],
+          [
+            -9.524799346923828,
+            -0.9782695174217224
+          ],
+          [
+            -10.024799346923828,
+            -0.9782699942588806
+          ],
+          [
+            -10.024799346923828,
+            -1.0730944871902466
+          ],
+          [
+            -10.024798393249512,
+            -1.5126821994781494
+          ],
+          [
+            -9.964798927307129,
+            -1.5126821994781494
+          ],
+          [
+            -9.584798812866211,
+            -1.5126818418502808
+          ],
+          [
+            -9.524798393249512,
+            -1.5126817226409912
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o3d94d41228c2",
+      "label": "chair",
+      "position": [
+        -9.774799017543625,
+        -1.2454758790790181,
+        0.4962539620169479
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.500000544894645,
+        0.534412751649359,
+        1.0014860354834458
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "chair 1(3)",
+        "proto_type": "Chair",
+        "source_key": "root/children[157]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -0.0,
+          2.220446049250313e-16,
+          -0.7071064206980056,
+          0.707107141674906
+        ],
+        "position": [
+          -9.774799,
+          -1.2626819999999999,
+          -0.004489055724775037
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "椅子"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -9.453754162324328,
+            -1.845180350742064,
+            -0.004489055724774884
+          ],
+          [
+            -8.919295595981398,
+            -1.3451308376756708,
+            0.996996979758671
+          ]
+        ],
+        "footprint": [
+          [
+            -8.919295310974121,
+            -1.3451803922653198
+          ],
+          [
+            -8.954266548156738,
+            -1.3451770544052124
+          ],
+          [
+            -9.453707695007324,
+            -1.3451308012008667
+          ],
+          [
+            -9.453713417053223,
+            -1.4051308631896973
+          ],
+          [
+            -9.453754425048828,
+            -1.8451308012008667
+          ],
+          [
+            -9.393754005432129,
+            -1.8451364040374756
+          ],
+          [
+            -8.919342041015625,
+            -1.8451803922653198
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "od90ea848d19e",
+      "label": "chair",
+      "position": [
+        -9.186524879152863,
+        -1.5951555942088675,
+        0.49625396201694805
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.5344585663429307,
+        0.5000495130663933,
+        1.0014860354834458
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "chair 4(1)",
+        "proto_type": "Chair",
+        "source_key": "root/children[159]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          2.220446049250313e-16,
+          0.9999999989269142,
+          4.632679488017981e-05
+        ],
+        "position": [
+          -9.203731,
+          -1.595154,
+          -0.004489055724774871
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "桌子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.414093,
+            -3.258387,
+            0.020000000000000028
+          ],
+          [
+            -5.6140929999999996,
+            -2.0583869999999997,
+            0.55
+          ]
+        ],
+        "footprint": [
+          [
+            -5.614092826843262,
+            -2.058387041091919
+          ],
+          [
+            -6.414093017578125,
+            -2.058387041091919
+          ],
+          [
+            -6.414093017578125,
+            -3.2583870887756348
+          ],
+          [
+            -5.614092826843262,
+            -3.2583870887756348
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o47bc8d9d2f31",
+      "label": "table",
+      "position": [
+        -6.014093,
+        -2.658387,
+        0.28500000000000003
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.8000000000000007,
+        1.2000000000000002,
+        0.53
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "table(5)",
+        "proto_type": "Table",
+        "source_key": "root/children[168]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -6.014093,
+          -2.658387,
+          0.02
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "啤酒瓶"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.287749999999831,
+            -2.307679999999792,
+            0.5499215321415436
+          ],
+          [
+            -6.225750000000192,
+            -2.2456800000002084,
+            0.7804215321415647
+          ]
+        ],
+        "footprint": [
+          [
+            -6.256750106811523,
+            -2.245680093765259
+          ],
+          [
+            -6.264773368835449,
+            -2.2467362880706787
+          ],
+          [
+            -6.272250175476074,
+            -2.249833345413208
+          ],
+          [
+            -6.278670310974121,
+            -2.2547597885131836
+          ],
+          [
+            -6.283596992492676,
+            -2.2611801624298096
+          ],
+          [
+            -6.286693572998047,
+            -2.2686567306518555
+          ],
+          [
+            -6.287749767303467,
+            -2.2766802310943604
+          ],
+          [
+            -6.286693572998047,
+            -2.284703493118286
+          ],
+          [
+            -6.283596515655518,
+            -2.292180061340332
+          ],
+          [
+            -6.278670310974121,
+            -2.298600435256958
+          ],
+          [
+            -6.272249698638916,
+            -2.3035268783569336
+          ],
+          [
+            -6.264773368835449,
+            -2.306623697280884
+          ],
+          [
+            -6.256750106811523,
+            -2.3076798915863037
+          ],
+          [
+            -6.2487263679504395,
+            -2.306623697280884
+          ],
+          [
+            -6.241250038146973,
+            -2.3035266399383545
+          ],
+          [
+            -6.234829425811768,
+            -2.298600196838379
+          ],
+          [
+            -6.229903221130371,
+            -2.292179822921753
+          ],
+          [
+            -6.226806163787842,
+            -2.284703254699707
+          ],
+          [
+            -6.225749969482422,
+            -2.2766799926757812
+          ],
+          [
+            -6.226806163787842,
+            -2.2686564922332764
+          ],
+          [
+            -6.229903221130371,
+            -2.2611799240112305
+          ],
+          [
+            -6.234829902648926,
+            -2.2547595500946045
+          ],
+          [
+            -6.241250038146973,
+            -2.249833106994629
+          ],
+          [
+            -6.248726844787598,
+            -2.2467362880706787
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o3038b7e3a755",
+      "label": "beer bottle",
+      "position": [
+        -6.256750000000012,
+        -2.2766800000000003,
+        0.6651715321415541
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.06199999999963879,
+        0.06199999999958372,
+        0.23050000000002113
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "beer bottle",
+        "proto_type": "BeerBottle",
+        "source_key": "root/children[169]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          1.3601393756129938e-13,
+          1.461053500406706e-13,
+          0.7071080798594739,
+          0.7071054825112363
+        ],
+        "position": [
+          -6.25675000000004,
+          -2.276680000000001,
+          0.550421532141556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.318510900994873,
+            -2.58644089602211,
+            0.5499343983805026
+          ],
+          [
+            -6.254921123112528,
+            -2.5228481241546494,
+            0.6722014194336444
+          ]
+        ],
+        "footprint": [
+          [
+            -6.254920959472656,
+            -2.554598093032837
+          ],
+          [
+            -6.256002902984619,
+            -2.5463805198669434
+          ],
+          [
+            -6.259174823760986,
+            -2.5387232303619385
+          ],
+          [
+            -6.264220714569092,
+            -2.5321474075317383
+          ],
+          [
+            -6.270796298980713,
+            -2.527101755142212
+          ],
+          [
+            -6.278453826904297,
+            -2.523930072784424
+          ],
+          [
+            -6.286671161651611,
+            -2.522848129272461
+          ],
+          [
+            -6.294888496398926,
+            -2.523930072784424
+          ],
+          [
+            -6.30254602432251,
+            -2.527101755142212
+          ],
+          [
+            -6.309121608734131,
+            -2.5321474075317383
+          ],
+          [
+            -6.309211730957031,
+            -2.532240152359009
+          ],
+          [
+            -6.3142571449279785,
+            -2.538815975189209
+          ],
+          [
+            -6.317429065704346,
+            -2.546473503112793
+          ],
+          [
+            -6.318511009216309,
+            -2.5546908378601074
+          ],
+          [
+            -6.317429065704346,
+            -2.562908411026001
+          ],
+          [
+            -6.3142571449279785,
+            -2.570565938949585
+          ],
+          [
+            -6.309211730957031,
+            -2.577141523361206
+          ],
+          [
+            -6.302635669708252,
+            -2.5821871757507324
+          ],
+          [
+            -6.294978618621826,
+            -2.5853590965270996
+          ],
+          [
+            -6.2867608070373535,
+            -2.5864408016204834
+          ],
+          [
+            -6.278543472290039,
+            -2.5853590965270996
+          ],
+          [
+            -6.270885944366455,
+            -2.5821871757507324
+          ],
+          [
+            -6.264310359954834,
+            -2.577141523361206
+          ],
+          [
+            -6.264220714569092,
+            -2.5770487785339355
+          ],
+          [
+            -6.259174823760986,
+            -2.5704731941223145
+          ],
+          [
+            -6.256002902984619,
+            -2.5628156661987305
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o4748a508a764",
+      "label": "can",
+      "position": [
+        -6.2867160120537005,
+        -2.5546445100883797,
+        0.6110679089070735
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.06358977788234554,
+        0.06359277186746048,
+        0.1222670210531418
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "can",
+        "proto_type": "Can",
+        "source_key": "root/children[170]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -0.000379665283229923,
+          0.0003674101066027946,
+          -9.245566690994245e-08,
+          0.9999998604320289
+        ],
+        "position": [
+          -6.2867160120537005,
+          -2.5546445100883797,
+          0.6110679089070735
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "啤酒瓶"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -5.867419999999936,
+            -2.2282499999999703,
+            0.5499215321415453
+          ],
+          [
+            -5.805420000000065,
+            -2.16625000000005,
+            0.7804215321415636
+          ]
+        ],
+        "footprint": [
+          [
+            -5.866363525390625,
+            -2.205273389816284
+          ],
+          [
+            -5.863266944885254,
+            -2.21274995803833
+          ],
+          [
+            -5.858340263366699,
+            -2.219170331954956
+          ],
+          [
+            -5.851920127868652,
+            -2.2240967750549316
+          ],
+          [
+            -5.844443321228027,
+            -2.227193593978882
+          ],
+          [
+            -5.836420059204102,
+            -2.228250026702881
+          ],
+          [
+            -5.828396797180176,
+            -2.227193832397461
+          ],
+          [
+            -5.820919990539551,
+            -2.2240967750549316
+          ],
+          [
+            -5.814499855041504,
+            -2.219170331954956
+          ],
+          [
+            -5.809573173522949,
+            -2.21274995803833
+          ],
+          [
+            -5.80647611618042,
+            -2.205273389816284
+          ],
+          [
+            -5.805419921875,
+            -2.1972501277923584
+          ],
+          [
+            -5.80647611618042,
+            -2.1892266273498535
+          ],
+          [
+            -5.809573173522949,
+            -2.1817500591278076
+          ],
+          [
+            -5.814499855041504,
+            -2.1753296852111816
+          ],
+          [
+            -5.820919990539551,
+            -2.170403242111206
+          ],
+          [
+            -5.828396320343018,
+            -2.167306423187256
+          ],
+          [
+            -5.836420059204102,
+            -2.166249990463257
+          ],
+          [
+            -5.844443321228027,
+            -2.1673061847686768
+          ],
+          [
+            -5.851920127868652,
+            -2.170403242111206
+          ],
+          [
+            -5.858340263366699,
+            -2.1753296852111816
+          ],
+          [
+            -5.863266944885254,
+            -2.1817500591278076
+          ],
+          [
+            -5.866363525390625,
+            -2.1892266273498535
+          ],
+          [
+            -5.867420196533203,
+            -2.1972498893737793
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o4ab7b3ee8dbc",
+      "label": "beer bottle",
+      "position": [
+        -5.83642,
+        -2.19725000000001,
+        0.6651715321415544
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.06199999999987149,
+        0.06199999999992034,
+        0.23050000000001836
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "beer bottle(1)",
+        "proto_type": "BeerBottle",
+        "source_key": "root/children[171]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          -2.1452973880108018e-14,
+          -1.7186252421197423e-13,
+          -0.9914449946006566,
+          0.1305251802576957
+        ],
+        "position": [
+          -5.83642,
+          -2.1972500000000346,
+          0.550421532141556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "啤酒瓶"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.350639999999917,
+            -2.9188699999999366,
+            0.5499215321415377
+          ],
+          [
+            -6.288640000000077,
+            -2.8568700000000304,
+            0.780421532141569
+          ]
+        ],
+        "footprint": [
+          [
+            -6.289696216583252,
+            -2.8798465728759766
+          ],
+          [
+            -6.292793273925781,
+            -2.8723700046539307
+          ],
+          [
+            -6.297719478607178,
+            -2.8659496307373047
+          ],
+          [
+            -6.304140090942383,
+            -2.861023187637329
+          ],
+          [
+            -6.31161642074585,
+            -2.857926368713379
+          ],
+          [
+            -6.319640159606934,
+            -2.85686993598938
+          ],
+          [
+            -6.327663421630859,
+            -2.857926368713379
+          ],
+          [
+            -6.335139751434326,
+            -2.861023187637329
+          ],
+          [
+            -6.341560363769531,
+            -2.8659496307373047
+          ],
+          [
+            -6.346486568450928,
+            -2.8723700046539307
+          ],
+          [
+            -6.349583625793457,
+            -2.8798465728759766
+          ],
+          [
+            -6.350639820098877,
+            -2.8878698348999023
+          ],
+          [
+            -6.349583625793457,
+            -2.8958933353424072
+          ],
+          [
+            -6.346487045288086,
+            -2.903369903564453
+          ],
+          [
+            -6.341560363769531,
+            -2.909790277481079
+          ],
+          [
+            -6.335140228271484,
+            -2.9147167205810547
+          ],
+          [
+            -6.327663421630859,
+            -2.917813777923584
+          ],
+          [
+            -6.319640159606934,
+            -2.918869972229004
+          ],
+          [
+            -6.311616897583008,
+            -2.917813777923584
+          ],
+          [
+            -6.304140090942383,
+            -2.9147167205810547
+          ],
+          [
+            -6.297719955444336,
+            -2.909790277481079
+          ],
+          [
+            -6.292793273925781,
+            -2.9033701419830322
+          ],
+          [
+            -6.289696216583252,
+            -2.8958935737609863
+          ],
+          [
+            -6.288640022277832,
+            -2.8878700733184814
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o6d6af02ff19d",
+      "label": "beer bottle",
+      "position": [
+        -6.319639999999997,
+        -2.8878699999999835,
+        0.6651715321415533
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.06199999999983952,
+        0.06199999999990613,
+        0.23050000000003124
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "beer bottle(2)",
+        "proto_type": "BeerBottle",
+        "source_key": "root/children[172]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          2.810248578373668e-13,
+          -9.314771176605063e-14,
+          0.13052500853436022,
+          0.9914450172082693
+        ],
+        "position": [
+          -6.319639999999989,
+          -2.887869999999942,
+          0.550421532141556
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "single armchair",
+        "单人扶手椅"
+      ],
+      "attribute_sources": {
+        "color": {
+          "evidence_ids": [
+            "e0198"
+          ],
+          "method": "assistant_visual_inspection"
+        }
+      },
+      "attributes": {
+        "color": "black",
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [
+        "e0198"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.138658888837131,
+            -4.958477022530553,
+            0.0
+          ],
+          [
+            -5.853235111162869,
+            -3.749830977469446,
+            0.8140230171099353
+          ]
+        ],
+        "footprint": [
+          [
+            -5.853235244750977,
+            -3.980762243270874
+          ],
+          [
+            -6.733178615570068,
+            -3.791818380355835
+          ],
+          [
+            -6.9287214279174805,
+            -3.749830961227417
+          ],
+          [
+            -7.1386590003967285,
+            -4.727545738220215
+          ],
+          [
+            -6.258715629577637,
+            -4.916489601135254
+          ],
+          [
+            -6.063172817230225,
+            -4.958477020263672
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o24d4690a780c",
+      "label": "armchair",
+      "position": [
+        -6.495947,
+        -4.354153999999999,
+        0.40701150855496765
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.2854237776742625,
+        1.2086460450611067,
+        0.8140230171099353
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "armchair(4)",
+        "proto_type": "Armchair",
+        "source_key": "root/children[174]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.6285151210573416,
+          0.7777973660294017
+        ],
+        "position": [
+          -6.495947,
+          -4.354153999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "couch",
+        "多人长沙发"
+      ],
+      "attribute_sources": {
+        "color": {
+          "evidence_ids": [
+            "e0199"
+          ],
+          "method": "assistant_visual_inspection"
+        }
+      },
+      "attributes": {
+        "color": "black",
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [
+        "e0199"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.8207345098071865,
+            -1.1887069176535194,
+            0.0
+          ],
+          [
+            -5.0207334901928125,
+            -0.18870508234648042,
+            0.8140230171099353
+          ]
+        ],
+        "footprint": [
+          [
+            -5.02073335647583,
+            -1.1887050867080688
+          ],
+          [
+            -5.0207343101501465,
+            -0.18870508670806885
+          ],
+          [
+            -5.220734596252441,
+            -0.18870528042316437
+          ],
+          [
+            -6.620734691619873,
+            -0.18870671093463898
+          ],
+          [
+            -6.82073450088501,
+            -0.1887069195508957
+          ],
+          [
+            -6.820733547210693,
+            -1.188706874847412
+          ],
+          [
+            -6.620733261108398,
+            -1.1887067556381226
+          ],
+          [
+            -5.220733642578125,
+            -1.188705325126648
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o5c07c79a01d1",
+      "label": "sofa",
+      "position": [
+        -5.9207339999999995,
+        -0.6887059999999999,
+        0.40701150855496765
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.800001019614374,
+        1.000001835307039,
+        0.8140230171099353
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "sofa",
+        "proto_type": "Sofa",
+        "source_key": "root/children[176]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -5.9207339999999995,
+          -0.6887059999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "couch",
+        "多人长沙发"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.13333333333333333,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "evidence_ids": [
+        "e0200"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.808742,
+            -3.4135079999999998,
+            0.0
+          ],
+          [
+            -6.808742,
+            -1.613508,
+            0.8140230171099353
+          ]
+        ],
+        "footprint": [
+          [
+            -6.808742046356201,
+            -1.6135079860687256
+          ],
+          [
+            -7.808742046356201,
+            -1.6135079860687256
+          ],
+          [
+            -7.808742046356201,
+            -3.4135079383850098
+          ],
+          [
+            -6.808742046356201,
+            -3.4135079383850098
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o56579b519b83",
+      "label": "sofa",
+      "position": [
+        -7.308742,
+        -2.513508,
+        0.40701150855496765
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.0,
+        1.7999999999999998,
+        0.8140230171099353
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "sofa 2",
+        "proto_type": "Sofa",
+        "source_key": "root/children[177]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -7.308742,
+          -2.513508,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "地毯"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.13725490196078433,
+          0.13725490196078433,
+          0.13725490196078433
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "pending_visual_review",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.603489223537957,
+            -3.7579508156916246,
+            -0.015
+          ],
+          [
+            -5.003486776462043,
+            -1.3579491843083753,
+            0.005000000000000001
+          ]
+        ],
+        "footprint": [
+          [
+            -5.003486633300781,
+            -3.757949113845825
+          ],
+          [
+            -5.003489017486572,
+            -1.357949137687683
+          ],
+          [
+            -6.603489398956299,
+            -1.3579508066177368
+          ],
+          [
+            -6.603487014770508,
+            -3.757950782775879
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o3f2617a97c16",
+      "label": "carpet",
+      "position": [
+        -5.803488,
+        -2.55795,
+        -0.004999999999999999
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        1.600002447075914,
+        2.4000016313832493,
+        0.02
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "carpet",
+        "proto_type": "Carpet",
+        "source_key": "root/children[179]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -5.803488,
+          -2.55795,
+          -0.015
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [
+        "e0203"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -7.239851,
+            -0.654029,
+            0.0
+          ],
+          [
+            -6.899851,
+            -0.314029,
+            0.9500000000000001
+          ]
+        ],
+        "footprint": [
+          [
+            -6.899850845336914,
+            -0.48402899503707886
+          ],
+          [
+            -6.905643463134766,
+            -0.4400297701358795
+          ],
+          [
+            -6.922626495361328,
+            -0.3990289866924286
+          ],
+          [
+            -6.949642658233643,
+            -0.3638208508491516
+          ],
+          [
+            -6.984850883483887,
+            -0.33680468797683716
+          ],
+          [
+            -7.025851726531982,
+            -0.3198215961456299
+          ],
+          [
+            -7.069850921630859,
+            -0.3140290081501007
+          ],
+          [
+            -7.113850116729736,
+            -0.3198215961456299
+          ],
+          [
+            -7.154850959777832,
+            -0.33680468797683716
+          ],
+          [
+            -7.190059185028076,
+            -0.3638208508491516
+          ],
+          [
+            -7.217075347900391,
+            -0.3990289866924286
+          ],
+          [
+            -7.234058380126953,
+            -0.4400297701358795
+          ],
+          [
+            -7.239850997924805,
+            -0.48402899503707886
+          ],
+          [
+            -7.234058380126953,
+            -0.5280282497406006
+          ],
+          [
+            -7.217075347900391,
+            -0.5690289735794067
+          ],
+          [
+            -7.190059185028076,
+            -0.6042371392250061
+          ],
+          [
+            -7.154850959777832,
+            -0.6312533020973206
+          ],
+          [
+            -7.113850116729736,
+            -0.6482363939285278
+          ],
+          [
+            -7.069850921630859,
+            -0.6540290117263794
+          ],
+          [
+            -7.025851726531982,
+            -0.6482363939285278
+          ],
+          [
+            -6.984850883483887,
+            -0.6312533020973206
+          ],
+          [
+            -6.949642658233643,
+            -0.6042371392250061
+          ],
+          [
+            -6.922626495361328,
+            -0.5690289735794067
+          ],
+          [
+            -6.905643463134766,
+            -0.5280282497406006
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o4730b3cc65e5",
+      "label": "bunch of sun flowers",
+      "position": [
+        -7.069851,
+        -0.484029,
+        0.47500000000000003
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.33999999999999986,
+        0.33999999999999997,
+        0.9500000000000001
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "bunch of sunflowers",
+        "proto_type": "BunchOfSunFlowers",
+        "source_key": "root/children[180]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -7.069851,
+          -0.484029,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "柜子"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0023"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -4.473265326793489,
+            -1.1770999999982394,
+            0.0
+          ],
+          [
+            -4.073262673205103,
+            -0.1770989385658429,
+            2.32
+          ]
+        ],
+        "footprint": [
+          [
+            -4.073262691497803,
+            -0.17710000276565552
+          ],
+          [
+            -4.093262672424316,
+            -0.17709994316101074
+          ],
+          [
+            -4.473262786865234,
+            -0.17709894478321075
+          ],
+          [
+            -4.473265171051025,
+            -1.1570988893508911
+          ],
+          [
+            -4.473265171051025,
+            -1.1770989894866943
+          ],
+          [
+            -4.093265533447266,
+            -1.1770999431610107
+          ],
+          [
+            -4.073265552520752,
+            -1.1770999431610107
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "odee40adb4c6f",
+      "label": "cabinet",
+      "position": [
+        -4.273263999999296,
+        -0.6770994692820411,
+        1.16
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.4000026535883858,
+        1.0000010614323966,
+        2.32
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cabinet 4",
+        "proto_type": "Cabinet",
+        "source_key": "root/children[181]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.9999999999991198,
+          1.3267948966775328e-06
+        ],
+        "position": [
+          -4.073264,
+          -0.6770999999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "TV",
+        "电视",
+        "电视机"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [
+        "e0000"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -4.092871326794721,
+            -2.954710132677729,
+            1.2595999999999998
+          ],
+          [
+            -3.992868673205279,
+            -1.9547098673222707,
+            1.8596
+          ]
+        ],
+        "footprint": [
+          [
+            -3.992868661880493,
+            -1.9547101259231567
+          ],
+          [
+            -4.092868804931641,
+            -1.9547098875045776
+          ],
+          [
+            -4.092871189117432,
+            -2.954709768295288
+          ],
+          [
+            -3.9928712844848633,
+            -2.9547102451324463
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o630e6520823c",
+      "label": "television",
+      "position": [
+        -4.04287,
+        -2.45471,
+        1.5595999999999999
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.1000026535894416,
+        1.0000002653554585,
+        0.6000000000000001
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "television",
+        "proto_type": "Television",
+        "source_key": "root/children[188]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.9999999999991198,
+          1.3267948966775328e-06
+        ],
+        "position": [
+          -4.04287,
+          -2.45471,
+          1.5595999999999999
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "时钟"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -6.330000047889031,
+            -0.16607571835881,
+            1.5549999999033677
+          ],
+          [
+            -5.9999999521109695,
+            -0.14407428164119,
+            1.8850000000966323
+          ]
+        ],
+        "footprint": [
+          [
+            -6.0,
+            -0.14407427608966827
+          ],
+          [
+            -6.048327445983887,
+            -0.144074484705925
+          ],
+          [
+            -6.164999961853027,
+            -0.14407499134540558
+          ],
+          [
+            -6.307894229888916,
+            -0.14407561719417572
+          ],
+          [
+            -6.32437801361084,
+            -0.1440756916999817
+          ],
+          [
+            -6.329999923706055,
+            -0.14407572150230408
+          ],
+          [
+            -6.329999923706055,
+            -0.1660757213830948
+          ],
+          [
+            -6.281672477722168,
+            -0.16607551276683807
+          ],
+          [
+            -6.082499980926514,
+            -0.16607464849948883
+          ],
+          [
+            -6.048327445983887,
+            -0.1660744994878769
+          ],
+          [
+            -6.005622386932373,
+            -0.16607430577278137
+          ],
+          [
+            -6.0,
+            -0.16607427597045898
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o9bf54ae74dc5",
+      "label": "clock",
+      "position": [
+        -6.165,
+        -0.155075,
+        1.72
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "nearest_wall_region",
+        "review_required": true
+      },
+      "room_id": "r0",
+      "schema_version": 2,
+      "size": [
+        0.3300000957780611,
+        0.022001436717620004,
+        0.3300000001932646
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "clock",
+        "proto_type": "Clock",
+        "source_key": "root/children[190]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.7071064206980054,
+          0.7071071416749056
+        ],
+        "position": [
+          -6.165,
+          -0.155075,
+          1.72
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    }
+  ],
+  "polygon": [
+    [
+      -10.020000457763672,
+      -6.429999828338623
+    ],
+    [
+      -3.7200000286102295,
+      -6.429999828338623
+    ],
+    [
+      -3.7200000286102295,
+      -0.17000000178813934
+    ],
+    [
+      -10.020000457763672,
+      -0.17000000178813934
+    ]
+  ],
+  "record_type": "room",
+  "region_basis": "declared_simulator_floor_region",
+  "room_id": "r0",
+  "schema_version": 2,
+  "source": "frozen_simulator_scene",
+  "timestamp": {
+    "simulation_seconds": 1425.44
+  }
+}

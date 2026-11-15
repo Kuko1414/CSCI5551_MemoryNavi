@@ -4,9 +4,20 @@ import math
 
 def freeze_budget(records):
     """Require the full 2-model x 3-policy x 4-task pilot before freezing."""
-    if len(records)!=24:raise ValueError('pilot_requires_24_records')
+    return _freeze(records,2)
+
+
+def freeze_single_model_budget(records):
+    """A separately labeled 12-record phase-two budget; does not replace the 24-run study."""
+    normalized=[{**r,'status':'stopped' if r['status']=='completed' else r['status']} for r in records]
+    return {**_freeze(normalized,1),'scope':'single_model_phase2'}
+
+
+def _freeze(records,model_count):
+    count=model_count*3*4
+    if len(records)!=count:raise ValueError(f'pilot_requires_{count}_records')
     keys={(r['model'],r['policy'],r['task']) for r in records}
-    if len(keys)!=24 or len({r['model'] for r in records})!=2 or len({r['task'] for r in records})!=4:raise ValueError('pilot_matrix_incomplete')
+    if len(keys)!=count or len({r['model'] for r in records})!=model_count or len({r['task'] for r in records})!=4:raise ValueError('pilot_matrix_incomplete')
     models={r['model'] for r in records};tasks={r['task'] for r in records}
     expected={(m,p,t) for m in models for p in ['task_only','complete','selective'] for t in tasks}
     if keys!=expected:raise ValueError('pilot_matrix_incomplete')
@@ -15,5 +26,5 @@ def freeze_budget(records):
     pos=.9*(len(values)-1);lo=math.floor(pos);hi=math.ceil(pos)
     p90=values[lo]+(values[hi]-values[lo])*(pos-lo)
     return {'budget_seconds':min(360,max(120,30*math.ceil(1.25*p90/30))),
-            'pool_size':24,'percentile':'linear pooled P90; failures included',
+            'pool_size':count,'percentile':'linear pooled P90; failures included',
             'p90_seconds':p90,'pilot_failed_count':sum(r['status']!='stopped' for r in records)}

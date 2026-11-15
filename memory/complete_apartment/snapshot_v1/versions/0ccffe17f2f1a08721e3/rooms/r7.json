@@ -1,0 +1,1138 @@
+{
+  "aliases": [
+    "东侧卧室",
+    "卧室2"
+  ],
+  "bounds": [
+    -3.460008382797241,
+    -13.20025634765625,
+    0.14000847935676575,
+    -8.581743240356445
+  ],
+  "evidence_ids": [
+    "e0085",
+    "e0087",
+    "e0088",
+    "e0091",
+    "e0130",
+    "e0144",
+    "e0197",
+    "s0011",
+    "s0015"
+  ],
+  "evidence_status": "verified",
+  "label": "east bedroom",
+  "objects": [
+    {
+      "aliases": [
+        "柜子"
+      ],
+      "attribute_sources": {
+        "color": {
+          "evidence_ids": [
+            "s0011"
+          ],
+          "method": "assistant_visual_inspection"
+        }
+      },
+      "attributes": {
+        "color": "white"
+      },
+      "evidence_ids": [
+        "s0011"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -0.6865008571076527,
+            -9.519999999998591,
+            0.0
+          ],
+          [
+            -0.16999893856408263,
+            -8.719998673206511,
+            1.5
+          ]
+        ],
+        "footprint": [
+          [
+            -0.16999894380569458,
+            -8.720000267028809
+          ],
+          [
+            -0.6699989438056946,
+            -8.719998359680176
+          ],
+          [
+            -0.6864998936653137,
+            -9.081998825073242
+          ],
+          [
+            -0.6865004301071167,
+            -9.272998809814453
+          ],
+          [
+            -0.6865006685256958,
+            -9.366998672485352
+          ],
+          [
+            -0.6865008473396301,
+            -9.442998886108398
+          ],
+          [
+            -0.6700010895729065,
+            -9.519998550415039
+          ],
+          [
+            -0.1700010597705841,
+            -9.520000457763672
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o864997e1ce0f",
+      "label": "cabinet",
+      "position": [
+        -0.4282498978358677,
+        -9.11999933660255,
+        0.75
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.5165019185435701,
+        0.8000013267920796,
+        1.5
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "cabinet",
+        "proto_type": "Cabinet",
+        "source_key": "root/children[39]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.9999999999991198,
+          1.3267948966775328e-06
+        ],
+        "position": [
+          -0.16999999999999998,
+          -9.12,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "床"
+      ],
+      "attribute_sources": {
+        "frame_color": {
+          "evidence_ids": [
+            "e0130"
+          ],
+          "method": "assistant_visual_inspection"
+        }
+      },
+      "attributes": {
+        "frame_color": "black"
+      },
+      "evidence_ids": [
+        "e0130"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -2.5320878935915068,
+            -12.921075214047315,
+            0.0050000000000000044
+          ],
+          [
+            -0.7820801064084932,
+            -10.801068785952685,
+            1.255
+          ]
+        ],
+        "footprint": [
+          [
+            -0.7820801138877869,
+            -12.9110689163208
+          ],
+          [
+            -0.782087504863739,
+            -10.901068687438965
+          ],
+          [
+            -0.7820878624916077,
+            -10.811068534851074
+          ],
+          [
+            -0.7820879220962524,
+            -10.801069259643555
+          ],
+          [
+            -2.532087802886963,
+            -10.801074981689453
+          ],
+          [
+            -2.532087802886963,
+            -10.811075210571289
+          ],
+          [
+            -2.532087564468384,
+            -10.90107536315918
+          ],
+          [
+            -2.5320801734924316,
+            -12.921074867248535
+          ],
+          [
+            -0.7820801138877869,
+            -12.921069145202637
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "ofbacb59a52a4",
+      "label": "bed",
+      "position": [
+        -1.657084,
+        -11.861072,
+        0.6299999999999999
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        1.7500077871830135,
+        2.12000642809463,
+        1.25
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "bed(1)",
+        "proto_type": "Bed",
+        "source_key": "root/children[40]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.7071080798594737,
+          0.7071054825112365
+        ],
+        "position": [
+          -1.657084,
+          -11.861072,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "窗户"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "s0015"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -0.3,
+            -11.37,
+            0.0
+          ],
+          [
+            0.3,
+            -10.37,
+            2.4
+          ]
+        ],
+        "footprint": [
+          [
+            0.30000001192092896,
+            -10.369999885559082
+          ],
+          [
+            -0.30000001192092896,
+            -10.369999885559082
+          ],
+          [
+            -0.30000001192092896,
+            -11.369999885559082
+          ],
+          [
+            0.30000001192092896,
+            -11.369999885559082
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o275df9105887",
+      "label": "window",
+      "position": [
+        0.0,
+        -10.87,
+        1.2
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.6,
+        1.0,
+        2.4
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "window 1(4)",
+        "proto_type": "Window",
+        "source_key": "root/children[61]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0.0,
+          -10.87,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "暖气片"
+      ],
+      "attributes": {},
+      "evidence_ids": [
+        "e0144"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -0.3846596319573708,
+            -11.201670371500406,
+            0.07
+          ],
+          [
+            -0.1446576417658708,
+            -10.451669734641495,
+            0.6499999999999999
+          ]
+        ],
+        "footprint": [
+          [
+            -0.14465764164924622,
+            -10.45167064666748
+          ],
+          [
+            -0.3846576511859894,
+            -10.451669692993164
+          ],
+          [
+            -0.38465961813926697,
+            -11.201669692993164
+          ],
+          [
+            -0.1446596384048462,
+            -11.20167064666748
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "od6b257e95f38",
+      "label": "radiator",
+      "position": [
+        -0.2646586368616208,
+        -10.82667005307095,
+        0.36
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.2400019901915,
+        0.7500006368589105,
+        0.5799999999999998
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "radiator(5)",
+        "proto_type": "Radiator",
+        "source_key": "root/children[66]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.9999999999991198,
+          1.3267948966775328e-06
+        ],
+        "position": [
+          -0.28465799999999997,
+          -10.58667,
+          0.36
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": null,
+        "footprint": null,
+        "status": "unavailable",
+        "unsupported_types": []
+      },
+      "id": "oad62ec3e952a",
+      "label": "ceiling light",
+      "position": [
+        -1.945004,
+        -10.56734,
+        2.4
+      ],
+      "position_reference": "model_origin_geometry_unavailable",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": null,
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "ceiling light 2(4)",
+        "proto_type": "CeilingLight",
+        "source_key": "root/children[114]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -1.945004,
+          -10.56734,
+          2.4
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "落地灯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -0.790395,
+            -12.604582999999998,
+            0.0
+          ],
+          [
+            -0.390395,
+            -12.204583,
+            1.724
+          ]
+        ],
+        "footprint": [
+          [
+            -0.39039498567581177,
+            -12.404582977294922
+          ],
+          [
+            -0.3972098231315613,
+            -12.352819442749023
+          ],
+          [
+            -0.41718992590904236,
+            -12.304582595825195
+          ],
+          [
+            -0.4489736557006836,
+            -12.263161659240723
+          ],
+          [
+            -0.4903950095176697,
+            -12.231377601623535
+          ],
+          [
+            -0.5386312007904053,
+            -12.211398124694824
+          ],
+          [
+            -0.5903949737548828,
+            -12.204583168029785
+          ],
+          [
+            -0.6421588063240051,
+            -12.211398124694824
+          ],
+          [
+            -0.6903949975967407,
+            -12.231377601623535
+          ],
+          [
+            -0.7318163514137268,
+            -12.263161659240723
+          ],
+          [
+            -0.7636000514030457,
+            -12.304582595825195
+          ],
+          [
+            -0.7835801839828491,
+            -12.352819442749023
+          ],
+          [
+            -0.7903950214385986,
+            -12.404582977294922
+          ],
+          [
+            -0.7835801839828491,
+            -12.45634651184082
+          ],
+          [
+            -0.7636000514030457,
+            -12.504583358764648
+          ],
+          [
+            -0.7318163514137268,
+            -12.546004295349121
+          ],
+          [
+            -0.6903949975967407,
+            -12.577788352966309
+          ],
+          [
+            -0.6421588063240051,
+            -12.59776782989502
+          ],
+          [
+            -0.5903949737548828,
+            -12.604582786560059
+          ],
+          [
+            -0.5386312007904053,
+            -12.59776782989502
+          ],
+          [
+            -0.4903950095176697,
+            -12.577788352966309
+          ],
+          [
+            -0.4489736557006836,
+            -12.546004295349121
+          ],
+          [
+            -0.41718992590904236,
+            -12.504583358764648
+          ],
+          [
+            -0.3972098231315613,
+            -12.45634651184082
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o3fad2bf94aa4",
+      "label": "floor light",
+      "position": [
+        -0.590395,
+        -12.404582999999999,
+        0.862
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.39999999999999997,
+        0.3999999999999986,
+        1.724
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "floor light(1)",
+        "proto_type": "FloorLight",
+        "source_key": "root/children[116]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -0.590395,
+          -12.404582999999999,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "落地灯"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -2.81375,
+            -12.8594,
+            0.4
+          ],
+          [
+            -2.65375,
+            -12.6994,
+            1.0896
+          ]
+        ],
+        "footprint": [
+          [
+            -2.653749942779541,
+            -12.779399871826172
+          ],
+          [
+            -2.6564760208129883,
+            -12.758694648742676
+          ],
+          [
+            -2.6644680500030518,
+            -12.739399909973145
+          ],
+          [
+            -2.6771814823150635,
+            -12.722831726074219
+          ],
+          [
+            -2.6937499046325684,
+            -12.710118293762207
+          ],
+          [
+            -2.7130444049835205,
+            -12.702125549316406
+          ],
+          [
+            -2.733750104904175,
+            -12.699399948120117
+          ],
+          [
+            -2.75445556640625,
+            -12.702125549316406
+          ],
+          [
+            -2.773750066757202,
+            -12.710118293762207
+          ],
+          [
+            -2.790318489074707,
+            -12.722831726074219
+          ],
+          [
+            -2.8030319213867188,
+            -12.739399909973145
+          ],
+          [
+            -2.8110239505767822,
+            -12.758694648742676
+          ],
+          [
+            -2.8137500286102295,
+            -12.779399871826172
+          ],
+          [
+            -2.8110239505767822,
+            -12.800105094909668
+          ],
+          [
+            -2.8030319213867188,
+            -12.8193998336792
+          ],
+          [
+            -2.790318489074707,
+            -12.835968971252441
+          ],
+          [
+            -2.773750066757202,
+            -12.848682403564453
+          ],
+          [
+            -2.75445556640625,
+            -12.856674194335938
+          ],
+          [
+            -2.733750104904175,
+            -12.859399795532227
+          ],
+          [
+            -2.7130444049835205,
+            -12.856674194335938
+          ],
+          [
+            -2.6937499046325684,
+            -12.848682403564453
+          ],
+          [
+            -2.6771814823150635,
+            -12.835968971252441
+          ],
+          [
+            -2.6644680500030518,
+            -12.8193998336792
+          ],
+          [
+            -2.6564760208129883,
+            -12.800105094909668
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o6cb21a0e1fb5",
+      "label": "floor light",
+      "position": [
+        -2.73375,
+        -12.7794,
+        0.7447999999999999
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.16000000000000014,
+        0.16000000000000014,
+        0.6895999999999999
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "floor light(4)",
+        "proto_type": "FloorLight",
+        "source_key": "root/children[118]/children[0]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -2.73375,
+          -12.7794,
+          0.4
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "桌子"
+      ],
+      "attributes": {},
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -2.8910899999999997,
+            -12.8954,
+            2.7755575615628914e-17
+          ],
+          [
+            -2.59109,
+            -12.5954,
+            0.4
+          ]
+        ],
+        "footprint": [
+          [
+            -2.591089963912964,
+            -12.595399856567383
+          ],
+          [
+            -2.891089916229248,
+            -12.595399856567383
+          ],
+          [
+            -2.891089916229248,
+            -12.895400047302246
+          ],
+          [
+            -2.591089963912964,
+            -12.895400047302246
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o9a02524247a9",
+      "label": "table",
+      "position": [
+        -2.74109,
+        -12.7454,
+        0.2
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.2999999999999998,
+        0.3000000000000007,
+        0.4
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "table(4)",
+        "proto_type": "Table",
+        "source_key": "root/children[150]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -2.74109,
+          -12.7454,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "书"
+      ],
+      "attributes": {
+        "color_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "evidence_ids": [],
+      "evidence_status": "no_collision_free_capture_candidate",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -2.8337501558266767,
+            -12.714367556332414,
+            0.39983553724679394
+          ],
+          [
+            -2.6337498744938492,
+            -12.564356873213962,
+            0.4199129948342765
+          ]
+        ],
+        "footprint": [
+          [
+            -2.6337499618530273,
+            -12.714356422424316
+          ],
+          [
+            -2.6337502002716064,
+            -12.564356803894043
+          ],
+          [
+            -2.8337502479553223,
+            -12.564356803894043
+          ],
+          [
+            -2.8337502479553223,
+            -12.564367294311523
+          ],
+          [
+            -2.833749771118164,
+            -12.714367866516113
+          ],
+          [
+            -2.6337499618530273,
+            -12.714366912841797
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o0766b515781f",
+      "label": "book",
+      "position": [
+        -2.733750015160263,
+        -12.639362214773188,
+        0.40987426604053523
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        0.20000028133282743,
+        0.15001068311845245,
+        0.020077457587482583
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "book",
+        "proto_type": "Book",
+        "source_key": "root/children[151]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.7071067576156903,
+          -0.00018191226193908783,
+          -0.7071067576157299,
+          0.00018323843365802394
+        ],
+        "position": [
+          -2.733750015160263,
+          -12.639362214773188,
+          0.40987426604053523
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    },
+    {
+      "aliases": [
+        "single armchair",
+        "单人扶手椅"
+      ],
+      "attributes": {
+        "color_rgb": [
+          0.827451,
+          0.843137,
+          0.811765
+        ]
+      },
+      "evidence_ids": [
+        "e0197"
+      ],
+      "evidence_status": "verified",
+      "frame_id": "map",
+      "geometry": {
+        "aabb": [
+          [
+            -3.1751448780730716,
+            -10.450593489772519,
+            0.0
+          ],
+          [
+            -1.9664951219269282,
+            -9.165166510227483,
+            0.8140230171099353
+          ]
+        ],
+        "footprint": [
+          [
+            -1.966495156288147,
+            -9.375107765197754
+          ],
+          [
+            -2.944209098815918,
+            -9.165166854858398
+          ],
+          [
+            -2.9861974716186523,
+            -9.360709190368652
+          ],
+          [
+            -3.1331565380096436,
+            -10.045108795166016
+          ],
+          [
+            -3.175144910812378,
+            -10.240652084350586
+          ],
+          [
+            -2.1974308490753174,
+            -10.450593948364258
+          ],
+          [
+            -2.008483409881592,
+            -9.570651054382324
+          ]
+        ],
+        "status": "available",
+        "unsupported_types": []
+      },
+      "id": "o09ab3ce5dba5",
+      "label": "armchair",
+      "position": [
+        -2.57082,
+        -9.80788,
+        0.40701150855496765
+      ],
+      "position_reference": "collision_aabb_center",
+      "record_type": "object",
+      "relations": [],
+      "room_assignment": {
+        "method": "center_in_polygon",
+        "review_required": false
+      },
+      "room_id": "r7",
+      "schema_version": 2,
+      "size": [
+        1.2086497561461433,
+        1.2854269795450364,
+        0.8140230171099353
+      ],
+      "source": {
+        "method": "simulator_declared_object",
+        "node_name": "armchair(1)",
+        "proto_type": "Armchair",
+        "source_key": "root/children[173]"
+      },
+      "source_pose": {
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          -0.10556061953528573,
+          0.9944128697896696
+        ],
+        "position": [
+          -2.57082,
+          -9.80788,
+          0.0
+        ]
+      },
+      "timestamp": {
+        "simulation_seconds": 1425.44
+      }
+    }
+  ],
+  "polygon": [
+    [
+      0.14000847935676575,
+      -13.20024299621582
+    ],
+    [
+      0.13999152183532715,
+      -8.581743240356445
+    ],
+    [
+      -3.460008382797241,
+      -8.581756591796875
+    ],
+    [
+      -3.459991455078125,
+      -13.20025634765625
+    ]
+  ],
+  "record_type": "room",
+  "region_basis": "declared_simulator_floor_region",
+  "room_id": "r7",
+  "schema_version": 2,
+  "source": "frozen_simulator_scene",
+  "timestamp": {
+    "simulation_seconds": 1425.44
+  }
+}
