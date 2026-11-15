@@ -8,12 +8,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from import_complete_apartment import floor_regions, BASE
+from import_official_apartment import floor_regions, BASE
 
 
 def test_official_scene_is_unchanged_after_world_configuration():
     original = (ROOT/'assets/worlds/upstream/complete_apartment.wbt').read_text()
-    runtime = (ROOT/'assets/worlds/complete_apartment.wbt').read_text()
+    runtime = (ROOT/'assets/worlds/complete_apartment_official.wbt').read_text()
     assert hashlib.sha256(original.encode()).hexdigest() == 'e1d2abd9a73e30bd718499a706781178b6e227efc17851abd88e4022b1d5578a'
     environment = runtime.split('# CSCI5551 robot attachment;')[0].rstrip()
     assert environment[environment.index('Viewpoint {'):] == original[original.index('Viewpoint {'):].replace('webots://', BASE).rstrip()

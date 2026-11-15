@@ -1,5 +1,11 @@
 # 当前闭环契约
 
+## 2026-11-14 main整合后的当前入口
+
+用户已要求整合队友34cedf3。当前main使用原生agent、sim_bridge／ros_client及native Nav2参数，入口为make robot-up后执行main.py；/set_motion_enabled由native bridge提供，速度链为Nav2→cmd_vel_nav→velocity_smoother→cmd_vel→bridge。代理工具通过run_ros_tool.py避免宿主同名Toolkit遮蔽ROS包。原始RGB-D和观察服务有效；下文第一阶段的压缩topic、RelativeGoal、robot/stop和APF不是此launch的活动接口。相关源码／测试仍保留，原整套栈见f7fc2de。活动研究world与官方原样附件分开保存，详见README与assets/sources.json。
+
+## 历史契约与第二阶段计划
+
 状态：开发实现；当前默认官方complete_apartment，参数尚未经过完整两模型pilot冻结。
 
 2026-11-14第二阶段新增约定见[研究计划](plans/PHASE2_RESEARCH_PLAN.md)：用户已确认单模型三策略、已测34cedf3执行链及12＋60次运行规模，MCP后置。研究入口计划扩展run_task/arun_task的policy／snapshot_id／run_id／limits，查询受策略约束，finish-stop绑定确认图像；这些接口目前尚未实现。新阶段采用明确的单模型预算profile和默认人工可见性盲审，不能把下文历史ROS task_server的24项预算／64像素规则当作本阶段已经验收的能力。底层topic和main原型保留原实现，研究world／执行器版本需独立绑定。

@@ -1,7 +1,9 @@
 """Start a static map and Nav2 against the isolated simulator truth TF."""
 import os
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -9,36 +11,18 @@ from launch_ros.actions import Node
 def setup(context):
     root=LaunchConfiguration('project_root').perform(context)
     layout=LaunchConfiguration('layout').perform(context)
-    config=os.path.join(root,'configs','nav2.yaml')
-    nodes = [
+    config=LaunchConfiguration('nav2_params').perform(context) or os.path.join(root,'configs','nav2.yaml')
+    navigation = os.path.join(root,'scripts','native_navigation.launch.py') if LaunchConfiguration('nav2_params').perform(context) else os.path.join(get_package_share_directory('nav2_bringup'),'launch','navigation_launch.py')
+    return [
         Node(package='nav2_map_server',executable='map_server',name='map_server',output='screen',
              parameters=[{'use_sim_time':True,'yaml_filename':os.path.join(root,'assets','maps',layout+'.yaml')}]),
         Node(package='nav2_lifecycle_manager',executable='lifecycle_manager',name='lifecycle_manager_map',
              parameters=[{'use_sim_time':True,'autostart':True,'node_names':['map_server']}]),
-    ]
-    servers = [
-        ('nav2_controller', 'controller_server', [('cmd_vel', 'cmd_vel_nav')]),
-        ('nav2_smoother', 'smoother_server', []),
-        ('nav2_planner', 'planner_server', []),
-        ('nav2_behaviors', 'behavior_server', [('cmd_vel', 'cmd_vel_nominal')]),
-        ('nav2_bt_navigator', 'bt_navigator', []),
-        ('nav2_waypoint_follower', 'waypoint_follower', []),
-        ('nav2_velocity_smoother', 'velocity_smoother',
-         [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_nominal')]),
-    ]
-    for package, name, remappings in servers:
-        nodes.append(Node(package=package, executable=name, name=name, output='screen',
-                          parameters=[config], remappings=remappings))
-    nodes.append(Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
-                      name='lifecycle_manager_navigation', output='screen',
-                      parameters=[{'use_sim_time': True, 'autostart': True,
-                                   'node_names': [name for _, name, _ in servers]}]))
-    for name in ('apf_controller', 'relative_motion_controller'):
-        nodes.append(Node(package='room_memory', executable=name, name=name, output='screen',
-                          parameters=[os.path.join(root, 'configs', 'robot_runtime.yaml')]))
-    return nodes
+        IncludeLaunchDescription(PythonLaunchDescriptionSource(navigation),
+             launch_arguments={'use_sim_time':'True','autostart':'True','params_file':config,'use_composition':'False'}.items())]
 
 
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('project_root',default_value='/project'),
-                              DeclareLaunchArgument('layout',default_value='complete_apartment'),OpaqueFunction(function=setup)])
+                              DeclareLaunchArgument('layout',default_value='layout_a'),
+                              DeclareLaunchArgument('nav2_params',default_value=''),OpaqueFunction(function=setup)])

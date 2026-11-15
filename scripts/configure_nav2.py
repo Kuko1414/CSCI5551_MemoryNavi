@@ -9,7 +9,11 @@ source=Path('/opt/ros/humble/share/nav2_bringup/params/nav2_params.yaml')
 cfg=yaml.safe_load(source.read_text())
 cfg.pop('amcl',None)
 for name in ['local_costmap','global_costmap']:
-    p=cfg[name][name]['ros__parameters'];p.update(robot_base_frame='base_link',robot_radius=.24,resolution=.05)
+    # Body: 0.32 x 0.18 m; wheel extrema: +/- (0.1166 + 0.06, 0.108057 + 0.035/2).
+    p=cfg[name][name]['ros__parameters'];p.update(robot_base_frame='base_link',
+        footprint='[[-0.1766, -0.125557], [0.1766, -0.125557], [0.1766, 0.125557], [-0.1766, 0.125557]]',
+        footprint_padding=.01,resolution=.05)
+    p.pop('robot_radius',None)
     p['plugins']=['static_layer','obstacle_layer','inflation_layer']
     p['static_layer']={'plugin':'nav2_costmap_2d::StaticLayer','map_subscribe_transient_local':True}
     p['obstacle_layer']={'plugin':'nav2_costmap_2d::ObstacleLayer','enabled':True,'observation_sources':'scan',

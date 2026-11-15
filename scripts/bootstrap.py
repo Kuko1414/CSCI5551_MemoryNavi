@@ -33,15 +33,19 @@ def main():
         if image_id!=info['Image']:raise SystemExit('Image changed; use bootstrap.py --recreate to replace this project container.')
         run(['docker','start',NAME])
     entry=['docker','exec',NAME,'/usr/local/bin/room-memory-entrypoint']
-    run([sys.executable,str(ROOT/'scripts/import_complete_apartment.py')])
-    run(entry+['python3','/project/scripts/configure_nav2.py'])
+    # The checked-in research world/map and base Nav2 config are a tested set.
+    # Rebuilding ROS must not silently regenerate a different scene or config.
+    required=['assets/worlds/complete_apartment.wbt','assets/maps/complete_apartment.yaml',
+              'assets/maps/complete_apartment.pgm','assets/scenes/complete_apartment.json','configs/nav2.yaml']
+    missing=[p for p in required if not (ROOT/p).exists()]
+    if missing:raise SystemExit('Restore the checked-in research assets before bootstrap: '+', '.join(missing))
     run(entry+['bash','-c','cd /project/ros2_ws && colcon build --symlink-install'])
     inventory={'image':subprocess.check_output(['docker','inspect',NAME,'--format','{{.Image}}'],text=True).strip(),
                'base_image':subprocess.check_output(['docker','image','inspect','memorynavi:humble-uv-20260812','--format','{{.Id}}'],text=True).strip(),
                'architecture':subprocess.check_output(['uname','-m'],text=True).strip(),
                'ros_packages':subprocess.check_output(entry+['dpkg-query','-W','ros-humble-navigation2','ros-humble-nav2-bringup','ros-humble-webots-ros2-driver'],text=True)}
     (ROOT/'configs/environment_inventory.json').write_text(json.dumps(inventory,indent=2)+'\n')
-    print('Bootstrap complete. Run: make robot-up (official complete_apartment)')
+    print('Bootstrap complete. Run: make robot-up (tested apartment research runtime)')
 
 
 if __name__=='__main__':main()

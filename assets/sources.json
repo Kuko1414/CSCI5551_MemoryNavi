@@ -25,11 +25,18 @@
     "revision": "R2025a",
     "sha256": "e1d2abd9a73e30bd718499a706781178b6e227efc17851abd88e4022b1d5578a",
     "retained_original": "assets/worlds/upstream/complete_apartment.wbt",
-    "runtime_world": "assets/worlds/complete_apartment.wbt",
+    "runtime_world": "assets/worlds/complete_apartment_official.wbt",
     "modifications": [
       "resolve webots:// URLs to pinned R2025a resources",
       "add current room_robot and wheel contact properties/random seed"
     ],
     "environment_geometry": "unchanged, including original doors and furniture"
+  },
+  "agent_apartment": {
+    "source_commit": "34cedf3bf639ec957c8ea914c80c2af0b8293db0",
+    "runtime_world": "assets/worlds/complete_apartment.wbt",
+    "world_sha256": "9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870",
+    "description": "Tested native agent apartment; doors opened, roof removed, 32 ms physics and the teammate's exported map. Official upstream source is preserved separately.",
+    "upstream_source_metadata": {}
   }
 }

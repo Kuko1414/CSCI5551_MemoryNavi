@@ -22,6 +22,7 @@
 
 ## 工作方式
 
+- 2026-11-14用户明确要求把已测队友代码合入main并推送。当前main以34cedf3的agent／native sim_bridge、ros_client、Nav2和研究公寓为活动入口；保留原APF／压缩传感器源码、测试和官方原样附件，但不把它们说成当前native launch已启用。Spark LAN网关、32图配置和systemd沿用main设置。后续功能分支从整合后的main派生，第二阶段仍未实施。
 - 根目录 README.md 统一使用英文；用户于2026-11-09明确要求。其他中文工作记录不因本条自动翻译。
 - 用户后续明确指示优先于项目文档；发现冲突时更新核心说明和进度，保留变更依据。不要将工程草案中的默认值写成用户已经确认的结论。
 - 先完成最小导航闭环，再增加记忆策略和实验功能；不复制 MemoryNavi 的完整历史框架。
@@ -50,7 +51,7 @@ Phase 0 配置见 [审查准备](docs/reviews/2026-11-06-engineering/PHASE0_REVI
 
 ## 已运行原型
 
-2026-11-08 用户最新要求使用官方 `complete_apartment`，保留完整环境几何；默认入口改为官方公寓。简化布局仅作历史回归，旧成绩不能迁作官方地图成绩。切换状态以 PROGRESS 为准。
+当前默认入口为已测的complete_apartment研究版本，门打开、屋顶移除，版本见assets/sources.json。2026-11-08保留的官方原文件在assets/worlds/upstream，原main附件另存complete_apartment_official.wbt；简化布局仅作历史回归。当前main整合状态和已知限制以PROGRESS为准。
 
 构建：`python3 scripts/bootstrap.py`；默认启动官方公寓：`make robot-up`；切图：`python3 scripts/project.py switch --layout complete_apartment --robot-only`；测试：`make test`。命令在 README 中有完整说明。
 

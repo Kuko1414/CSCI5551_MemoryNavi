@@ -25,10 +25,9 @@ model-stop:
 model-status:
 	python3 scripts/model_service.py status
 venv:
-	python3 -m venv .venv
-	.venv/bin/python -m pip install -r requirements.lock.txt
+	uv sync --locked
 test-local:
-	.venv/bin/python -m pytest tests clients/tests -q
+	uv run --locked python -m pytest tests clients/tests -q
 api-start:
 	.venv/bin/python scripts/team_api.py start
 api-stop:

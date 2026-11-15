@@ -53,7 +53,7 @@ def stop():
     if exists:subprocess.run(['docker','stop','--timeout','5',CONTAINER],check=False,stdout=subprocess.DEVNULL)
 
 
-def start(layout,test_obstacles=False):
+def start(layout):
     owned_container()
     RUNTIME.mkdir(exist_ok=True)
     if (RUNTIME/'webots.json').exists():
@@ -76,30 +76,26 @@ def start(layout,test_obstacles=False):
     time.sleep(2)
     if process.poll() is not None:raise SystemExit((RUNTIME/'webots.log').read_text()[-4000:])
     # Fixed argument positions; the shell receives no interpolated user instruction.
-    bridge(layout,test_obstacles)
+    bridge(layout)
     print(f'Started {layout}; logs: {RUNTIME}')
 
 
-def bridge(layout,test_obstacles=False):
-    if layout=='complete_apartment':
-        # Nav2 starts only after this controller has finished exporting its map.
-        (ROOT/'assets/maps/complete_apartment.yaml').unlink(missing_ok=True)
-    command='python3 /project/scripts/sim_test_fixture.py' if test_obstacles else 'ros2 run room_memory sim_bridge'
-    container_command(['bash','-c','exec '+command+' --ros-args -p layout:="$1" > /project/.runtime/sim.log 2>&1','bridge',layout],detach=True)
+def bridge(layout):
+    container_command(['bash','-c','exec ros2 run room_memory sim_bridge --ros-args -p layout:="$1" > /project/.runtime/sim.log 2>&1','bridge',layout],detach=True)
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['start','up','resume','switch','stop','build','status','shell','nav','agent'])
     p.add_argument('--layout',choices=['complete_apartment','layout_a','layout_b'],default='complete_apartment')
     p.add_argument('--profile',default='qwen36_35b')
-    p.add_argument('--robot-only',action='store_true',help='Start sensors, Nav2 and robot controllers without the legacy AI task nodes.')
-    p.add_argument('--test-obstacles',action='store_true',help='Use the explicit test-only movable obstacle controller.')
+    p.add_argument('--robot-only',action='store_true',help='Start ROS/Nav2 without the legacy task nodes.')
     a=p.parse_args()
-    if a.command=='start':start(a.layout,a.test_obstacles)
+    if a.command=='start':start(a.layout)
     elif a.command=='up':
-        start(a.layout,a.test_obstacles)
+        start(a.layout)
         run([sys.executable,__file__,'nav','--layout',a.layout])
-        if not a.robot_only and a.layout!='complete_apartment':run([sys.executable,__file__,'agent','--layout',a.layout,'--profile',a.profile])
+        if not a.robot_only and a.layout!='complete_apartment':
+            run([sys.executable,__file__,'agent','--layout',a.layout,'--profile',a.profile])
     elif a.command in ('resume','switch'):
         state=RUNTIME/'webots.json'
         if not state.exists():raise SystemExit('No existing course Webots process.')
@@ -112,9 +108,10 @@ def main():
             info.update(layout=a.layout,world=str(ROOT/'assets/worlds'/f'{a.layout}.wbt'))
             state.write_text(json.dumps(info))
         elif info['layout']!=a.layout:raise SystemExit('resume layout must match the loaded world')
-        bridge(a.layout,a.test_obstacles)
+        bridge(a.layout)
         run([sys.executable,__file__,'nav','--layout',a.layout])
-        if not a.robot_only and a.layout!='complete_apartment':run([sys.executable,__file__,'agent','--layout',a.layout,'--profile',a.profile])
+        if not a.robot_only and a.layout!='complete_apartment':
+            run([sys.executable,__file__,'agent','--layout',a.layout,'--profile',a.profile])
     elif a.command=='stop':stop()
     elif a.command=='build':container_command(['bash','-c','cd /project/ros2_ws && colcon build --symlink-install'])
     elif a.command=='status':
@@ -123,13 +120,10 @@ def main():
             f=RUNTIME/f'{name}.log'
             if f.exists():print(f'\n{name}:\n'+'\n'.join(f.read_text(errors="replace").splitlines()[-8:]))
     elif a.command=='nav':
-        map_path=ROOT/'assets/maps'/f'{a.layout}.yaml'
-        deadline=time.monotonic()+180
-        while not map_path.exists() and time.monotonic()<deadline:time.sleep(.2)
-        if not map_path.exists():raise SystemExit('Waiting for simulator collision map export; see .runtime/sim.log')
-        container_command(['bash','-c','exec ros2 launch room_memory_bringup navigation.launch.py layout:="$1" > /project/.runtime/nav.log 2>&1','nav',a.layout],detach=True)
+        container_command(['python3','/project/scripts/configure_native_nav2.py','/tmp/csci5551-nav2-agent.yaml'])
+        container_command(['bash','-c','exec ros2 launch /project/ros2_ws/src/room_memory_bringup/launch/navigation.launch.py layout:="$1" nav2_params:=/tmp/csci5551-nav2-agent.yaml > /project/.runtime/nav.log 2>&1','nav',a.layout],detach=True)
     elif a.command=='agent':
-        if a.layout=='complete_apartment':raise SystemExit('Official apartment provides the ROS robot stack; its semantic memory/AI task integration is a separate follow-up.')
+        if a.layout=='complete_apartment':raise SystemExit('Use main.py / agent.run_task for the apartment; its phase-two memory study is not implemented yet.')
         container_command(['bash','-c','exec ros2 run room_memory memory_server --ros-args -p layout:="$1" > /project/.runtime/memory.log 2>&1','memory',a.layout],detach=True)
         container_command(['bash','-c','exec ros2 run room_memory task_server --ros-args -p layout:="$1" -p profile:="$2" > /project/.runtime/agent.log 2>&1','agent',a.layout,a.profile],detach=True)
     else:os.execvp('docker',['docker','exec','-it',CONTAINER,'/usr/local/bin/room-memory-entrypoint','bash'])

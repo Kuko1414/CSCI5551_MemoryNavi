@@ -1,6 +1,6 @@
 """Blocking task-facing adapters; ROS callbacks run on a dedicated executor."""
 from __future__ import annotations
-import json,math,threading,time
+import math,threading,time
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import MultiThreadedExecutor
@@ -9,9 +9,7 @@ from rclpy.parameter import Parameter
 from nav2_msgs.action import NavigateToPose
 from nav2_msgs.srv import ClearEntireCostmap
 from lifecycle_msgs.srv import GetState
-from std_srvs.srv import SetBool,Trigger
-from std_msgs.msg import String
-from rclpy.qos import QoSProfile,DurabilityPolicy
+from std_srvs.srv import SetBool
 from geometry_msgs.msg import Twist
 from room_memory_interfaces.srv import Observation,ResetEpisode,QueryMemory
 
@@ -29,21 +27,18 @@ class RosClient(Node):
         super().__init__(name,parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.obs=self.create_client(Observation,'/observe');self.reset_srv=self.create_client(ResetEpisode,'/reset_episode')
         self.memory=self.create_client(QueryMemory,'/query_memory');self.motion=self.create_client(SetBool,'/set_motion_enabled')
-        self.stop_srv=self.create_client(SetBool,'/robot/stop')
-        self.prepare_srv=self.create_client(Trigger,'/robot/prepare_motion')
-        self.safety={}
-        self.create_subscription(String,'/safety/state',self.on_safety,QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.nav=ActionClient(self,NavigateToPose,'/navigate_to_pose');self.active_nav=None
         self.nav_state=self.create_client(GetState,'/bt_navigator/get_state')
-        self.zero=self.create_publisher(Twist,'/cmd_vel_nominal',10)
+        self.zero=self.create_publisher(Twist,'/cmd_vel',10)
         self._runner_executor=MultiThreadedExecutor(num_threads=2);self._runner_executor.add_node(self)
         self.thread=threading.Thread(target=self._runner_executor.spin,daemon=True);self.thread.start()
 
-    def wait(self,future,timeout,cancelled=lambda:False):
-        deadline=time.monotonic()+timeout
+    def wait(self,future,timeout,cancelled=lambda:False,simulation_time=False):
+        clock=(lambda:self.get_clock().now().nanoseconds/1e9) if simulation_time else time.monotonic
+        deadline=clock()+timeout
         while not future.done():
             if cancelled():raise OperationCancelled('cancelled')
-            if time.monotonic()>deadline:raise TimeoutError('ros_operation_timeout')
+            if clock()>deadline:raise TimeoutError('ros_operation_timeout')
             time.sleep(.02)
         return future.result()
 
@@ -56,11 +51,9 @@ class RosClient(Node):
         result=self.service(self.motion,req,3.)
         if not result.success:raise RuntimeError('motion_gate_failed')
 
-    def on_safety(self,msg):self.safety=json.loads(msg.data)
-
-    def stop(self,emergency=False):
+    def stop(self):
         self.zero.publish(Twist())
-        self.service(self.stop_srv,SetBool.Request(data=emergency),3.)
+        self.set_motion(False)
         if self.active_nav is not None:
             handle=self.active_nav;self.active_nav=None
             self.wait(handle.cancel_goal_async(),3.)
@@ -94,7 +87,7 @@ class RosClient(Node):
             self.destroy_client(client)
         return result.episode
 
-    def navigate(self,pose,timeout=120.,cancelled=lambda:False):
+    def navigate(self,pose,timeout=120.,cancelled=lambda:False,behavior_tree='',simulation_time=False):
         if cancelled():raise OperationCancelled('cancelled')
         ready_deadline=time.monotonic()+20.
         while time.monotonic()<ready_deadline:
@@ -104,19 +97,18 @@ class RosClient(Node):
         else:raise TimeoutError('nav2_not_active')
         if not self.nav.wait_for_server(timeout_sec=20.):raise TimeoutError('nav2_unavailable')
         goal=NavigateToPose.Goal();goal.pose.header.frame_id='map';goal.pose.header.stamp=self.get_clock().now().to_msg()
+        goal.behavior_tree=behavior_tree
         goal.pose.pose.position.x=float(pose[0]);goal.pose.pose.position.y=float(pose[1]);goal.pose.pose.orientation.z=math.sin(pose[2]/2);goal.pose.pose.orientation.w=math.cos(pose[2]/2)
-        admission=self.service(self.prepare_srv,Trigger.Request(),5.,cancelled)
-        if not admission.success:raise RuntimeError('motion_unavailable:'+admission.message)
+        self.set_motion(True)
         try:
             handle=self.wait(self.nav.send_goal_async(goal),5.,cancelled)
             if not handle.accepted:raise RuntimeError('nav_goal_rejected')
-            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,cancelled)
+            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,cancelled,simulation_time)
             self.active_nav=None
             return dict(status=result.status,arrived=result.status==4)
         finally:
             self.stop()
-            if not self.safety.get('recovering',False):
-                self.await_stationary(self.get_clock().now().nanoseconds)
+            self.await_stationary(self.get_clock().now().nanoseconds)
 
     def close(self):
         self._runner_executor.shutdown(timeout_sec=3.);self.thread.join(timeout=3.);self.destroy_node()

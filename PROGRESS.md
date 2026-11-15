@@ -2,6 +2,18 @@
 
 更新：2026-11-14（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
 
+## 2026-11-14 main整合队友已测代码与研究计划
+
+用户明确要求把本轮资料及已测队友代码整合到main并推送。先提交复测报告、固定任务及第二阶段计划（5898abf），再合并work/current-state-20261109的34cedf3；两条独立历史的34个重叠文件逐项解决，保留双方Git历史。当前研究入口采用队友agent、原生sim_bridge／ros_client、native Nav2及已测公寓／地图；模型32图配置、Spark systemd、LAN网关、研究文档、测试和既有基础模块沿用main。
+
+原APF／RelativeGoal／压缩传感器源码及测试保留，但不混入当前native launch。官方原文件仍保留，旧main附件另存complete_apartment_official.wbt及对应scene；研究world保持34cedf3的9540ee…哈希，门／屋顶差异明确记录。队友原进度／说明另存docs/history/teammate_34cedf3，作为历史材料而非当前指令。后续研究分支从整合后的main派生，公寓语义数据和72次研究实验仍未实施。
+
+合并补齐Spark入口：project.py支持默认公寓和robot-only，显式生成并加载native Nav2参数；bootstrap保留已测world／地图，不自动重新生成。普通bind mount会暴露宿主agent/tools/room_memory.py，新增run_ros_tool.py先加载ROS包再运行工具，解决同名遮蔽；仅调整transport调用入口，没有改队友导航／投影算法。README保持英文主版，另有中文说明，结构与运行契约同步当前代码。
+
+本轮验证：宿主44项通过，1组OpenCV测试因宿主依赖缺失跳过；Humble侧30项通过、3项宿主Agno测试跳过，OpenCV组在容器通过；三个ROS包构建通过。完整源码挂载下的真实Python工具进程用合成RGB-D输入验证投影2.12m和两张返回图，属于接口／导入smoke，不是模型导航成绩。CLI帮助、shell语法、source launch参数及原生配置检查通过。无模型生成、无机器人运动，既有导航复测结果保持原样，已知图片上限／回正问题不改写成已解决。
+
+提交只包含源码、公开配置、文档、测试与任务定义；.env、凭据、模型权重、构建缓存和原始运行证据不进入Git。本轮整合检查工件在results/integration/20261114_main；最终提交与远端状态以Git记录为准。
+
 ## 2026-11-14 第二阶段研究计划已整理（待实施）
 
 依据2026-11-13用户最新指示，推进proposal的房间记忆研究，不再以单项全通过或80%成功率作为开工门槛。三项已确认选择：单模型三策略；沿用队友34cedf3已测执行链、MCP后置；12次pilot＋60次对照。最后的可见性评分提问被中断、未收到选择，明确采用自动几何／停车／接触＋人工盲审作为规划默认，未记成用户确认。
