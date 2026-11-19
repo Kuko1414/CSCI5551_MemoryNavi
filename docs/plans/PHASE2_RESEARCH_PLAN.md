@@ -104,7 +104,7 @@
 
 以下为工程规划默认，不冒充用户逐项确认；在首轮pilot前写入版本化profile，各策略共用：
 
-- 当前35B checkpoint／量化、256K上下文、640×480 RGB、单请求；thinking=true、temperature=1.0、top_p=0.95、top_k=20，采样值沿用已读取的本地generation_config；每请求输出上限8192 tokens（含思考），不按策略分别调整。
+- 当前35B checkpoint／量化、256K上下文、640×480 RGB、单请求；thinking=true、temperature=1.0、top_p=0.95、top_k=20，采样值沿用已读取的本地generation_config。按2026-11-18用户指示，删除原工程默认的8192输出限制；客户端不显式设置输出token上限，由模型服务按自身默认值及剩余上下文处理，各策略一致。
 - 相同任务／重复使用相同派生采样seed，记录实际请求参数；不承诺GPU逐token确定性。每轮独立`cache_salt`，轮内复用、跨轮不复用前缀缓存。已只读确认本地vLLM协议有该字段及Agno支持extra_body，**运行效果仍须联调验证**；不根据缓存命中宣称输入变短。
 - pilot沿用最多40次请求、1200秒总墙钟、720秒在线决策上限。`T_online`为开始加载本轮输入至终态的墙钟时间，减去明确标记的Nav2／Spin／BackUp／DriveOnHeading及其停稳执行区间；包括检索、组装、取图／编码、投影计算、API等待、解析和失败请求。不明确归属的开销计入online，避免少计；运动和总时间另报。
 - 12项pilot全部保留后，按全部online时间的线性P90计算`B = min(360, max(120, 30 × ceil(1.25 × P90 / 30)))`秒。60次对照共用B、40请求和1200秒总上限；在途API也受剩余预算约束，失败／耗尽pilot不剔除。

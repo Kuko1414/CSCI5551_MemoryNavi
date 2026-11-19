@@ -87,7 +87,10 @@ def run_case(args):
         try:cleanup=io.stop()
         except Exception as exc:cleanup={'status':'error','reason':str(exc)}
         time.sleep(.2)
-        subprocess.run(['docker','exec',args.container,'pkill','-f','[r]ecord_native.py '+remote],capture_output=True)
+        if io.runtime=='docker':
+            subprocess.run(['docker','exec',args.container,'pkill','-f','[r]ecord_native.py '+remote],capture_output=True)
+        elif recorder.poll() is None:
+            recorder.terminate()
         try:recorder.wait(timeout=5)
         except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=5)
     result['cleanup_stop']=cleanup

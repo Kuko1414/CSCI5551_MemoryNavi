@@ -28,6 +28,15 @@ COLLECTIONS = {'room': 'rooms', 'object': 'objects', 'connection': 'connections'
 
 def _load_memory():
     from spatial_memory.snapshot import Snapshot
+    from agent.task_state import CURRENT_TASK
+    state = CURRENT_TASK.get()
+    if state is not None and state.snapshot is not None:
+        loaded = state.snapshot
+        rooms={rid:{**{k:v for k,v in room.items() if k!='objects'}, 'id':rid} for rid,room in loaded.rooms.items()}
+        return dict(layout_id=loaded.manifest['layout_id'], rooms=rooms, objects=loaded.objects,
+                    connections={e['id']:e for e in loaded.topology['edges']},
+                    source='snapshot:'+loaded.manifest['snapshot_id'],
+                    source_snapshot=loaded.manifest['snapshot_id'], public_geometry=loaded.geometry)
     snapshot=Path(os.getenv('ROOM_MEMORY_SNAPSHOT',str(PROJECT_DIR/'memory'/ROOM_MEMORY_LAYOUT/'snapshot_v1')))
     if (snapshot/'CURRENT').exists() or (snapshot/'manifest.json').exists():
         loaded=Snapshot(snapshot)
@@ -122,7 +131,8 @@ def _combined_records(memory, geometry):
 
 
 class RoomMemoryTools(Toolkit):
-    def __init__(self):
+    def __init__(self, memory_view=None):
+        self.memory_view = memory_view
         super().__init__(name='room_memory', tools=[
             self.query_room_memory,
             # self.add_room_memory,
@@ -135,8 +145,9 @@ class RoomMemoryTools(Toolkit):
         record_id: str | None = None,
         room_id: str | None = None,
         query: str = '',
+        expand: bool = False,
     ) -> dict:
-        """Query known room/object/connection records in the configured scene.
+        """Query records in the operator-authorized memory view.
 
         Always combines public geometric rooms/portals with existing semantic
         JSON by matching IDs in the configured scene. Room geometry contains
@@ -164,13 +175,24 @@ class RoomMemoryTools(Toolkit):
             query: Case-insensitive keyword substring search over names, aliases,
                 descriptions and attributes; space-separated terms must all match.
                 Empty query lists all records of this kind. Synonyms need recorded aliases.
+            expand: In selective policy, authorize exactly one additional room.
+                Other policies reject expansion. Filters never grant extra access.
 
         Returns:
             Matching records, source, semantic counts and geometric-map status.
-            Every call reloads the configured files; querying is not limited to
-            the start of a task. Previously seen records are not new observations.
+            Research calls use the pinned task view; development calls may reload
+            configured files. Previously seen records are not new observations.
             This tool reads existing data without changing files or moving the robot.
         """
+        from agent.task_state import CURRENT_TASK
+        state = CURRENT_TASK.get()
+        view = state.memory_view if state is not None else self.memory_view
+        if view is not None:
+            return self._query_view(view, kind, record_id, room_id, query, expand, state)
+        if state is not None and state.result.policy != 'development':
+            return dict(status='memory_view_not_initialized', records=[])
+        if expand:
+            return dict(status='policy_disallows_expansion', records=[])
         memory = _load_memory()
         counts = {name: len(memory[name]) for name in COLLECTIONS.values()}
         map_path = PROJECT_DIR / 'assets/maps' / f'{ROOM_MEMORY_LAYOUT}.geometry.json'
@@ -207,6 +229,54 @@ class RoomMemoryTools(Toolkit):
                          'A null semantic field means there is no semantic record. Objects are never generated from geometry. '
                          'Use room navigation_target with navigate_to(x,y); current motion uses live lidar/Nav2. '
                          'Empty matches do not establish that an object or passage is absent.')
+
+    def _query_view(self, view, kind, record_id, room_id, query, expand, state):
+        expansion_order = view.expansion_order() if expand and view.policy == 'selective' else []
+        expansion = view.expand() if expand else None
+        payload = view.payload()
+        semantic = payload['semantic_memory']
+        rooms = {r['room_id']: {**r, 'id':r['room_id']} for r in semantic['rooms']}
+        objects = {o['id']:o for r in semantic['rooms'] for o in r['objects']}
+        objects.update((o['id'],o) for o in semantic['unassigned_objects'])
+        memory = dict(rooms=rooms, objects=objects,
+                      connections={e['id']:e for e in semantic['connections']})
+        combined = _combined_records(memory, payload['public_geometry'])
+        records = []
+        for record in combined[COLLECTIONS[kind]].values():
+            if record_id is not None and record['id'] != record_id:
+                continue
+            if room_id is not None and not {'room':record['id']==room_id,
+                    'object':record.get('room_id')==room_id,
+                    'connection':room_id in record.get('rooms', [])}[kind]:
+                continue
+            if all(term in json.dumps(record, ensure_ascii=False).casefold() for term in query.casefold().split()):
+                records.append(record)
+        result = dict(policy=payload['policy'], snapshot_id=payload['snapshot_id'],
+                      memory_view_id=payload['memory_view_id'], selected_room_ids=payload['selected_room_ids'],
+                      has_more=payload['has_more'], kind=kind, records=records, count=len(records),
+                      status=expansion['status'] if expansion else 'ok' if records else 'no_match',
+                      semantic_counts={key:len(value) for key,value in memory.items()},
+                      layout_id=view.store.manifest['layout_id'])
+        seen = dict(rooms=set(), objects=set(), connections=set())
+        for record in records:
+            if kind == 'object':
+                seen['objects'].add(record['id'])
+            elif kind == 'room':
+                if record.get('semantic') is not None:
+                    seen['rooms'].add(record['id'])
+                seen['objects'].update(o['id'] for o in record.get('objects', []))
+                seen['connections'].update(e['id'] for e in record.get('connections', []) if e.get('semantic') is not None)
+            elif record.get('semantic') is not None:
+                seen['connections'].add(record['id'])
+        result['semantic_record_ids'] = {k:sorted(v) for k,v in seen.items()}
+        if expansion is not None:
+            result['added_room_id'] = expansion['added_room_id']
+        if state is not None:
+            state.audit_memory('query', payload=payload, details=dict(kind=kind, record_id=record_id,
+                room_id=room_id, query=query, expand=expand, expansion=expansion,
+                expansion_order_before=expansion_order, pose=view.pose,
+                returned_record_ids=[r['id'] for r in records]))
+        return result
 
 
     # def add_room_memory(

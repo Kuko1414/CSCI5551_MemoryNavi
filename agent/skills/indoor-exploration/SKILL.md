@@ -18,10 +18,13 @@ description: 使用机器人工具和只读房间记忆探索室内、寻找房�
 | `check_occupation()` | 返回原始雷达八扇区和考虑整个车身的 `navigation_options`：`rotation_clear` 为原地转向扫掠结果，`available_body_travel_m` 为先转向再直行的测量可通距离，`straight_body_travel_m` 为仅在目标朝向直行的距离。计算包含轮子及Nav2既有padding，不增加固定净空门槛。`feasible=null` 表示未判断Nav2整条绕障路线；直转直行受阻不等于全局无路。 |
 | `navigate_to(direction="front",distance=0.4)` | 按相对方向提出短程移动意图。最多0.6 m，侧向先调用Nav2 Spin，停稳后重新读雷达并按车身扫掠裁剪距离/计算制动速度，再用Nav2 DriveOnHeading执行；不请求静态地图的全局路径。终态停车。默认线速度上限0.15 m/s。 |
 | `navigate_to(direction="back",distance=0.3,linear=0.05)` | 代码计算正后方目标，通过 Nav2 BackUp 保持朝向直线后退。无需计算坐标或先掉头。 |
+| `recover_navigation()` | 显式执行一次有限退出：停车／雷达车身选择，必要时最多后退0.30m，再最多一次侧向转向＋前进0.40m，结束停车并给新图。读取moved／blocked／failed和逐步结果，自行决定后续。 |
 | `navigate_to(x=已知地图横坐标,y=已知地图纵坐标)` | 前往记忆返回的 `navigation_target`、重访真实观察位置或用户给定的地图点。Nav2负责整条跨房间路线，地图目标不受相对短段0.6 m上限限制。不得从房间名称或图像猜 x/y。 |
 | `pose_projection(x,y)` | 计算到已知地图点的直线距离和当前实际位姿，不代表绕障路线。 |
 | `pose_projection(observation_id=相机帧号,bbox=[左,上,右,下],standoff=0.60)` | 框坐标归一化到0..1000，由同帧对齐深度计算目标可见表面的水平距离distance_m和接近点approach_target。框的中部应在目标表面，避开地面/背景；测量不是物体包围盒真值评分。 |
-| `query_room_memory(kind,record_id,room_id,query)` | 同时读取当前场景的几何地图和已有语义JSON，按稳定ID关联，按ID/房间/关键词过滤。room返回geometry（边界、导航点、已有waypoints）、semantic（已有语义或null）、objects及相邻connections。connection合并几何门口和语义连接；object保留语义并附room_geometry。空query列出该类记录。 |
+| `query_room_memory(kind,record_id,room_id,query,expand=False)` | 在本次授权视图内按ID／房间／关键词查询。空query只列出可见记录；公开区域几何始终可见。room返回geometry、semantic（未授权时为null）、objects及connections；object保留已授权属性并附room_geometry。selective可用expand=True每次新增一个房间，其他策略拒绝扩展。 |
+
+研究任务的`room_memory` JSON由操作者固定策略并在每次请求中提供：task_only没有先验房间用途／对象记录，complete包含全部语义，selective包含当前房间和首个候选及必要连接。不要用空查询、猜对象ID或room_id获取未授权语义；没有匹配时沿公共几何探索，并以当前RGB识别。selective需要更多先验时显式expand=True，每次只增加一个房间；读取added_room_id和has_more。刚进入新区域时可取得该区域语义，先前合法取得的记录仍属于本次任务历史。中转区域ID和几何连接不提供该区域的对象清单，也不证明已经实走通行。
 
 ## 开始与选择方向
 
@@ -93,7 +96,17 @@ distance是期望短段长度，代码限制在最多0.6 m，在转向后按新�
 
 ## 受阻与后退
 
-工具不再自动倒车。前进或转向中止后，读取当前图像、雷达和实际pose；后方有退出线索时，可提出短距后退：
+普通navigate_to不自动倒车。前进或转向中止后，先看当前图像、雷达和实际pose。目标仍可见时，优先重新测距确认是否已经满足任务；需要从阻塞位置退出、没有已选定的局部分支时，显式调用一次：
+
+```python
+recover_navigation()
+```
+
+代码先停车并取实际pose／扫描，按当前整车转向扫掠和直线可通距离选择侧向方向。有本次未完成的已知地图目标时兼顾目标方向；无目标优先较大可通距离，同等条件优先较小转角。可选target_x／target_y必须同时来自已授权记录或真实工具输出，不编造坐标。所有侧向转向均受阻、后方仍有空间时，最多先后退一次（≤0.30m、≤0.05m/s）并重新扫描；随后最多一次侧向转向和短程前进（≤0.40m）。结束时停车并返回新的front图，原目标不会自动继续。
+
+读取恢复结果：`moved`表示实测平移超过3cm，仍需根据新图、实际pose和逐步Nav2状态决定继续原目标或换路；只后退成功也可能返回moved，不代表已脱困或任务完成。`blocked`表示没有可执行的侧向退出或没有有效平移；`failed`表示动作、停车或取图失败，可能已经部分移动。检查actions、reason、parking和observation，不把部分移动误报为组合成功。没有新依据时不循环调用恢复；没有可执行分支就finish incomplete。恢复期间取消／预算退出会收尾停车，不假报完成。
+
+已明确需要后退而无需组合选择时，仍可直接请求：
 
 ```python
 navigate_to(direction="back", distance=0.3, linear=0.05)
@@ -106,6 +119,10 @@ navigate_to(direction="back", distance=0.3, linear=0.05)
 没有新的可执行分支时，停车并报告实际尝试和状态。`stop(enabled=True)`仅释放电机开关，不会重新规划或移动，navigate_to会自行启用运动，不要反复切换开关当作脱困方法。skill不提供仿真复位或任意死角脱困能力。
 
 ## 长任务、返回与结束
+
+结构化任务每次请求只保留最新成功观察组（front／side一张或doorway两张），以及该组最近一次投影的标框图／裁图，最多四张；新观察会替换旧组。`current_images`逐图标记image_order、variant、唯一image_id和拍摄时间／位姿，按该对应关系理解图像，不能把裁图当成新采样帧。旧帧的投影图片不替代最新组；运动后重新观察并投影新帧。原始图片与深度仍留档。
+
+文字历史只保留最近四个完整决策轮次，工具调用与结果一起保留；原任务、当前授权记忆和代码整理的`task_progress`继续提供。进度字段是实际工具状态，不是目标已完成的结论。每次决策用简短文字保留当前阶段、剩余步骤和失败分支，避免依赖更早的详细推理。
 
 在会话中保留简短进度：起点、当前阶段、实际经过的节点、已观察分支、确认的房间/物体、真实 observation_id、失败分支和剩余任务。看到冰箱/灶台是厨房线索，看到床是卧室线索；证据不足时房间用途保持未确认。没有看清的颜色、文字和品牌保持未知，仅看见门口不等于已走通。
 

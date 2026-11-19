@@ -1,0 +1,4 @@
+# Snapshot hashes cover exact bytes; Windows checkouts must preserve LF.
+/memory/**/CURRENT text eol=lf
+/memory/**/*.json text eol=lf
+/docker/run-evaluation-simulation.sh text eol=lf

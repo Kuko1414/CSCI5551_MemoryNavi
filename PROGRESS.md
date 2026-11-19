@@ -1,6 +1,122 @@
 # 项目进度
 
-更新：2026-11-15（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+更新：2026-11-19（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+
+## 2026-11-19 按用户要求准备源码提交，排除测试
+
+用户要求“不要把测试放进去，然后git上去”。本次仅提交任务生命周期、三策略权限、四图上下文、同帧观察、有限脱困、ROS取消／计时和评价运行入口，以及必要接口说明；新增tests、fixture、测试专用启动器／脚本／远端联调profile、汇总诊断器与原始结果均保留本地，不放入提交。凭据、模型、缓存和图像包继续排除，旧仓库已有测试不删除。当前分支仍为`work/phase2-memory`，不自动合并main。
+
+提交前检查：40个暂存文件中无测试或运行工件，25个Python文件AST语法、Linux启动脚本bash语法、git diff --cached --check、接口文档链接和常见凭据模式扫描通过。此前相关回归证据留在本地；本次不把测试文件放入Git。Linux评价入口保留LF及可执行位。检查记录在`results/source_delivery_20261119/checks.json`（本地）。
+
+取消上限后从第二项重跑已返回：10份请求／9份响应，父监控总墙钟耗尽；实际路径7.841m，终距冰箱边界8.168m，零接触且独立停车。实际请求无输出上限字段，单条已返回输出达到11995 tokens，未被8192截断；全部已返回响应均以tool_calls结束。未完成目标导航，尚有第三至第六项待运行；不将本次失败覆盖旧尝试。原始证据在`results/phase2_retest_no_output_cap_restart02_20261118/case02_T01_task_only/`，不加入Git。
+
+## 2026-11-18 取消输出上限后的六项复测（进行中）
+
+用户随后明确“好的继续，重新从第二项开始”。首项3请求均正常返回，但父监控出现`OSError: [Errno 61] No data available`而失败；第二项旧尝试5请求／4响应、在线预算耗尽；随后正在准备的第三项按指示取消并停车（operator_interrupt）。这些记录保留在原批次，未覆盖。新的第二至第六项位于`results/phase2_retest_no_output_cap_restart02_20261118/`，沿用v2配置和720秒预算，新session／episode逐项开始；第一项引用原批次结果。当前直接数据发送／费用授权已取得，自动审批此前因历史授权证据可信性拒绝两次的记录一并保留。
+
+用户在删除8192后要求“好了，再次测试”。新批次位于`results/phase2_retest_no_output_cap_20261118/`，独立容器`csci5551-phase2-retest`；沿用上一批同一六项任务／顺序／起点、快照、模型provider、采样、工具和40请求／1200秒总墙钟／720秒在线预算，仅移除显式输出上限。协议中记录与旧批次的源码哈希差异，只有联调适配器及profile改变。每项单独命令，结束并独立停车后再完整场景／机器人／costmap复位、新session开始下一项；不覆盖旧失败，不计正式12＋60。完成状态和证据待实际执行后更新。
+
+## 2026-11-18 按用户要求删除8192输出限制
+
+用户明确要求“把这个8192的限制删了”。当前联调profile升级为`phase2_openrouter_integration_v2`，删除`max_tokens`配置及适配器赋值；原生agent本身未设置输出token上限。实际请求应不含`max_tokens`／`max_completion_tokens`／`max_output_tokens`，使用模型服务自身默认值及剩余上下文，40请求／1200秒总墙钟／720秒在线预算继续生效。研究计划、AI对接计划、运行契约和核心说明同步用户指示；离线报告审计支持未指定输出上限的profile。
+
+验证：更新后的原生HTTP替身测试1项通过，最终序列化请求不含三个输出上限字段；旧v1实际请求仍通过其归档profile审计，新v2请求通过无上限profile审计，旧8192请求不能误匹配v2。`git diff --check`通过。证据见[verification.json](results/output_cap_removal_20261118/verification.json)及同目录的实际本地请求。首次pytest因本机临时目录权限WinError 5退出，改用工作区普通fixture目录后通过，未修改系统权限。
+
+旧六项测试的v1配置、实际请求、8192截断和失败证据保留，原协议哈希未变。未启动外部模型、机器人运动或新一轮真实联调；导航与截断后的处理仍待后续验证。
+
+## 2026-11-18 第五项：六次三策略真实模型联调完成，导航成功0／6
+
+六项开发联调均已真实执行、单独命令、完整场景／机器人／costmap复位、新session／episode，前项返回并独立停车后才启动下一项。**输入／上下文／停车审计通过，目标导航未通过。** 完整说明见本地真实联调报告`docs/PHASE2_LIVE_INTEGRATION.md`（未提交）；原始证据和可重算JSON／CSV／Markdown在`results/phase2_live_20261118/`。
+
+| 顺序 | 任务／策略 | 真实终态原因 | 请求数 | 路径m | 终位距目标边界m |
+|---|---|---|---:|---:|---:|
+| 1 | 冰箱／selective | online_time_limit | 7 | 2.734 | 9.591 |
+| 2 | 冰箱／task_only | missing_finish／length截断 | 9 | 0.908 | 10.841 |
+| 3 | 冰箱／complete | supervisor_wall_time_limit | 4 | 19.558 | 8.606 |
+| 4 | 电视／task_only | missing_finish／length截断 | 9 | 3.718 | 1.306 |
+| 5 | 电视／complete | missing_finish／length截断 | 2 | 8.415 | 1.037 |
+| 6 | 电视／selective | missing_finish／length截断 | 5 | 0.504 | 1.524 |
+
+六项均0接触、独立cleanup_stop为stopped，均无主动finish和有效目标确认帧，六项终距均超过0.75m。所有失败、原始响应、工具异常及预算退出保留。末张真实输入RGB已独立查看；旧图不补成运动后的确认图，AI开发诊断不冒充两人盲审。第3项有限脱困曾实际平移0.401599m，随后全局导航往返；第1项脱困Spin中止并正确返回failed，不能将工具完成或局部moved当作任务成功。
+
+用户在明确外部接收方、数据内容和费用后回复“好的，你直接开始做吧”，自动审批允许继续此前受阻的剩余五项。原审批拒绝及授权依据保留在approval_block.json。本批按`.env`实际配置使用OpenRouter `qwen/qwen3.6-35b-a3b`，固定DeepInfra FP8路由（provider声明，未本机认证）、temperature1／top_p0.95／top_k20／thinking／8192输出，40请求／1200秒总墙钟／720秒在线；执行源码、skill、profile、world和快照`0ccffe17f2f1a08721e3`全批一致。原始mode=research是非mock接口路径，本批不计12项pilot／60项正式对照；正式研究运行仍为0，不形成策略或模型排名。
+
+**36份实际请求审计通过**：图片≤4（实测最多2）、最近4完整决策轮次、tool_calls/results配对、实际记忆JSON／profile／公共几何与快照一致；6个session和episode独立，顺序执行核对通过。task_only每轮0先验语义，complete每轮完整8区域／194对象／7连接，selective对象均在授权房间。冰箱三策略首份实际请求：task_only为71031记忆JSON字节／70869输入tokens，complete为352117字节／237842tokens，selective为177659字节／134009tokens（2区域／75对象／2连接）。电视selective为2区域／99对象／1连接、215541字节／158576tokens。本批无显式扩展或pose_projection调用，这两条路径的离线验证单独保留。
+
+累计35份返回响应，已返回导航usage费用0.51830350美元；第1项最后请求无返回usage，完整账单未知。真实单图＋原生tool_call准备探针另计0.00049525美元、不计六项导航。39次请求图片引用与19个唯一原始帧的run／session／episode／时间／pose／640×480／quality85和JPEG哈希对应已核对，RGB／深度PNG／米制原始NPZ资源哈希通过。证据为各case的report、verification、diagnostic_review，以及integration_summary、actual_input_examples、delivery_checks。已保存最终ROS／Nav2日志、实际WSLg D3D12 RTX3090渲染器信息；最终再次停车后停止并删除本任务临时容器，未修改Spark模型服务。
+
+本轮新增local ROS评价传输、独立评价启动器、固定远端profile薄适配器及离线汇总器，继续复用单个原生Agno／OpenAILike与start_task。14项相关离线测试通过（13项transport／runner＋1项本地HTTP替身捕获的原生请求配置），汇总器另用六项真实工件重算并核对源码哈希；这些检查不算导航成功。首次评价栈因旧jsonschema缺Draft202012Validator退出，startup_v1完整保留；改用已有隔离依赖、预加载系统NumPy／OpenCV后启动，未改系统策略。
+
+用户询问8192来源：已说明它是本方方案采用的工程默认（PHASE2_RESEARCH_PLAN第105–107行，含思考和最终输出），不是用户硬要求或pilot验证的正式阈值。四项末次响应finish_reason=length、completion_tokens=8192，missing_finish受输出截断影响；同时实际导航距离均未达标。Nav2另有Starting point in lethal space／Collision Ahead - Exiting Spin，以及第3／5项往返与导航超时RuntimeError；雷达扫掠与costmap分歧和往返的具体控制原因尚未隔离，不能把预测碰撞写成真实接触。
+
+下一步优先统一修订输出预算和截断处理、全局到达／超时反馈与脱困判定，再用新协议复测；公共几何804障碍条目的输入开销可作任务无关精简。保留本批失败，不在槽位间调参或以新成功覆盖。正式pilot前重新冻结profile；本批及前四项源码改动仍在`work/phase2-memory`，尚未提交／推送。
+
+最终交付核对：六项所有实际输入审计、独立复位起点／episode、顺序执行、六次停车、19帧全部RGB-D资源哈希及39次图片引用的时间／pose／格式检查通过。离线汇总器语法检查与git diff --check通过；7份相关说明共查99个本地链接，96个存在，3个较早历史results附件本机缺失，未改写历史证据。详见delivery_checks.json；本轮未额外启动模型导航或正式实验。
+
+
+## 2026-11-18 第四项：有限脱困与三个真实场景完成
+
+用户授权完成下一项有限脱困。新增`recover_navigation()`并接入默认工具，三策略使用同一schema；宿主有限编排已有stop／check_occupation／navigate_to／get_observation，沿用车身完整扫掠、Nav2 BackUp／Spin／DriveOnHeading，不另接APF。先停车并读扫描、pose及最近失败；有可执行侧向方向直接退出，全部侧向转向受阻且后方有空间时最多后退一次（目标≤0.30m、≤0.05m/s）并重测，随后最多一次Spin＋Drive（目标≤0.40m）。最终停车并返回新的front图，内部步骤全部进入任务预算、事件、运动分段和四图上下文，原目标由模型决定是否继续。
+
+返回moved／blocked／failed、逐步Nav2状态、请求／实测距离和转角、起终pose、原目标／失败、停车和新观察；moved只表示实测平移，动作失败时保留部分位移而不改报成功。补齐原局部导航动作证据，失败全局目标可由无参数恢复继承，成功后清掉旧目标／失败，局部退出保留尚未完成的原目标。更新导航skill、英文README、运行契约、实施范围及结构，详见[有限脱困契约](docs/NAVIGATION_RECOVERY.md)。
+
+**84项离线测试通过、0 skipped**：14项恢复专项＋67项生命周期／策略／研究runner／帧存储相关回归（合计81项、79.49秒），另3项上下文／记忆审计（12.26秒）。合成障碍调用真实BodyGeometry；动作替身覆盖前阻、窄处、无方向、Spin中止、部分运动异常、停车／取图失败及取消收尾；原生Agno／HTTP分别核对三策略同工具、恢复新图入模及finish引用。此前四组40轮压力证据保持有效，没有无理由重复运行。证据：`results/navigation_recovery_20261118/regression_tests.xml`、`context_tests.xml`及各cases。
+
+本机真实Webots R2025a＋原生Nav2完成3项固定场景。布置在运行前冻结于`tests/fixtures/navigation_recovery_scenarios.json`，共用研究world SHA-256 `9540eeacc8254a982ce9395df28b85b4855435456f5908591b452b855dffe870`及起点[-8.395,-4.305,0]；各项清除旧障碍、复位episode／机器人和costmap、新run_id／TaskState，前项返回、停车清场后才启动下一项。只启用现有测试专用FixtureBridge，生产bridge不增加世界修改入口，独立接触遥测不输入工具。
+
+| 场景／episode | 实际结果 | 动作／实测位移 | 接触／停车／新图 |
+|---|---|---|---|
+| 前方受阻／2 | moved，side_step_completed | Spin成功＋Drive成功，前进0.409655m，路径0.411484m | 0接触，停稳／同回合新图通过 |
+| 窄处退出／3 | moved，side_step_completed | BackUp成功0.304241m→重测→Spin成功＋Drive成功0.412506m；路径0.716762m | 0接触，停稳／同回合新图通过 |
+| 无可通方向／4 | blocked，no_executable_side_exit | 不发运动动作，路径0 | 0接触，停稳／同回合新图通过 |
+
+距离上限约束发给Nav2的目标，实际停车偏差约0.4–1.3cm原样保留，沿用现有3cm终点容差；不宣称物理位移严格≤0.30／0.40m，也不把moved当作原任务完成。真实证据在`results/navigation_recovery_20261118/live/`的`front_blocked_v2`、`narrow_exit_v1`、`no_direction_v1`，含固定fixture、前后JPEG及同帧RGB-D引用、动作、事件、完整telemetry、summary、cleanup停车和fixture清场。汇总`verification.json`，运行日志`gpu_runtime_logs`，实测渲染器`renderer.txt`为WSLg D3D12 (NVIDIA GeForce RTX 3090)、Accelerated=yes。
+
+启动失败完整保留：首次测试控制器被scripts/spatial_memory.py遮蔽，改测试入口包路径后解除；随后Xvfb软件加载持续停在llvmpipe，首次front_blocked_v1因服务未就绪退出、没有进入恢复。日志见`startup_logs`／`software_startup_logs`。切换项目已有WSLg硬件路径后3项实际执行通过，没有修改模型服务或系统策略。本次两个临时测试容器在取证后停止并删除。
+
+交付核对：独立重读3项telemetry／动作及6个前后采样帧，JPEG／深度PNG／原始NPZ哈希、帧ID／时间／pose和640×480／quality85对应通过；三项启动与前项cleanup事件无重叠，实际平移动作均在请求距离±3cm内。59个文档链接、5个Python文件语法及git diff --check通过，见`verification.json`和`delivery_checks.json`；凭据和大运行工件未加入源码变更。
+
+仍在`work/phase2-memory`，本轮及前三项改动未提交／推送。本轮模型API调用0，**六次找冰箱／电视的三策略模型导航仍待做，正式12＋60研究运行仍为0**。下一项按独立复位／新会话完成这6次真实模型联调，保留所有失败并独立核对目标、距离、停车和接触。
+
+## 2026-11-18 第三项：四图／四轮上下文完成
+
+用户确认这是既定要求并授权实施。新增 `agent/context_window.py`，在结构化任务的原生HTTP发送前整理SDK序列化副本：保留系统／skill／操作者instructions、固定任务与初始观察，文字只留最近4个完整assistant决策轮次及其全部tool_calls/results。每次重新附带最新成功观察组（front／side一张或doorway两张），加同组最近一次投影的标框图／裁图，最多4张。新观察清除旧投影，重复投影替换旧两张，旧帧投影不取代新观察组，失败取图保留最后成功组。图片移出文字历史后仍可作为当前组发送；图像身份按唯一image_id而非JPEG字节或单个数字帧号判断。
+
+观察输出补run_id／timestamp，ROS返回拍摄frame_id／实际尺寸／图像顺序；原始RGB维持640×480 JPEG quality85，投影与裁图继续用同帧米制深度、内参和采集位姿，深度不输入模型。`current_images`逐图标识来源、variant、尺寸、顺序与哈希；`task_progress`提供实测pose／最近导航结果、工具／请求计数、移出轮次数及当前观察ID，不调用另一个模型生成摘要。模型每轮保留简短剩余步骤／失败分支；finish的帧与最后运动检查继续有效。
+
+新增 `context/requestNNNN.json` 保存实际图片引用、轮次与工具调用ID；原始模型响应／工具事件／取得的图片／ROS不可变RGB-D全部留档。上下文整理计入在线时间，之后才注入和审计策略记忆；验证complete仍每轮全量，历史JSON字节仅计算实际保留的4轮。生产40次请求／1200秒墙钟／720秒在线默认预算不变。四种结构化模式共用规则；旧无研究参数的RunOutput路径和交互式入口不自动改写。`bounded_image_history`已具备，研究接口预检不再缺该能力；这不是服务profile或真实导航准入结果。
+
+验证按独立新任务逐组完成：development、task_only、complete、selective各40个观察＋投影循环，交替front／doorway，共 **324次实际序列化请求、160个循环、243组RGB-D归档**。每次图片≤4、完整决策轮次≤4，工具调用／结果配对，HTTP Content-Length正确；帧ID／时间／JPEG哈希与尺寸、裁图父帧、实际深度和投影距离逐次通过。压力测试单独显式设置90次请求上限，因每组包含80次工具交互＋结束请求；没有修改生产40次默认值。四组运行前一项返回并收尾后才开始下一项。
+
+最终相关测试 **74 passed、0 skipped**：上下文专项6项（150.33秒）＋生命周期／策略／研究runner／帧存储回归67项（69.86秒）＋全量记忆与裁剪后审计交叉检查1项（12.18秒）。证据为 `results/context_window_20261118/` 下的 `projection_tests.xml`、`regression_tests.xml`、`memory_audit_tests.xml`、`context_verification.json`，各cases保留完整请求及原始资源。最初一次pytest结果父目录未建导致setup失败，已建目录重跑；后一次因临时NumPy2与容器OpenCV ABI冲突跳过4组，不计验收，最终预加载容器已有ROS侧系统NumPy／OpenCV后全部实际执行，没有修改源码依赖或系统策略。
+
+本项使用合成RGB-D和本地HTTP／传感器边界替身，实际执行本地编码／保存／投影／裁图；远程模型调用、ROS运动及正式研究运行均为0。使用与限制见[上下文契约](docs/CONTEXT_WINDOW.md)，入口、README、skill、运行契约和结构已同步。仍在 `work/phase2-memory`，未提交／推送。下一项是有限脱困 `recover_navigation()`，之后逐项复位做真实联调。
+
+## 2026-11-18 第二项：三策略实际输入与受限查询
+
+继续在 `work/phase2-memory` 实现本项，保留上一项任务生命周期改动，未提交／推送。共用 `spatial_memory.memory.MemoryStore/MemoryView` 接入 `task_only`、`complete`、`selective`，旧ROS模块只重导出；三策略绑定同一v2快照，以相同front RGB／实际pose启动单个原生Agno Agent。HTTP发送前插入恰好一个canonical记忆JSON，保存真实字节及记录ID；不把授权JSON重复写入SDK历史。每次查询／扩展记录排名、pose、授权和返回ID，API原始usage与JSON字节数分开记录。
+
+无记忆组只接收公共几何，无先验语义排名／查询；全量组包含全部房间、对象和连接；选择性起始为当前区域＋top-1候选及通用拓扑连接，按名称／别名、显式房间、属性和稳定ID排序。未命中可沿公共几何探索，显式expand每次新增一房间，正匹配耗尽后按公共waypoint距离排序。空查询、猜ID、房间ID、关键词及外部Toolkit不能绕过任务视图；中转区域对象和指向未授权对象的关系不泄漏。进入新区域增加授权，旧合法授权在任务内保留。研究任务关闭DB历史读取，显式复用session_id也不能继承旧策略。记忆工具统一返回JSON文本，修复原生历史中Python repr导致的审计遗漏。
+
+完整发布包已下载并校验SHA-256 `141abc3afaaae61161331c553e0457ba5f7abe914ef5450d37fb13dbdf86bc7d`，补装8区域／194对象／7连接／240组RGB-D快照 `0ccffe17f2f1a08721e3`；37对象有已审核视觉证据，不声称全部对象视觉认证。以同一找冰箱任务、r6同一归档RGB与pose，通过生产入口逐项新会话捕获三份实际请求：task_only语义0／0／0，71,031字节；complete 8／194／7，352,117字节；selective r3+r6共2／75／2，177,659字节。三份公共几何、非记忆消息、RGB哈希、模型和工具一致，全量记录逐项等于快照；保存JSON与HTTP块、审计字节一致。图片为历史实采，传感器／HTTP／cleanup为显式离线替身，终态incomplete/missing_finish；API tokens缺失，不估算。证据：`results/memory_policies_20261118/apartment_inputs/` 的三份memory／request、summary和verification；复现脚本 `scripts/memory_inputs.py`。
+
+最终 **58 passed（69.33秒）**，覆盖三视图、别名／属性／房间排序、逐次扩展与未命中、越权路径、跨房间关系、隐藏答案修改、真实SQLite旧会话隔离、原生HTTP／工具历史JSON审计，以及任务生命周期、快照交接、研究runner／看门狗。证据为 `results/memory_policies_20261118/verified_tests.xml`、`verified_cases/`。在禁网临时Linux CPU容器执行，没有远程模型调用或ROS运动；研究次数仍为0。相关入口、README、skill、运行契约和结构已同步，详见[策略说明](docs/MEMORY_POLICIES.md)。
+
+研究预检现具有 `policy_scope`，只缺 `bounded_image_history`。下一项为最多4图／最近4完整决策轮次的上下文管理，随后有限脱困与逐项复位的小批真实联调；本项输入／权限通过不代表完整第二阶段或导航验收完成。
+
+交付检查：修改文档中的47个本地链接通过（PROGRESS仅核对本项新记录，历史远端工件不要求在本机存在），英文README正文、代码块和Python语法正常，git diff --check通过；源码变更未包含凭据、RGB-D大包或results原始工件。检查记录 `results/memory_policies_20261118/delivery_checks.json`。
+
+## 2026-11-18 第一项：任务生命周期封装
+
+按用户要求丢弃此前实现并切到队友的 `work/phase2-memory` 后，从 d989766 继续本阶段第一项。新增同步 `start_task`／异步 `astart_task` 与 `TaskResult`；CLI共用新入口，默认新会话。旧 `run_task/arun_task` 无研究参数时保留 `RunOutput`，显式配置调用路由到结构化核心。快照一次加载、固定解析版本，查询复用任务内对象，不修改全局环境。
+
+新增40次HTTP尝试／1200秒总墙钟／720秒在线预算；失败请求计入，原生SDK自动重试关闭。在公开AsyncOpenAI客户端的薄传输层保存实际请求、响应与原始usage，通过原生Agno工具hooks记录事件。ROS动作／停稳分段从子进程流回宿主；未标明的开销、未完整结束的运动区间保守计入在线。每次任务独立保存配置、快照清单、图片、工具、事件和结果，清理耗时单列，凭据不写入工件。
+
+`stop(finish=True)`增加 `outcome` 和确认图／观察ID，实际停车成功后才结束原生run。确认必须是已发给模型、同episode／采集会话且最后运动后的观察；停车帧另记。完成／未完成／缺finish／API错误／取消／预算耗尽有明确终态；退出取消注册到本任务的ROS进程及宿主客户端，再独立尝试禁用运动和取消Nav2，失败同样记录。模型完成声明与独立验收分开，不以cleanup补成成功。真实执行器算法和已知完整位姿失败未在本项改写。
+
+本项只启用开发全量查询，三种研究策略返回 `policy_not_implemented`，不把尚无权限控制的查询用于无记忆组。研究预检签名已对齐，仍明确缺 `policy_scope` 与 `bounded_image_history`；三策略、四图历史和有限脱困仍是下一步，正式实验保持0次。新增[入口契约与示例](docs/START_TASK.md)，同步英文README、运行契约和结构说明。
+
+验证采用原生Agno／OpenAILike与本地HTTP协议替身、合成快照及真实测试子进程；最终 **38 passed（43.08秒）**，覆盖生命周期、传输边界、研究runner／看门狗和快照交接。没有远程模型调用、ROS仿真运动或导航成功结论。首轮因Windows的pytest临时目录权限及rpds被系统应用控制阻止而未能执行，随后使用禁网的临时Linux CPU容器验证；没有更改系统策略。另修复直接阻止Windows快照加载的CRLF哈希变化及路径分隔符：增加LF属性、使用POSIX库存路径，未放宽哈希检查；307个快照文件均已核对与Git对象字节完全相同，无快照内容暂存。最终测试结果和工件见 `results/start_task_20261118/verified_tests.xml`、`verified_cases/`；真实ROS收尾和导航联调仍待后续独立运行。
 
 ## 2026-11-15 队友交付版本
 

@@ -186,6 +186,8 @@ def project_frame(store, image_id, bbox, standoff=.60):
     q=meta['robot_pose']['orientation_xyzw'];x,y,z,w=q
     yaw=float(np.arctan2(2*(w*z+x*y),1-2*(y*y+z*z)))
     return dict(image_id=image_id,observation_id=meta['observation_id'],episode=meta['episode'],
+        stamp=meta['stamp'],width=meta['width'],height=meta['height'],
+        source_frame_id=meta['frame_id'],
         capture_session_id=meta['capture_session_id'],distance_m=distance,robot_pose=[*origin.tolist(),yaw],
         surface_point=surface.tolist(),approach_target={'x':float(approach[0]),'y':float(approach[1])},
         standoff_m=float(standoff),frame_id='map',bbox=list(map(float,bbox)),

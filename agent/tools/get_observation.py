@@ -17,7 +17,7 @@ if __package__:
     from agno.media import Image
     from agno.tools.function import ToolResult
 
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import run_ros_json
     from .publish_velocity import stop_velocity
 
 
@@ -56,14 +56,7 @@ async def get_observation(direction: Literal['front', 'left', 'right', 'doorway'
             using this exact frame's aligned depth. Boxes use 0..1000 coordinates.
     """
     await stop_velocity()
-    process = await asyncio.create_subprocess_exec(
-        *ros_command('agent/tools/get_observation.py', ROS_COMMAND),
-        stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS,
-    )
-    stdout, _ = await process.communicate(json.dumps(direction).encode())
-    result = json.loads(stdout)
+    result = await run_ros_json('agent/tools/get_observation.py', ROS_COMMAND, direction)
     if result.get('status')=='error':return ToolResult(content=json.dumps(result))
     if direction == 'doorway':
         images = [Image(content=base64.b64decode(frame.pop('image')),mime_type='image/jpeg')
@@ -75,6 +68,10 @@ async def get_observation(direction: Literal['front', 'left', 'right', 'doorway'
     )
 
 
+from spatial_memory.execution_timing import measured_motion
+
+
+@measured_motion
 def _spin_ros(client, turn):
     from nav2_msgs.action import Spin
     from rclpy.action import ActionClient
@@ -112,6 +109,8 @@ def _frame(client, direction, start, turn, status, reason):
         'observation_id': obs.observation_id,
         'image_id': metadata['image_id'], 'capture_session_id': metadata['capture_session_id'],
         'episode': obs.episode, 'stamp': metadata['stamp'],
+        'frame_id': metadata['frame_id'], 'width': metadata['width'], 'height': metadata['height'],
+        'image_order': [direction],
         'image': base64.b64encode(jpeg).decode(),
     }
 

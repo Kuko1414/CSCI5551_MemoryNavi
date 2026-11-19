@@ -1,11 +1,19 @@
 """Operator-side ROS subprocess transport, independent of the agent's tools."""
-import json,subprocess
+import json,os,subprocess
 
 
 class RosIO:
-    def __init__(self,container='csci5551-room-memory',entrypoint='/usr/local/bin/room-memory-entrypoint',geometry=None):
-        self.container=container;self.entrypoint=entrypoint;self.geometry=geometry
-    def command(self,script,*args):return ['docker','exec','-i',self.container,self.entrypoint,'python3',script,*args]
+    def __init__(self,container='csci5551-room-memory',entrypoint=None,geometry=None,runtime=None):
+        self.runtime=runtime or os.getenv('ROBOT_RUNTIME','docker')
+        if self.runtime not in ('docker','local'):raise ValueError('unsupported_evaluation_runtime')
+        self.container=container
+        self.entrypoint=entrypoint or os.getenv(
+            'ROBOT_ROS_ENTRYPOINT' if self.runtime=='local' else 'ROBOT_DOCKER_ENTRYPOINT',
+            '/usr/local/bin/sim-entrypoint.sh' if self.runtime=='local' else '/usr/local/bin/room-memory-entrypoint')
+        self.geometry=geometry
+    def command(self,script,*args):
+        command=[self.entrypoint,'python3',script,*args]
+        return command if self.runtime=='local' else ['docker','exec','-i',self.container,*command]
     def call(self,payload,timeout=None):
         args=self.command('/project/scripts/robot_geometry.py')
         if self.geometry:args+=['--geometry',self.geometry]

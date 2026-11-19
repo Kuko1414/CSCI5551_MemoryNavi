@@ -7,7 +7,7 @@ import json
 import sys
 
 if __name__ != '__main__':
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import start_ros_process, terminate_process
 
 
 ROS_COMMAND = """\
@@ -47,12 +47,11 @@ async def publish_velocity(linear: float, angular: float) -> dict:
     """
     global _process
     if _process is None:
-        _process = await asyncio.create_subprocess_exec(
-            *ros_command('agent/tools/publish_velocity.py', ROS_COMMAND),
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            **SUBPROCESS_OPTIONS,
-        )
+        _process = await start_ros_process('agent/tools/publish_velocity.py', ROS_COMMAND)
+    from ..task_state import CURRENT_TASK
+    state = CURRENT_TASK.get()
+    if state is not None and (linear or angular):
+        state.motion_generation += 1
     return await _send_velocity(linear, angular)
 
 
@@ -69,15 +68,20 @@ async def pause_velocity():
 async def close_velocity():
     global _process
     if _process is not None:
-        _process.stdin.close()
-        await _process.wait()
-        _process = None
+        try:
+            _process.stdin.close()
+            await asyncio.wait_for(_process.wait(), 2.)
+        finally:
+            await terminate_process(_process)
+            _process = None
 
 
 @asynccontextmanager
 async def velocity_lifespan(app=None):
-    yield
-    await close_velocity()
+    try:
+        yield
+    finally:
+        await close_velocity()
 
 
 def run_ros():

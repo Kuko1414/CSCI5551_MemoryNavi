@@ -69,7 +69,7 @@ class Snapshot:
         if version==2:
             from .schema import validate_record
             validate_record(self.manifest,'manifest')
-            actual={str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and p!=root/'manifest.json'}
+            actual={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p!=root/'manifest.json'}
             if actual!=set(self.manifest['files']):raise ValueError('snapshot_file_inventory_mismatch')
             base={k:v for k,v in self.manifest.items() if k!='snapshot_id'}
             if hashlib.sha256(json_bytes(base)).hexdigest()[:20]!=self.manifest['snapshot_id']:raise ValueError('snapshot_identity_mismatch')

@@ -4,9 +4,10 @@ from __future__ import annotations
 import asyncio
 import json
 import sys
+from typing import Literal
 
 if __name__ != '__main__':
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import run_ros_json
     from .publish_velocity import pause_velocity
 
 
@@ -21,7 +22,9 @@ exec /usr/bin/python3 agent/tools/stop.py
 """
 
 
-async def stop(enabled: bool = False, finish: bool = False, report: str = '') -> dict:
+async def stop(enabled: bool = False, finish: bool = False, report: str = '',
+               outcome: Literal['completed', 'incomplete'] = 'incomplete',
+               observation_id: int | None = None, image_id: str | None = None) -> dict:
     """Set the bottom-level motor-enable flag and report pose and velocity.
 
     Args:
@@ -31,6 +34,9 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '') ->
             incomplete/blocked result. False for initial or intermediate stops.
         report: Final report when finish=True, including actual visual frame,
             measured target distance, completion and any unmet requirements.
+        outcome: Explicit completed or incomplete declaration; defaults incomplete.
+        observation_id: Confirmation frame already seen after the last movement.
+        image_id: Preferred unique image ID of that confirmation frame.
 
     Returns:
         Motion-enable state, stationary pose, measured velocity and observation
@@ -38,23 +44,25 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '') ->
         velocity command. Stopping also cancels active Nav2 navigation and backup.
         finish=True ends the Agno run after the actual stop result is returned.
     """
+    if finish and enabled:
+        raise ValueError('finish_requires_disabled_motion')
+    if outcome not in ('completed', 'incomplete'):
+        raise ValueError('invalid_finish_outcome')
     await pause_velocity()
-    process = await asyncio.create_subprocess_exec(
-        *ros_command('agent/tools/stop.py', ROS_COMMAND),
-        stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS,
-    )
-    stdout, _ = await process.communicate(json.dumps(enabled).encode())
-    result = json.loads(stdout)
-    if finish:
-        result.update(task_finished=True, report=report)
+    result = await run_ros_json('agent/tools/stop.py', ROS_COMMAND, enabled)
+    if finish and result.get('status') == 'stopped' and result.get('motion_enabled') is False:
+        result.update(task_finished=True, report=report, outcome=outcome,
+                      confirmation_observation_id=observation_id, confirmation_image_id=image_id)
+        from ..task_state import CURRENT_TASK
+        state = CURRENT_TASK.get()
+        if state is not None:
+            state.record_finish(result, outcome, observation_id, image_id, report)
     return result
 
 
 def finish_stop(fc):
     """Use Agno's native per-call stop flag after the motor command completes."""
-    finished = fc.arguments.get('finish', False) and not fc.arguments.get('enabled', False)
+    finished = isinstance(fc.result, dict) and fc.result.get('task_finished') is True
     fc.function.stop_after_tool_call = finished
     fc.function.show_result = finished
 
@@ -70,6 +78,7 @@ def stop_ros(enabled):
     import rclpy
     from action_msgs.srv import CancelGoal
     from room_memory.ros_client import RosClient, pose_xyyaw
+    from spatial_memory.execution_timing import execution_phase
 
     rclpy.init()
     client = RosClient('agno_stop')
@@ -78,13 +87,16 @@ def stop_ros(enabled):
         for action in ('/navigate_to_pose', '/backup', '/drive_on_heading', '/spin'):
             cancel = client.create_client(CancelGoal, action + '/_action/cancel_goal')
             client.service(cancel, CancelGoal.Request())
-    obs = client.await_stationary(client.get_clock().now().nanoseconds)
+    with execution_phase(client, 'settling'):
+        obs = client.await_stationary(client.get_clock().now().nanoseconds)
     result = {
         'status': 'enabled' if enabled else 'stopped',
         'motion_enabled': enabled,
         'pose': pose_xyyaw(obs.pose),
         'velocity': {'linear': obs.velocity.linear.x, 'angular': obs.velocity.angular.z},
         'observation_id': obs.observation_id,
+        'episode': obs.episode,
+        'capture_session_id': client.observation_metadata(obs)['capture_session_id'],
     }
     client.close()
     rclpy.shutdown()

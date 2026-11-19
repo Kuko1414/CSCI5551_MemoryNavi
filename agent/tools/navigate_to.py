@@ -8,7 +8,7 @@ import sys
 from typing import Literal
 
 if __name__ != '__main__':
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import run_ros_json
     from .publish_velocity import stop_velocity
     from .motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from .body_geometry import read_body_scan
@@ -63,21 +63,16 @@ async def navigate_to(
         automatic retreat is added. Nav2 reports its actual action result.
     """
     await stop_velocity()
-    process = await asyncio.create_subprocess_exec(
-        *ros_command('agent/tools/navigate_to.py', ROS_COMMAND),
-        stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS,
-    )
-    stdout, stderr = await process.communicate(json.dumps({
+    return await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, {
         'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
         'direction': direction, 'distance': distance,
-    }).encode())
-    if process.returncode:
-        raise RuntimeError(f'navigate_to ROS process exited with code {process.returncode}:\n{stderr.decode().strip()}')
-    return json.loads(stdout)
+    })
 
 
+from spatial_memory.execution_timing import measured_motion, execution_phase
+
+
+@measured_motion
 def _reverse_ros(client, distance, speed, cancelled=lambda:False):
     from nav2_msgs.action import BackUp
     from rclpy.action import ActionClient
@@ -101,6 +96,7 @@ def _reverse_ros(client, distance, speed, cancelled=lambda:False):
         action.destroy()
 
 
+@measured_motion
 def _forward_ros(client, distance, speed):
     from nav2_msgs.action import DriveOnHeading
     from rclpy.action import ActionClient
@@ -127,14 +123,21 @@ def _local_ros(client, start, computation, linear):
     from room_memory.ros_client import pose_xyyaw
 
     reverse = computation['reverse']
+    actions = []
     if not reverse:
         turn = math.atan2(computation['target'][1]-start[1], computation['target'][0]-start[0])-start[2]
         turn = math.atan2(math.sin(turn), math.cos(turn))
         if abs(turn) > YAW_TOLERANCE_RAD:
             rotation = _spin_ros(client, turn)
+            actions.append(dict(action='spin', nav2_status=rotation['status'], start_pose=start,
+                                requested_turn_rad=turn))
             if rotation['status'] != 4:
-                return {**rotation,'arrived':False,'reason':'nav2_spin_not_completed'}, computation, linear
+                return {**rotation,'arrived':False,'reason':'nav2_spin_not_completed',
+                        'actions':actions}, computation, linear
     pose = pose_xyyaw(client.await_stationary(client.get_clock().now().nanoseconds).pose)
+    if actions:
+        actions[-1].update(pose=pose, actual_distance_m=math.dist(start[:2],pose[:2]),
+            actual_turn_rad=math.atan2(math.sin(pose[2]-start[2]),math.cos(pose[2]-start[2])))
     body, scan = read_body_scan(client)
     sweep = body.options(scan, pose, computation['planned_distance_m'])['back' if reverse else 'front']
     distance = sweep['planned_distance_m']
@@ -142,9 +145,11 @@ def _local_ros(client, start, computation, linear):
                    'body_sweep':sweep, 'reason':'current_lidar_body_sweep'}
     linear = min(linear, sweep['stopping_speed_m_s'])
     if distance == 0.:
-        return dict(status=6,arrived=False,reason='no_measured_body_travel'), computation, linear
+        return dict(status=6,arrived=False,reason='no_measured_body_travel',actions=actions), computation, linear
     result = _reverse_ros(client,distance,linear) if reverse else _forward_ros(client,distance,linear)
-    return result, computation, linear
+    actions.append(dict(action='backup' if reverse else 'drive_on_heading',nav2_status=result['status'],
+                        start_pose=pose,requested_distance_m=distance,linear_m_s=linear))
+    return {**result,'actions':actions}, computation, linear
 
 
 def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4):
@@ -194,9 +199,15 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
         else:
             tree = '/project/configs/navigate_body.xml'
             goal_yaw = math.atan2(y-start[1],x-start[0])
-            result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
+            with execution_phase(client):
+                result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
         obs = client.await_stationary(client.get_clock().now().nanoseconds) if local else client.observe()
         pose = pose_xyyaw(obs.pose)
+        if result.get('actions') and 'pose' not in result['actions'][-1]:
+            action = result['actions'][-1]
+            action.update(pose=pose,actual_distance_m=math.dist(action['start_pose'][:2],pose[:2]),
+                actual_turn_rad=math.atan2(math.sin(pose[2]-action['start_pose'][2]),
+                                          math.cos(pose[2]-action['start_pose'][2])))
         distance_to_target = math.hypot(x - pose[0], y - pose[1])
         result['arrived'] = result['arrived'] and distance_to_target <= XY_TOLERANCE_M
     finally:

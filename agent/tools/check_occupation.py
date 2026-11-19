@@ -6,7 +6,7 @@ import json
 import math
 
 if __name__ != '__main__':
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import run_ros_json
     from .motion_geometry import DIRECTION_ANGLES
     from .body_geometry import read_body_geometry
 else:
@@ -46,13 +46,7 @@ async def check_occupation() -> dict:
         A single horizontal scan cannot guarantee physical collision freedom.
         The tool does not move, turn or stop the robot.
     """
-    process = await asyncio.create_subprocess_exec(
-        *ros_command('agent/tools/check_occupation.py', ROS_COMMAND),
-        stdout=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS,
-    )
-    stdout, _ = await process.communicate()
-    return json.loads(stdout)
+    return await run_ros_json('agent/tools/check_occupation.py', ROS_COMMAND)
 
 
 def summarize_scan(scan):

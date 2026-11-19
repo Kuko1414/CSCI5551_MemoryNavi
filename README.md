@@ -14,7 +14,9 @@ The latest qualification found three unambiguous successes out of five navigatio
 
 Phase two compares `task_only`, `complete`, and `selective` memory with the same model and executor: **12 pilot runs + 60 matched trials**. The `work/phase2-memory` implementation now provides a versioned apartment snapshot, synchronized image IDs, shared approach geometry, 14 candidate tasks, and an independent evaluation runner. The snapshot contains 8 regions, 194 objects and 240 RGB-D bundles; 37 objects have visually verified evidence. Full images ship separately in a checksummed archive; install it before loading the real snapshot in a new checkout. A small synthetic fixture is included in Git.
 
-The teammate's policy restrictions, bounded image history and structured research lifecycle are still pending. All 14 tasks have a planned candidate, but physical motion diagnostics still timed out; planning is not navigation success. No phase-two model trials have run. See the [data and image contract](docs/SPATIAL_MEMORY_V2.md), [agent handoff](docs/PHASE2_B345_HANDOFF.md), and [validation report](docs/PHASE2_B345_VALIDATION.md).
+The task lifecycle, three actual memory inputs and policy-scoped queries are implemented. The policy integration passed 58 offline regressions; full-apartment native request captures contain 0, 194 and 75 semantic objects for task-only, complete and selective respectively. See [memory policies and reproducible examples](docs/MEMORY_POLICIES.md). Structured tasks apply a [four-image/four-round context window](docs/CONTEXT_WINDOW.md) and expose [one bounded navigation recovery](docs/NAVIGATION_RECOVERY.md). All six live development runs are complete: navigation success **0/6**, all parked, zero contacts. Four ended without finish after hitting the 8192 output-token cap; two exhausted a task budget. Actual-input, policy and context audits passed. See the [live integration report](PROGRESS.md). This OpenRouter/DeepInfra smoke batch is separate from the unrun Spark 12+60 research matrix. All 14 tasks have a planned candidate, but planning is not navigation success. See the [data and image contract](docs/SPATIAL_MEMORY_V2.md), [agent handoff](docs/PHASE2_B345_HANDOFF.md), and [validation report](docs/PHASE2_B345_VALIDATION.md).
+
+On 2026-11-18, the user requested removal of the output-token cap. The agent sends no explicit output-token limit and uses the model service's defaults and available context. The six runs above used the archived v1 profile; the v2 retest is in progress and its failures remain separate. Test code, diagnostic launchers and raw artifacts are kept locally at the user's request; this source delivery contains the implementation and interface documentation.
 
 The integration branch is `work/phase2-memory`. Download the full RGB-D package from the [private handoff release](https://github.com/Kuko1414/CSCI5551_MemoryNavi/releases/tag/phase2-handoff-20261115), then follow the [snapshot installation commands](docs/SPATIAL_MEMORY_V2.md#文件与加载). Repository access is required. The release is for team integration; it does not certify completed navigation experiments.
 
@@ -60,19 +62,20 @@ Run a task from the host:
 uv run --locked python main.py "Find the refrigerator in the kitchen, approach it, confirm it in the current image, and stop."
 ```
 
-`main.py` executes a task and exits; it does not open a chat window or start ROS/model services. Without an argument it runs the code-defined room-memory query. The programmatic entrypoints are `agent.run_task()` and `agent.arun_task()`.
+`main.py` executes a task and exits with a structured result; it does not start ROS/model services. Without an argument it runs the code-defined room-memory query. The lifecycle entrypoints are `agent.start_task()` and `agent.astart_task()`; see the [task contract](docs/START_TASK.md). Use `--policy task_only`, `--policy complete` or `--policy selective` with an installed v2 snapshot for policy integration. Each structured request retains the latest observation group and matching projection (at most four images), four complete decision rounds, the task and measured progress. Interface capability checks include bounded history; live navigation and experiment profiles still need qualification.
 
 ```python
-from agent import run_task
+from agent import start_task
 
-result = run_task(
-    "Observe without moving, query the known rooms, and stop.",
-    session_id="observation-demo",
+result = start_task(
+    "Observe without moving, query the known rooms, then finish with an incomplete stop report.",
+    policy="development",
+    limits={"max_requests": 40, "wall_seconds": 1200, "online_seconds": 720},
 )
-print(result.content)
+print(result.status, result.report, result.artifact_dir)
 ```
 
-Each call constructs the native agent and preloads the selected skill. Reusing a session ID continues its text history. The optional interactive CLI is `uv run --locked python -m agent.cli`; the optional AgentOS service is separate.
+Each call constructs the native agent and preloads the selected skill. A new session is the default; development mode can continue database history with an explicit session ID. Research policies always isolate database history, including explicitly reused IDs. Legacy `run_task/arun_task` calls retain their `RunOutput` return type without research arguments. The optional interactive CLI is `uv run --locked python -m agent.cli`; the optional AgentOS service is separate.
 
 Stop the robot and stack:
 
@@ -89,10 +92,11 @@ The service disables motion immediately; the agent's `stop` tool also cancels it
 |---|---|
 | `get_observation` | Current RGB, actual pose/frame ID, optional body turns and doorway views; stores matching RGB-D |
 | `navigate_to` | Known map coordinates or computed relative motion, executed by Nav2 |
+| `recover_navigation` | One measured exit: optional backup up to 0.30 m at 0.05 m/s, one side turn and forward step up to 0.40 m, then park and observe; reports moved/blocked/failed |
 | `pose_projection` | Known-point distance, or same-frame RGB bbox/depth projection with a crop and approach point |
 | `check_occupation` | Lidar sectors and whole-body local movement estimates |
 | `stop` | Motor disable/cancellation; `finish=True` ends the run after stopping |
-| `query_room_memory` | Read-only query of geometric regions and existing semantic files |
+| `query_room_memory` | Read-only public geometry and authorized semantics; selective `expand=True` adds one room |
 
 Tools run through [run_ros_tool.py](scripts/run_ros_tool.py), which loads the ROS package before exposing sibling tool modules. This prevents the host-only `agent/tools/room_memory.py` toolkit from shadowing ROS in a bind-mounted checkout.
 

@@ -10,7 +10,7 @@ if __name__ != '__main__':
     import base64
     from agno.media import Image
     from agno.tools.function import ToolResult
-    from ..ros_transport import SUBPROCESS_OPTIONS, ros_command
+    from ..ros_transport import run_ros_json
 
 
 ROS_COMMAND = """\
@@ -57,17 +57,10 @@ async def pose_projection(x: float | None = None, y: float | None = None,
         selected a wall or floor instead of the intended object.
         The tool does not move, turn or stop the robot.
     """
-    process = await asyncio.create_subprocess_exec(
-        *ros_command('agent/tools/pose_projection.py', ROS_COMMAND),
-        stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS,
-    )
     request = {'x': x, 'y': y}
     if bbox is not None:
         request = dict(observation_id=observation_id, bbox=bbox, standoff=standoff,image_id=image_id)
-    stdout, _ = await process.communicate(json.dumps(request).encode())
-    result = json.loads(stdout)
+    result = await run_ros_json('agent/tools/pose_projection.py', ROS_COMMAND, request)
     if result.get('status')=='error':return result
     if bbox is not None:
         images = result.pop('images')
