@@ -62,11 +62,28 @@ async def navigate_to(
         uses the configured braking model. No fixed clearance threshold or
         automatic retreat is added. Nav2 reports its actual action result.
     """
+    from ..task_state import CURRENT_TASK
+    state = CURRENT_TASK.get()
+    if state and state.memory_view and x is not None and y is not None and not (direction or reverse):
+        # A model can copy an object center from its view into this older waypoint tool.
+        # Return the matching authorized ID so the next action uses the B3 planner.
+        view = state.memory_view
+        for rid in view.selected:
+            for obj in view.store.rooms[rid]['objects']:
+                if math.dist(obj['position'][:2], (x, y)) <= .015:
+                    return dict(arrived=False, status='object_center', object_id=obj['id'],
+                                reason='Use approach_target with this object_id to compute a free standpoint.')
     await stop_velocity()
-    return await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, {
+    result = await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, {
         'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
         'direction': direction, 'distance': distance,
     })
+    if not result.get('arrived'):
+        from .get_observation import get_observation
+        if state:
+            frame = await state.tool_hook('get_observation', get_observation, {'direction':'front'})
+            result['observation'] = json.loads(frame.content)
+    return result
 
 
 from spatial_memory.execution_timing import measured_motion, execution_phase
@@ -194,13 +211,19 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
             previous.append((writer, [ParameterMessage(name=name,value=value) for name,value in zip(names,values)]))
             client.service(writer, SetParameters.Request(parameters=[p.to_parameter_msg() for p in parameters]))
         if local:
-            result, computation, linear = _local_ros(client,start,computation,linear)
+            try:
+                result, computation, linear = _local_ros(client,start,computation,linear)
+            except (TimeoutError, RuntimeError) as exc:
+                result = dict(status='error', arrived=False, reason=str(exc))
             x,y = computation['target']
         else:
             tree = '/project/configs/navigate_body.xml'
             goal_yaw = math.atan2(y-start[1],x-start[0])
             with execution_phase(client):
-                result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
+                try:
+                    result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
+                except (TimeoutError, RuntimeError) as exc:
+                    result = dict(status='error', arrived=False, reason=str(exc))
         obs = client.await_stationary(client.get_clock().now().nanoseconds) if local else client.observe()
         pose = pose_xyyaw(obs.pose)
         if result.get('actions') and 'pose' not in result['actions'][-1]:

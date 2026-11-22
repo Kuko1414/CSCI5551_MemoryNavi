@@ -10,7 +10,17 @@ def freeze_budget(records):
 def freeze_single_model_budget(records):
     """A separately labeled 12-record phase-two budget; does not replace the 24-run study."""
     normalized=[{**r,'status':'stopped' if r['status']=='completed' else r['status']} for r in records]
-    return {**_freeze(normalized,1),'scope':'single_model_phase2'}
+    result = {**_freeze(normalized,1),'scope':'single_model_phase2'}
+    result['pilot_not_completed_count'] = result['pilot_failed_count']
+    if all('independent_success' in r for r in records):
+        verdicts = [r['independent_success'] for r in records]
+        result.update(pilot_failed_count=sum(v is False for v in verdicts),
+                      pilot_pending_review=sum(v is None for v in verdicts),
+                      pilot_success_count=sum(v is True for v in verdicts),
+                      failure_count_basis='independent_score')
+    else:
+        result['failure_count_basis'] = 'legacy_agent_terminal_status'
+    return result
 
 
 def _freeze(records,model_count):

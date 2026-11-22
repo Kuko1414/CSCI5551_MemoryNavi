@@ -25,7 +25,7 @@ uv run --locked python main.py "Find the refrigerator and stop after confirming 
 
 ## 统一输入
 
-每次原生 OpenAILike 请求发送前，公开异步客户端的 HTTP 适配层插入一个 `<room_memory>` system 块。块内使用排序键、无额外空白的 UTF-8 JSON；同一请求只有一个块，不写回 Agno 内部历史。外层 `schema_version=1` 是视图封装版本，房间、对象和连接继续使用[空间记忆 v2](SPATIAL_MEMORY_V2.md)记录。
+每次请求在开头的 system 消息中包含一个 `<room_memory>` 块。在线视图 `schema_version=2` 取自固定快照，使用短坐标和语义字段。原始碰撞几何、采集变换和证据供 ROS 和评分使用。已安装的快照在任务启动时读取 JSON，完整包校验在安装时执行。
 
 | 字段 | 含义 |
 |---|---|
@@ -34,7 +34,7 @@ uv run --locked python main.py "Find the refrigerator and stop after confirming 
 | `current_room_id` | 当前 pose 对应的公共区域ID；无法定位为 null |
 | `selected_room_ids` | 已授权的房间，稳定排序 |
 | `has_more` | selective 是否仍有可显式扩展的房间 |
-| `public_geometry` | 同快照公共区域、障碍、通道与观察点；无房间用途／对象标签 |
+| `public_geometry` | 公共区域 ID、门的两侧接近位置和观察点 |
 | `semantic_memory` | `rooms`、`connections`、`unassigned_objects` 三个数组 |
 
 | 策略 | 先验语义输入及查询范围 |
@@ -57,7 +57,7 @@ query_room_memory(kind="room", record_id="r3")
 query_room_memory(kind="room", expand=True)
 ```
 
-空查询、猜对象ID、按房间ID或关键词查询均在同一授权视图内过滤，不能隐式扩展。未授权房间仍可返回公共几何，但 `semantic=null`、`objects=[]`。task_only／complete 拒绝扩展。活动任务的视图优先于 Toolkit 构造参数和环境变量；研究任务尚未初始化视图时明确拒绝，不回退开发全量查询。
+研究模式的房间查询返回区域 ID、观察点和授权范围内的对象 ID。按对象 ID 检索可获得其名称、属性及关系。用 `approach_target(object_id=...)` 接近已知目标，或传入当前图像的 `image_id` 和原图 0–1000 坐标框。工具会规划落脚点、执行完整位姿并返回新的前视图。
 
 工具返回 `policy`、`snapshot_id`、`memory_view_id`、`selected_room_ids`、`has_more` 和实际 `semantic_record_ids`；`semantic_counts` 只统计当前授权记录。显式扩展另返回 `added_room_id` 和状态（`expanded`、`no_more_rooms` 或 `policy_disallows_expansion`）。
 
@@ -71,7 +71,7 @@ query_room_memory(kind="room", expand=True)
 
 查询结果通过原生 `ToolResult` 的 JSON 文本返回，避免 Python dict repr 混入工具历史；直接 Python 查询仍返回 dict。API 原始 usage 继续单独保存，JSON 字节数不估算为 tokens。工件不记录凭据或请求 headers。
 
-## 完整公寓输入实例与验收
+## 11月18日旧视图的输入实例与验收
 
 已补装发布包并校验快照 `0ccffe17f2f1a08721e3`：8区域、194对象、7连接、240组RGB-D，其中37个对象有已审核视觉证据。目录完整不表示所有对象均逐一视觉审核。
 

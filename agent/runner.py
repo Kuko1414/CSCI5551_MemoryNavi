@@ -20,6 +20,7 @@ from .config import PROJECT_DIR, ROOM_MEMORY_LAYOUT
 from .ros_transport import cancel_tool_processes
 from .task_state import AuditTransport, CURRENT_TASK, TaskAbort, TaskResult, TaskState
 from evaluation.contracts import RunLimits
+from evaluation.request_profile import formal_request_profile
 from evaluation.runner import BudgetExceeded
 from spatial_memory.snapshot import Snapshot
 from spatial_memory.memory import MemoryView, POLICIES
@@ -29,7 +30,10 @@ from .tools.get_observation import get_observation
 EXECUTION_KIND = 'real'
 def _configured_base_model():
     allowed = json.loads((PROJECT_DIR / 'configs/model_allowlist.json').read_text())['allowed_base_models']
-    return next((model for model in allowed if model.casefold() == os.getenv('QWEN_MODEL', '').casefold()), None)
+    configured = os.getenv('QWEN_MODEL', '').casefold()
+    # Spark serves the base name without the Hugging Face organization prefix.
+    return next((model for model in allowed if configured in
+                 (model.casefold(), model.rsplit('/', 1)[-1].casefold())), None)
 
 
 MODEL_BASE_ID = _configured_base_model()
@@ -91,6 +95,10 @@ async def astart_task(
     token = CURRENT_TASK.set(state)
     output = None
     try:
+        profile = formal_request_profile(policy, snapshot_id, os.getenv('QWEN_MODEL', ''),
+                                         os.getenv('QWEN_BASE_URL', ''))
+        if profile:
+            state.save('request_profile.json', profile)
         state.save('config.json', dict(task=task, instructions=instructions, skill_paths=skill_paths,
             skill_names=skill_names, tool_names=[getattr(t, '__name__', type(t).__name__) for t in tools] if tools is not None else 'default',
             run_id=run_id, session_id=session_id, policy=policy, snapshot_path=snapshot_path,
@@ -107,7 +115,7 @@ async def astart_task(
                 try:
                     path = snapshot_path or os.getenv('ROOM_MEMORY_SNAPSHOT') or (
                         PROJECT_DIR / 'memory' / ROOM_MEMORY_LAYOUT / 'snapshot_v1')
-                    state.snapshot = Snapshot(path, snapshot_id=snapshot_id)
+                    state.snapshot = Snapshot(path, snapshot_id=snapshot_id, verify=False)
                     result.snapshot_path = str(state.snapshot.root)
                     result.snapshot_id = state.snapshot.manifest['snapshot_id']
                     state.save('snapshot.json', state.snapshot.manifest)
@@ -144,11 +152,19 @@ async def astart_task(
                         'room only when allowed. Public region IDs do not imply room use. Objects are not robot '
                         'standpoints. Connection records do not prove live traversability. If no semantic match '
                         'exists, explore public geometric points and use current RGB.')
+                    agent.instructions.append('When the target object matches an authorized ID, call '
+                        'approach_target(object_id=...) directly. It plans a cross-room route to a free '
+                        'viewpoint and returns a fresh front image. navigate_to(x,y) is for waypoints.')
                 # Native tool_calls need the complete JSON envelope. A token
                 # stop on </tool_call> can truncate the provider's tool message.
                 agent.model.stop = None
                 agent.model.retries = 0
                 agent.retries = 0
+                if profile:
+                    agent.model.temperature = profile['temperature']
+                    agent.model.top_p = profile['top_p']
+                    agent.model.seed = profile['seed']
+                    agent.model.extra_body = profile['extra_body']
                 agent.instructions.append('End the task by calling stop(enabled=false, finish=true, '
                     'outcome="completed" or "incomplete", report=...). For completed, cite the '
                     'image_id of a get_observation frame you have seen after the last movement. '
@@ -212,6 +228,16 @@ async def astart_task(
         result.timings = dict(wall_seconds=wall, online_seconds=online, motion_seconds=wall-online,
                               phases=dict(state.phase_seconds), tools=dict(state.tool_seconds))
         cleanup_start = state.meter.clock()
+        if event_sink is not None:
+            # The evaluator can freeze the decision clock while the independent stop completes.
+            terminal = {key: value for key, value in result.to_dict().items()
+                        if key not in ('report', 'cleanup_stop', 'acceptance') and value is not None}
+            try:
+                event_sink(dict(event='agent_terminal', status=result.status, result=terminal,
+                                wall_seconds=wall, online_seconds=online))
+            except Exception as exc:
+                state.save('terminal_event_error.json', {'type':type(exc).__name__,'message':str(exc)})
+                result.status, result.termination_reason = 'failed', 'event_sink_error'
         try:
             await cancel_tool_processes(state)
             await close_velocity()

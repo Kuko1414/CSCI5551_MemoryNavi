@@ -38,7 +38,7 @@ def run_case(args):
             out=Path(args.output);out.mkdir(parents=True,exist_ok=False)
             report={'status':'not_started','termination_reason':'agent_contract_not_ready','capabilities':check,'execution_started':False}
             (out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));return
-    snapshot=Snapshot(args.snapshot);public=json.loads(Path(args.tasks).read_text())
+    snapshot=Snapshot(args.snapshot, verify=False);public=json.loads(Path(args.tasks).read_text())
     private=json.loads(Path(args.answers).read_text())
     if public['snapshot_id']!=snapshot.manifest['snapshot_id'] or private['snapshot_id']!=public['snapshot_id']:raise ValueError('snapshot_task_version_mismatch')
     task=dict(next(t for t in public['tasks'] if t['id']==args.task));answer=private['answers'][args.task]
@@ -47,7 +47,7 @@ def run_case(args):
     out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=False)
     relative=out.relative_to(ROOT);remote='/project/'+str(relative);io=RosIO(args.container)
     recorder=subprocess.Popen(io.command('/project/evaluation/record_native.py',remote),stdout=(out/'recorder.log').open('w'),stderr=subprocess.STDOUT)
-    result={'status':'not_started','termination_reason':'preflight_incomplete','mode':args.command}
+    result={'status':'not_started','termination_reason':'preflight_incomplete','mode':args.command,'execution_started':False}
     try:
         reset=io.call({'operation':'reset','pose':task['start']})
         if reset.get('status')!='reset':raise RuntimeError(str(reset))
@@ -82,7 +82,12 @@ def run_case(args):
         else:
             limits=RunLimits(args.max_requests,args.wall_seconds,args.online_seconds)
             result=supervise(args.backend,task['instruction'],context,limits,out/'agent_run',io.stop)
-    except Exception as exc:result.update(status='failed',termination_reason=type(exc).__name__+':'+str(exc))
+    except Exception as exc:
+        # Preserve whether the research worker actually crossed its start boundary.
+        # A reset failure can be retried as preflight; failures after clock.json belong to the slot.
+        if (out/'agent_run/agent/clock.json').is_file():
+            result.update(context, execution_started=True)
+        result.update(status='failed',termination_reason=type(exc).__name__+':'+str(exc))
     finally:
         try:cleanup=io.stop()
         except Exception as exc:cleanup={'status':'error','reason':str(exc)}

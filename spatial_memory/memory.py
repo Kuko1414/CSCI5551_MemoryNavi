@@ -162,10 +162,31 @@ class MemoryView:
 
     def payload(self):
         semantic = self.semantic()
-        result = dict(schema_version=1, policy=self.policy, snapshot_id=self.snapshot_id,
+        def compact_object(obj):
+            row = {k:obj[k] for k in ('id','room_id','label','aliases','attributes') if k in obj}
+            if 'position' in obj:
+                row['object_center_xy'] = [round(v, 2) for v in obj['position'][:2]]
+            if obj.get('relations'):
+                row['relations'] = [{k:r[k] for k in ('relation','object_id')} for r in obj['relations']]
+            return row
+
+        geometry = self.store.geometry or {}
+        public = dict(
+            rooms=[r['id'] for r in geometry.get('rooms', [])],
+            waypoints=[dict(id=w['id'],room_id=w['room_id'],xy=[round(v,2) for v in w['position']])
+                       for w in geometry.get('waypoints', [])],
+            portals=[dict(id=e['id'],rooms=e['rooms'],
+                          sides={a['room_id']:[round(v,2) for v in a['position']] for a in e.get('approach_poses', [])})
+                     for e in geometry.get('portals', [])])
+        rooms = [{**{k:r[k] for k in ('room_id','label','aliases') if k in r},
+                  'objects':[compact_object(o) for o in r['objects']]} for r in semantic['rooms']]
+        edges = [{k:e[k] for k in ('id','rooms','direction','status','traversability') if k in e}
+                 for e in semantic['connections']]
+        result = dict(schema_version=2, policy=self.policy, snapshot_id=self.snapshot_id,
                       current_room_id=self.current_room, selected_room_ids=semantic['selected_room_ids'],
-                      has_more=semantic['has_more'], public_geometry=copy.deepcopy(self.store.geometry),
-                      semantic_memory={k: semantic[k] for k in ('rooms', 'connections', 'unassigned_objects')})
+                      has_more=semantic['has_more'], public_geometry=public,
+                      semantic_memory=dict(rooms=rooms,connections=edges,
+                                           unassigned_objects=[compact_object(o) for o in semantic['unassigned_objects']]))
         result['memory_view_id'] = hashlib.sha256(serialize(result).encode()).hexdigest()[:20]
         return result
 

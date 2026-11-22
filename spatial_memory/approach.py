@@ -104,17 +104,32 @@ def plan_approach(target,start,geometry,camera=None,planner=None,pose_check=None
         xy=tuple(round(x,4) for x in row['goal_pose'][:2])
         if xy in positions:extra.append(row)
         else:positions.add(xy);unique.append(row)
+    # A pose can be collision-free at its final yaw yet leave no room for the
+    # turn into it. Give the rotating padded footprint one map cell of slack
+    # when another planned endpoint offers it.
+    half_extents = np.max(np.abs(geometry['footprint']), axis=0) + geometry.get('footprint_padding', 0.)
+    turn_radius = math.hypot(*half_extents)
+    boxes = np.asarray(geometry['obstacles'], dtype=float).reshape(-1, 4)
     successes=[]
     for row in (unique+extra)[:max_plan_attempts]:
         remaining=timeout_s-(time.monotonic()-started)
         if remaining<=0:break
         response=planner(start,row['goal_pose'],remaining)
-        attempts.append({'goal_pose':row['goal_pose'],'status':response['status'],'reason':response.get('reason')})
+        xy = np.asarray(row['goal_pose'][:2])
+        turn_margin = None
+        if len(boxes):
+            delta = np.maximum(np.maximum(boxes[:, :2] - xy, xy - boxes[:, 2:]), 0.)
+            turn_margin = float(np.linalg.norm(delta, axis=1).min()) - turn_radius
+        attempt = {'goal_pose':row['goal_pose'],'status':response['status'],'reason':response.get('reason'),
+                   'turn_margin_m':turn_margin,'visible_samples':row['visibility'].get('visible_samples',0)}
+        attempts.append(attempt)
         if response['status']=='succeeded' and response.get('path'):
             path=response['path'];length=sum(math.dist(a[:2],b[:2]) for a,b in zip(path,path[1:]))
-            successes.append({**row,'path':path,'path_length_m':length})
+            attempt['path_length_m'] = length
+            successes.append({**row,'path':path,'path_length_m':length,'turn_margin_m':turn_margin})
     if successes:
-        best=min(successes,key=lambda r:(r['path_length_m'],-r['visibility'].get('visible_samples',0),*r['goal_pose']))
+        best=min(successes,key=lambda r:(r['turn_margin_m'] is not None and r['turn_margin_m'] < geometry.get('resolution',0.),
+                                        -r['visibility'].get('visible_samples',0),r['path_length_m'],*r['goal_pose']))
         return {**base,**best,'status':'ready','reason':'nav2_path_found','execution_allowed':backend=='nav2',
                 'attempts':attempts,'planning_wall_seconds':time.monotonic()-started}
     return {**base,'status':'no_path','reason':'sampled_candidates_exhausted_or_timeout','attempts':attempts,

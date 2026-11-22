@@ -21,7 +21,7 @@ def build(snapshot):
     if not lamps:raise ValueError('missing_verified_on_relation')
     lamp=sorted(lamps,key=lambda o:o['id'])[0];table=snapshot.objects[next(r['object_id'] for r in lamp['relations'] if r['relation']=='on')]
     spec=[
-      ('P01','pilot','direct','去厨房找到烤箱。',select('oven','r3'),'r6'),
+      ('P01','pilot','direct','去厨房找一台烤箱，嵌入式烤箱或台面微波炉均可。',select('oven','r3'),'r6'),
       ('P02','pilot','room','去东侧卧室找到单人扶手椅。',select('armchair','r7'),'r0'),
       ('P03','pilot','attribute','去西侧卧室找到白色储物柜。',select('cabinet','r6',{'color':'white'}),'r3'),
       ('P04','pilot','direct','去西侧卧室找到书桌。',select('desk','r6'),'r7'),

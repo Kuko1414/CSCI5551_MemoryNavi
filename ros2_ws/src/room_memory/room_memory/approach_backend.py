@@ -10,6 +10,7 @@ from action_msgs.srv import CancelGoal
 from .ros_client import RosClient,pose_xyyaw
 from spatial_memory.approach import plan_approach,crosses_portal,angle_difference
 from spatial_memory.frames import default_store,project_frame
+from spatial_memory.execution_timing import execution_phase
 
 
 class RosGeometry:
@@ -69,8 +70,12 @@ class RosGeometry:
         start=time.monotonic();before=pose_xyyaw(self.client.observe().pose)
         with self.motion_parameters():
             motion_start=time.monotonic()
-            outcome=self.client.navigate(goal,timeout=120.,simulation_time=True,
-                cancelled=lambda:time.monotonic()-start>wall_timeout_s,behavior_tree=str(self.root/'configs/navigate_body.xml'))
+            with execution_phase(self.client):
+                try:
+                    outcome=self.client.navigate(goal,timeout=120.,simulation_time=True,
+                        cancelled=lambda:time.monotonic()-start>wall_timeout_s,behavior_tree=str(self.root/'configs/navigate_body.xml'))
+                except (TimeoutError, RuntimeError) as exc:
+                    outcome=dict(status='error', arrived=False, reason=str(exc))
             motion_seconds=time.monotonic()-motion_start
         obs,meta=self.observation(save=True);pose=pose_xyyaw(obs.pose)
         position_error=math.dist(pose[:2],goal[:2]);yaw_error=abs(angle_difference(pose[2],goal[2]))

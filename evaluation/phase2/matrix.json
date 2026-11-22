@@ -5,10 +5,15 @@
   "executed_runs": 0,
   "execution_ready": false,
   "scope": "single_model_phase2",
-  "blockers": [
-    "agent_contract_not_ready",
-    "task_qualification_pending",
-    "pilot_budget_not_frozen"
+  "state": "schedule_template",
+  "pilot_requires": [
+    "frozen_source_profile_tasks",
+    "live_agent_preflight"
+  ],
+  "comparison_requires": [
+    "frozen_source_profile_tasks",
+    "scored_pilot",
+    "frozen_pilot_budget"
   ],
   "rows": [
     {

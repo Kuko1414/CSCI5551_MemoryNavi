@@ -2,7 +2,32 @@
 import importlib,importlib.util,json,os,signal,subprocess,sys,time
 from pathlib import Path
 from .contracts import RunLimits,check_backend
-from .runner import BudgetMeter,BudgetExceeded,ContractError
+from .runner import BudgetMeter,BudgetExceeded,ContractError,union_duration,CLEANUP_GRACE_SECONDS
+
+
+def finalize_interrupted_cost(result, folder, ended):
+    """Use the worker clock and completed execution intervals up to the parent's stop decision."""
+    clock=folder/'clock.json'
+    if not clock.exists():
+        result.update(execution_started=False)
+        return
+    wall=max(0.,ended-json.loads(clock.read_text())['start_monotonic'])
+    starts={};execution=[];requests=0
+    events=folder/'events.jsonl'
+    if events.exists():
+        with events.open() as stream:
+            for line in stream:
+                if not line.endswith('\n'):break
+                event=json.loads(line);stamp=event['monotonic_time']
+                if stamp>ended:break
+                if event['event']=='model_request_started':requests+=1
+                if event['event']=='phase_start' and event['phase'] in ('motion','settling'):
+                    starts[event['operation_id']]=stamp
+                if event['event']=='phase_end' and event['operation_id'] in starts:
+                    start=starts.pop(event['operation_id'])
+                    execution.append((start,start+min(event.get('execution_seconds',0.),stamp-start)))
+    result.update(execution_started=True,wall_seconds=wall,
+                  online_seconds=max(0.,wall-union_duration(execution)),model_requests=requests)
 
 
 def load_backend(name):
@@ -31,6 +56,15 @@ def supervise(backend,instruction,context,limits,output,stop_callback,mode='rese
         while result is None:
             result_path=output/'agent/result.json'
             if result_path.exists():result=json.loads(result_path.read_text());break
+            terminal_path=output/'agent/terminal.json'
+            if terminal_path.exists():
+                terminal=json.loads(terminal_path.read_text())
+                if process.poll() is not None or time.monotonic()-terminal['terminal_monotonic']>=CLEANUP_GRACE_SECONDS:
+                    result=terminal['result']
+                    result['agent_cleanup_error']='worker_exited' if process.poll() is not None else 'cleanup_timeout'
+                    break
+                time.sleep(.03)
+                continue
             if process.poll() is not None:
                 result={**context,'mode':mode,'status':'failed','termination_reason':'worker_exited_without_result','execution_started':True};break
             clock=output/'agent/clock.json';events=output/'agent/events.jsonl'
@@ -43,20 +77,20 @@ def supervise(backend,instruction,context,limits,output,stop_callback,mode='rese
                     if not line:break
                     if not line.endswith('\n'):cursor.seek(pos);break
                     event=json.loads(line);virtual_time[0]=event['monotonic_time'];meter.event(event)
+                if terminal_path.exists():continue
                 virtual_time[0]=time.monotonic();meter.check()
-            if time.monotonic()-began>limits.wall_seconds:raise BudgetExceeded('supervisor_wall_time_limit')
+            if meter is None and time.monotonic()-began>limits.wall_seconds:raise BudgetExceeded('supervisor_wall_time_limit')
             time.sleep(.03)
     except (BudgetExceeded,ContractError) as exc:
         result={**context,'mode':mode,'status':'budget_exhausted' if isinstance(exc,BudgetExceeded) else 'failed',
                 'termination_reason':str(exc),'requested_finish':False,'execution_started':True}
-        if meter is not None:
-            virtual_time[0]=time.monotonic();wall,online=meter.times();result.update(wall_seconds=wall,online_seconds=online,model_requests=meter.requests)
     except KeyboardInterrupt:
         result={**context,'mode':mode,'status':'cancelled','termination_reason':'operator_interrupt','requested_finish':False,'execution_started':True}
     except Exception as exc:
         result={**context,'mode':mode,'status':'failed','termination_reason':'supervisor_error:'+type(exc).__name__+':'+str(exc),
                 'requested_finish':False,'execution_started':True}
     finally:
+        ended=time.monotonic()
         if process.poll() is None:
             os.killpg(process.pid,signal.SIGTERM)
             try:process.wait(timeout=3.)
@@ -65,5 +99,7 @@ def supervise(backend,instruction,context,limits,output,stop_callback,mode='rese
         if cursor is not None:cursor.close()
         try:cleanup=stop_callback()
         except Exception as exc:cleanup={'status':'error','reason':str(exc)}
+    if 'online_seconds' not in result and result.get('execution_started'):
+        finalize_interrupted_cost(result,output/'agent',ended)
     result['cleanup_stop']=cleanup
     (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');return result

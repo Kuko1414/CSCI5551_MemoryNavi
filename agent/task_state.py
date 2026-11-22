@@ -288,8 +288,23 @@ class AuditTransport(httpx.AsyncBaseTransport):
     def __init__(self, state: TaskState, transport=None):
         self.state = state
         self.inner = transport or httpx.AsyncHTTPTransport()
+        self.format_repaired = False
 
     async def handle_async_request(self, request):
+        response = await self._send(request)
+        if self.format_repaired or not response.is_success:
+            return response
+        choices = response.json().get('choices') or []
+        if choices:
+            message = choices[0].get('message', {})
+            if '<tool_code>' in (message.get('content') or '') and not message.get('tool_calls'):
+                self.format_repaired = True
+                self.state.event(dict(event='tool_format_repair'))
+                await response.aclose()
+                return await self._send(request, repair=True)
+        return response
+
+    async def _send(self, request, repair=False):
         state = self.state
         body = json.loads(await request.aread())
         request_id = state.next_id('request')
@@ -302,6 +317,19 @@ class AuditTransport(httpx.AsyncBaseTransport):
         finally:
             state.event(dict(event='phase_end', operation_id=operation))
         body = state.assemble_memory(body, request_id)
+        # Qwen's native chat template accepts only one leading system message.
+        # Keep every instruction/progress/memory block, in its original order.
+        messages = body['messages']
+        leading = 0
+        while leading < len(messages) and messages[leading]['role'] == 'system':
+            leading += 1
+        if leading > 1:
+            body['messages'] = [dict(role='system', content='\n\n'.join(
+                message['content'] for message in messages[:leading]))] + messages[leading:]
+        if repair:
+            body['messages'][0]['content'] += (
+                '\nYour last response used <tool_code> text. That action did not execute. '
+                'Use a native tool call now, or call stop to finish the task.')
         encoded = json.dumps(body, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
         headers = {k:v for k,v in request.headers.items() if k.lower() != 'content-length'}
         request = httpx.Request(request.method, request.url, headers=headers,

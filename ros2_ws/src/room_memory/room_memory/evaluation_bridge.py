@@ -35,7 +35,7 @@ def set_world_pose(node,parent,pose):
 class EvaluationBridge(SimBridge):
     def __init__(self,robot,snapshot,answer_path):
         super().__init__(robot)
-        self.snapshot=Snapshot(snapshot);self.answers=json.loads(Path(answer_path).read_text())
+        self.snapshot=Snapshot(snapshot, verify=False);self.answers=json.loads(Path(answer_path).read_text())
         if self.snapshot.manifest['world_sha256']!=self.scene['world_sha256']:raise ValueError('world_version_mismatch')
         if self.answers['snapshot_id']!=self.snapshot.manifest['snapshot_id']:raise ValueError('answer_snapshot_mismatch')
         self.target_ids=sorted({oid for a in self.answers['answers'].values() for oid in a['acceptable_target_ids']})

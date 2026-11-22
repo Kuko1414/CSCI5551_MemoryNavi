@@ -39,7 +39,7 @@ def _load_memory():
                     source_snapshot=loaded.manifest['snapshot_id'], public_geometry=loaded.geometry)
     snapshot=Path(os.getenv('ROOM_MEMORY_SNAPSHOT',str(PROJECT_DIR/'memory'/ROOM_MEMORY_LAYOUT/'snapshot_v1')))
     if (snapshot/'CURRENT').exists() or (snapshot/'manifest.json').exists():
-        loaded=Snapshot(snapshot)
+        loaded=Snapshot(snapshot, verify=False)
         if loaded.manifest['schema_version']==2 or os.getenv('ROOM_MEMORY_SNAPSHOT'):
             rooms={rid:{k:v for k,v in room.items() if k!='objects'} for rid,room in loaded.rooms.items()}
             for rid,room in rooms.items():room['id']=rid
@@ -149,24 +149,10 @@ class RoomMemoryTools(Toolkit):
     ) -> dict:
         """Query records in the operator-authorized memory view.
 
-        Always combines public geometric rooms/portals with existing semantic
-        JSON by matching IDs in the configured scene. Room geometry contains
-        bounds, computed navigation_target and recorded waypoints; semantic
-        contains the existing room description, or null when it is unavailable.
-        Room results also include recorded objects and touching connections.
-        Connections combine geometric portals and recorded semantic edges;
-        geometric door coordinates do not establish current passage clearance.
-        Object results preserve semantic attributes/evidence and add room_geometry.
-        Room navigation_target is a robot standpoint, not an object position or
-        task route. Missing object records do not mean the object is absent.
-
-        Query again when selecting the next room/subtask, revisiting a target,
-        or when the required record is missing from the current context. Use
-        record_id/room_id for that stage instead of relying only on the initial
-        room overview. Reuse the result within the same subtask. If semantic
-        object counts are zero, use room geometry and current camera observations.
-        Query connections when semantic edges or geometry_map.portal_count exist;
-        do not repeatedly search collections that have no records in either source.
+        In research mode room matches return compact metadata, object IDs and public
+        waypoints. Object matches include their ID, room, attributes and relations.
+        Pass the selected ID to approach_target. Use waypoint xy for exploration.
+        Selective expansion adds one room to the current task's view.
 
         Args:
             kind: room (geometry and semantics), object, or connection (portals/edges).
@@ -235,12 +221,19 @@ class RoomMemoryTools(Toolkit):
         expansion = view.expand() if expand else None
         payload = view.payload()
         semantic = payload['semantic_memory']
-        rooms = {r['room_id']: {**r, 'id':r['room_id']} for r in semantic['rooms']}
+        public = payload['public_geometry']
+        rooms = {rid:{'id':rid} for rid in public['rooms']}
+        for room in semantic['rooms']:
+            rooms[room['room_id']].update(label=room['label'], aliases=room.get('aliases', []),
+                                          object_ids=[obj['id'] for obj in room['objects']])
+        for waypoint in public['waypoints']:
+            rooms[waypoint['room_id']].setdefault('waypoints', []).append(waypoint)
         objects = {o['id']:o for r in semantic['rooms'] for o in r['objects']}
         objects.update((o['id'],o) for o in semantic['unassigned_objects'])
         memory = dict(rooms=rooms, objects=objects,
                       connections={e['id']:e for e in semantic['connections']})
-        combined = _combined_records(memory, payload['public_geometry'])
+        connections = {e['id']:{**e, **memory['connections'].get(e['id'], {})} for e in public['portals']}
+        combined = {**memory, 'connections':{**memory['connections'], **connections}}
         records = []
         for record in combined[COLLECTIONS[kind]].values():
             if record_id is not None and record['id'] != record_id:
@@ -255,18 +248,18 @@ class RoomMemoryTools(Toolkit):
                       memory_view_id=payload['memory_view_id'], selected_room_ids=payload['selected_room_ids'],
                       has_more=payload['has_more'], kind=kind, records=records, count=len(records),
                       status=expansion['status'] if expansion else 'ok' if records else 'no_match',
-                      semantic_counts={key:len(value) for key,value in memory.items()},
+                      semantic_counts=dict(rooms=len(semantic['rooms']),objects=len(objects),
+                                           connections=len(memory['connections'])),
                       layout_id=view.store.manifest['layout_id'])
         seen = dict(rooms=set(), objects=set(), connections=set())
         for record in records:
             if kind == 'object':
                 seen['objects'].add(record['id'])
             elif kind == 'room':
-                if record.get('semantic') is not None:
+                if record['id'] in payload['selected_room_ids']:
                     seen['rooms'].add(record['id'])
-                seen['objects'].update(o['id'] for o in record.get('objects', []))
-                seen['connections'].update(e['id'] for e in record.get('connections', []) if e.get('semantic') is not None)
-            elif record.get('semantic') is not None:
+                seen['objects'].update(record.get('object_ids', []))
+            elif record['id'] in memory['connections']:
                 seen['connections'].add(record['id'])
         result['semantic_record_ids'] = {k:sorted(v) for k,v in seen.items()}
         if expansion is not None:

@@ -14,5 +14,7 @@ def build_matrix(task_set,model='qwen36_35b',seed=5551):
                     'model':model,'task_id':task['id'],'split':task['split'],'repeat':repeat,'policy':policy,
                     'start':task['start'],'snapshot_id':task['snapshot_id'],'world_sha256':task['world_sha256']})
     return {'schema_version':2,'seed':seed,'planned_runs':72,'executed_runs':0,'execution_ready':False,
-            'scope':'single_model_phase2','blockers':['agent_contract_not_ready','task_qualification_pending','pilot_budget_not_frozen'],
+            'scope':'single_model_phase2', 'state':'schedule_template',
+            'pilot_requires':['frozen_source_profile_tasks','live_agent_preflight'],
+            'comparison_requires':['frozen_source_profile_tasks','scored_pilot','frozen_pilot_budget'],
             'rows':rows}

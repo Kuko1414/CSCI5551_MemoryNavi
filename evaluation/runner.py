@@ -8,6 +8,7 @@ from spatial_memory.frames import atomic_json
 
 class BudgetExceeded(RuntimeError):pass
 class ContractError(RuntimeError):pass
+CLEANUP_GRACE_SECONDS=30.
 
 
 def union_duration(intervals):
@@ -59,9 +60,34 @@ async def run_agent_episode(module,instruction,context,limits,output,stop_callba
                 'capabilities':capabilities,'execution_started':False}
         (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');return result
     meter=BudgetMeter(limits);events=(output/'events.jsonl').open('w');usage=[];task=None;raw=None
+    terminal=None
     atomic_json(output/'clock.json',{'start_monotonic':meter.start})
+    def metered(result,wall,online):
+        return {**result,'mode':mode,'execution_started':True,'wall_seconds':wall,'online_seconds':online,
+                'model_requests':meter.requests,'usage':usage,
+                'usage_complete':len(usage)==meter.requests and all(u is not None for u in usage)}
+
     def sink(event):
-        event=dict(event);meter.event(event)
+        nonlocal terminal
+        event=dict(event)
+        if event['event']=='agent_terminal':
+            if terminal is not None:raise ContractError('duplicate_agent_terminal')
+            now=meter.clock();wall=now-meter.start
+            # Only closed, measured motion/settling periods may be deducted.
+            online=max(0.,wall-union_duration(meter.closed))
+            final=normalize_result(event['result'],context)
+            if wall>=limits.wall_seconds or online>=limits.online_seconds:
+                final.update(status='budget_exhausted',requested_finish=False,
+                             termination_reason='wall_time_limit' if wall>=limits.wall_seconds else 'online_time_limit')
+            elif meter.active and final['status']=='completed':
+                final.update(status='failed',termination_reason='unclosed_phase_events')
+            terminal={'terminal_monotonic':now,'result':metered(final,wall,online)}
+            atomic_json(output/'terminal.json',terminal)
+            events.write(json.dumps({'event':'agent_terminal','monotonic_time':now,'elapsed_wall_seconds':wall})+'\n')
+            events.flush()
+            return
+        if terminal is not None:raise ContractError('task_event_after_terminal')
+        meter.event(event)
         if event['event']=='model_request_completed':usage.append(event.get('usage'))
         allowed={'event','operation_id','phase','usage','request_id','request_path','response_path',
                  'tool_name','arguments','result_path','image_ids','status','reason','error',
@@ -75,10 +101,23 @@ async def run_agent_episode(module,instruction,context,limits,output,stop_callba
             run_id=context['run_id'],session_id=context['run_id'],limits=limits.to_dict(),event_sink=sink,artifact_dir=str(output)))
         while not task.done():
             done,_=await asyncio.wait([task],timeout=.05)
-            if not done:meter.check()
-        raw=task.result();meter.check()
-        result=normalize_result(raw,context)
-        if meter.active:result.update(status='failed',termination_reason='unclosed_phase_events')
+            if not done:
+                if terminal is None:meter.check()
+                elif meter.clock()-terminal['terminal_monotonic']>=CLEANUP_GRACE_SECONDS:break
+        if terminal is None:
+            raw=task.result();meter.check()
+            result=normalize_result(raw,context)
+            if meter.active:result.update(status='failed',termination_reason='unclosed_phase_events')
+        else:
+            result=dict(terminal['result'])
+            if task.done():
+                try:
+                    raw=task.result()
+                    if isinstance(raw,dict):
+                        result['report']=raw.get('report','')
+                        result['agent_cleanup_stop']=raw.get('cleanup_stop')
+                except Exception as exc:result['agent_cleanup_error']=str(exc)
+            else:result['agent_cleanup_timeout']=True
     except BudgetExceeded as exc:result={**context,'status':'budget_exhausted','termination_reason':str(exc),'requested_finish':False}
     except asyncio.CancelledError:result={**context,'status':'cancelled','termination_reason':'external_cancellation','requested_finish':False}
     except Exception as exc:result={**context,'status':'failed','termination_reason':type(exc).__name__+':'+str(exc),'requested_finish':False}
@@ -87,9 +126,10 @@ async def run_agent_episode(module,instruction,context,limits,output,stop_callba
             task.cancel()
             await asyncio.wait([task],timeout=2.)
             if not task.done():result['cancellation_pending']=True
-        wall,online=meter.times();events.close()
-    result.update(mode=mode,execution_started=True,wall_seconds=wall,online_seconds=online,model_requests=meter.requests,
-                  usage=usage,usage_complete=len(usage)==meter.requests and all(u is not None for u in usage))
+        if terminal is None:
+            wall,online=meter.times()
+            result=metered(result,wall,online)
+        events.close()
     (output/'agent_return.json').write_text(json.dumps(raw,ensure_ascii=False,indent=2,default=str)+'\n')
     # Agent outcome is frozen before independent cleanup; cleanup cannot award success.
     try:result['cleanup_stop']=await stop_callback()

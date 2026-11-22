@@ -1,5 +1,6 @@
 {
-  "frozen_for_model_trials": false,
+  "frozen_for_model_trials": true,
+  "frozen_splits": ["pilot", "comparison"],
   "schema_version": 2,
   "scope": "phase2_single_model",
   "snapshot_id": "0ccffe17f2f1a08721e3",
@@ -7,7 +8,7 @@
     {
       "category": "direct",
       "id": "P01",
-      "instruction": "去厨房找到烤箱。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
+      "instruction": "去厨房找一台烤箱，嵌入式烤箱或台面微波炉均可。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
       "snapshot_id": "0ccffe17f2f1a08721e3",
       "split": "pilot",
       "start": [

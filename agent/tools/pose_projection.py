@@ -49,7 +49,7 @@ async def pose_projection(x: float | None = None, y: float | None = None,
         in this project. This is planar
         Map x/y measures Euclidean distance. bbox measures horizontal distance
         from robot center to an aligned-depth surface point, and returns a
-        computed approach_target {x,y} for navigate_to. It is not an instance
+        legacy ray-based estimate. For motion call approach_target with the image_id and bbox. It is not an instance
         boundary score. Reobserve and remeasure after moving; do not estimate
         metres from RGB size or substitute room-waypoint/lidar-sector distance.
         RGB-D results include the original image with the selected box and a

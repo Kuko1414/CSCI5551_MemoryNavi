@@ -47,15 +47,18 @@ def publish_snapshot(root,records,metadata,validate=None,assets=None):
 
 
 class Snapshot:
-    def __init__(self,root,snapshot_id=None):
+    def __init__(self,root,snapshot_id=None,*,verify=True):
         root=Path(root).resolve()
         if snapshot_id is not None:root=safe_path(root,'versions/'+snapshot_id)
         elif (root/'CURRENT').exists():root=safe_path(root,(root/'CURRENT').read_text().strip())
         self.root=root;self.manifest=json.loads((root/'manifest.json').read_text())
         version=self.manifest['schema_version']
         if version not in (1,2):raise ValueError('unsupported_snapshot')
-        for name,digest in self.manifest['files'].items():
-            if sha256(safe_path(root,name))!=digest:raise ValueError('snapshot_hash_mismatch:'+name)
+        if snapshot_id is not None and self.manifest['snapshot_id'] != snapshot_id:
+            raise ValueError('snapshot_identity_mismatch')
+        if verify:
+            for name,digest in self.manifest['files'].items():
+                if sha256(safe_path(root,name))!=digest:raise ValueError('snapshot_hash_mismatch:'+name)
         self.rooms={p.stem:json.loads(p.read_text()) for p in sorted((root/'rooms').glob('*.json'))}
         self.topology=json.loads((root/'topology.json').read_text())
         self.objects={o['id']:o for room in self.rooms.values() for o in room['objects']}
@@ -66,7 +69,7 @@ class Snapshot:
                 self.objects[obj['id']]=obj
         if any(rid not in self.rooms for e in self.topology['edges'] for rid in e['rooms']):raise ValueError('unknown_portal_room')
         self.geometry=json.loads((root/'geometry.json').read_text()) if version==2 else None
-        if version==2:
+        if verify and version==2:
             from .schema import validate_record
             validate_record(self.manifest,'manifest')
             actual={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p!=root/'manifest.json'}

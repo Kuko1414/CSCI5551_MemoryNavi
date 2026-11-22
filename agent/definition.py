@@ -12,6 +12,7 @@ from agno.skills import LocalSkills, Skills
 
 from .config import AGENT_DIR, RUNTIME_DIR
 from .tools.check_occupation import check_occupation
+from .tools.approach_target import approach_target
 from .tools.get_observation import get_observation
 from .tools.navigate_to import navigate_to
 from .tools.recover_navigation import recover_navigation
@@ -22,7 +23,7 @@ from .tools.stop import stop, stop_function
 
 def default_tools() -> list:
     return [
-        get_observation, navigate_to, recover_navigation, stop, pose_projection, check_occupation,
+        get_observation, approach_target, navigate_to, recover_navigation, stop, pose_projection, check_occupation,
         RoomMemoryTools(),
     ]
 

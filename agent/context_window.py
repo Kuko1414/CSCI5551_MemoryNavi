@@ -35,7 +35,7 @@ class ContextWindow:
         pose = content.get('pose')
         if pose is not None:
             self.last_pose = pose
-        if name == 'navigate_to':
+        if name in ('navigate_to', 'approach_target'):
             self.last_action = {k: content[k] for k in (
                 'arrived', 'status', 'reason', 'start_pose', 'target', 'pose',
                 'distance_to_target_m') if k in content}
