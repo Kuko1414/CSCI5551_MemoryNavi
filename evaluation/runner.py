@@ -11,6 +11,13 @@ class ContractError(RuntimeError):pass
 CLEANUP_GRACE_SECONDS=30.
 
 
+def copy_terminal_measurements(result, terminal_result):
+    """Keep the evaluator's verdict and attach the measurements frozen by its worker."""
+    for key in ('mode', 'execution_started', 'wall_seconds', 'online_seconds',
+                'model_requests', 'usage', 'usage_complete'):
+        result[key] = terminal_result[key]
+
+
 def union_duration(intervals):
     total=0.;end=None
     for a,b in sorted(intervals):
@@ -122,13 +129,16 @@ async def run_agent_episode(module,instruction,context,limits,output,stop_callba
     except asyncio.CancelledError:result={**context,'status':'cancelled','termination_reason':'external_cancellation','requested_finish':False}
     except Exception as exc:result={**context,'status':'failed','termination_reason':type(exc).__name__+':'+str(exc),'requested_finish':False}
     finally:
+        wall,online=meter.times()
         if task is not None and not task.done():
             task.cancel()
             await asyncio.wait([task],timeout=2.)
             if not task.done():result['cancellation_pending']=True
         if terminal is None:
-            wall,online=meter.times()
             result=metered(result,wall,online)
+        else:
+            # The agent can emit its terminal event while unwinding task.cancel().
+            copy_terminal_measurements(result,terminal['result'])
         events.close()
     (output/'agent_return.json').write_text(json.dumps(raw,ensure_ascii=False,indent=2,default=str)+'\n')
     # Agent outcome is frozen before independent cleanup; cleanup cannot award success.
