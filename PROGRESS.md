@@ -4,7 +4,7 @@
 
 ## 2026-11-23 队友 agent 独立交接
 
-队友从 `work/phase2-agent-next` 开始开发，父提交为正式 pilot 冻结版本 `dad5252`。本轮交付是[队友 agent 计划](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/work/phase2-agent-next/docs/plans/PHASE2_AI_PLAN.md)和进度说明。下一项集中在对象／图像工具选择、失败后依据新观测改变动作、真实 finish 三处。已有 ROS、B3、快照和评估入口可以直接对接。正式 pilot 仍是 12/12 运行、9 项自动失败、3 项待盲评，共享在线预算 360 秒；60 项对照仍待人工判读。队友的开发 PR 与该批次分开管理。
+队友从 `work/phase2-agent-next` 开始开发，父提交为正式 pilot 冻结版本 `dad5252`。第三阶段任务见[队友 Agent 计划（C01–C03）](docs/plans/PHASE3_AGENT_PLAN.md)，第二阶段 A1–A6 计划保留作历史参考。下一项集中在对象／图像工具选择、失败后依据新观测改变动作、真实 finish 三处。已有 ROS、B3、快照和评估入口可以直接对接。正式 pilot 仍是 12/12 运行、9 项自动失败、3 项待盲评，共享在线预算 360 秒；60 项对照仍待人工判读。队友的开发 PR 与该批次分开管理。
 
 ## 2026-11-22 首次正式 pilot 已运行 12/12，共享在线预算 360 秒
 
