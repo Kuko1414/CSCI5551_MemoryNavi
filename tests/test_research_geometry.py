@@ -1,6 +1,6 @@
 import math
 import pytest
-from spatial_memory.approach import footprint_free,approach_candidates,plan_approach,crosses_portal
+from spatial_memory.approach import footprint_free,approach_candidates,plan_approach,crosses_portal,boundary_distance
 
 
 def geometry():
@@ -26,6 +26,19 @@ def test_approach_returns_full_heading_and_requires_live_planning():
     assert result['execution_allowed'] and len(result['goal_pose'])==3
     assert .59<=result['target_boundary_distance_m']<=.71
     assert result['goal_pose'] in calls
+
+
+def test_requested_approach_distance_is_respected_before_planning():
+    target = {'aabb': [[0, 0, 0], [1, 1, 1]], 'within_distance_m': .45}
+    calls = []
+
+    def planner(start, goal, timeout):
+        calls.append(goal)
+        return {'status': 'succeeded', 'path': [start, goal]}
+
+    result = plan_approach(target, [-2, -2, 0], geometry(), planner=planner, backend='nav2')
+    assert result['status'] == 'ready'
+    assert calls and all(boundary_distance(goal[:2], target['aabb']) <= .45 for goal in calls)
 
 
 def test_high_target_retains_oblique_candidates_but_rejects_impossible_height():

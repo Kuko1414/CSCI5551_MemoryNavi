@@ -37,12 +37,15 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '',
         outcome: Explicit completed or incomplete declaration; defaults incomplete.
         observation_id: Confirmation frame already seen after the last movement.
         image_id: Preferred unique image ID of that confirmation frame.
+            If the task specifies a target distance, the cited frame needs
+            a measurement from approach_target or pose_projection.
 
     Returns:
         Motion-enable state, stationary pose, measured velocity and observation
         ID. Continuous velocity publication is paused without publishing a new
         velocity command. Stopping also cancels active Nav2 navigation and backup.
-        finish=True ends the Agno run after the actual stop result is returned.
+        An accepted finish ends the Agno run after the actual stop. A rejected
+        confirmation leaves the task open with the robot stopped.
     """
     if finish and enabled:
         raise ValueError('finish_requires_disabled_motion')
@@ -51,12 +54,18 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '',
     await pause_velocity()
     result = await run_ros_json('agent/tools/stop.py', ROS_COMMAND, enabled)
     if finish and result.get('status') == 'stopped' and result.get('motion_enabled') is False:
-        result.update(task_finished=True, report=report, outcome=outcome,
-                      confirmation_observation_id=observation_id, confirmation_image_id=image_id)
         from ..task_state import CURRENT_TASK
         state = CURRENT_TASK.get()
         if state is not None:
-            state.record_finish(result, outcome, observation_id, image_id, report)
+            rejection = await state.record_finish(result, outcome, observation_id, image_id, report)
+            if rejection is not None:
+                return {**result, 'task_finished': False, **rejection}
+            observation_id = state.finish['confirmation_observation_id']
+            image_id = state.finish['confirmation_image_id']
+            if state.finish['completion_evidence'] is not None:
+                result['completion_evidence'] = state.finish['completion_evidence']
+        result.update(task_finished=True, report=report, outcome=outcome,
+                      confirmation_observation_id=observation_id, confirmation_image_id=image_id)
     return result
 
 
@@ -82,7 +91,13 @@ def stop_ros(enabled):
 
     rclpy.init()
     client = RosClient('agno_stop')
-    client.set_motion(enabled)
+    try:
+        client.set_motion(enabled)
+    except TimeoutError:
+        if enabled:
+            raise
+        # The first disable request may have arrived even if its reply was lost.
+        client.set_motion(False)
     if not enabled:
         for action in ('/navigate_to_pose', '/backup', '/drive_on_heading', '/spin'):
             cancel = client.create_client(CancelGoal, action + '/_action/cancel_goal')

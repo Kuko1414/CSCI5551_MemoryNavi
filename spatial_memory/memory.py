@@ -187,6 +187,14 @@ class MemoryView:
                       has_more=semantic['has_more'], public_geometry=public,
                       semantic_memory=dict(rooms=rooms,connections=edges,
                                            unassigned_objects=[compact_object(o) for o in semantic['unassigned_objects']]))
+        if self.policy != 'task_only':
+            candidates = [obj for obj in visible_objects(result['semantic_memory']).values()
+                          if any(matches(name, self.instruction)
+                                 for name in [obj['label'], *obj.get('aliases', [])])]
+            if len(candidates) == 1:
+                result['named_object_candidate'] = {
+                    key: candidates[0][key] for key in ('id', 'label', 'room_id')
+                }
         result['memory_view_id'] = hashlib.sha256(serialize(result).encode()).hexdigest()[:20]
         return result
 

@@ -1,6 +1,8 @@
 """Execute a configured robot task without a chat UI or HTTP service."""
 
 import asyncio
+from contextlib import aclosing
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -10,9 +12,11 @@ from uuid import uuid4
 import httpx
 from openai import AsyncOpenAI
 
-from agno.run.agent import RunOutput
+from agno.exceptions import ModelProviderError
+from agno.run.agent import RunEvent, RunOutput
 
 from .definition import create_agent
+from .finish_confirmation import requested_distance, verify_target
 from .tools.publish_velocity import velocity_lifespan
 from .tools.publish_velocity import close_velocity
 from .tools.stop import stop
@@ -42,9 +46,34 @@ RESEARCH_CAPABILITIES = frozenset({'snapshot_pin', 'structured_terminal', 'phase
                                    'bounded_image_history'})
 
 
-async def _invoke(agent, task, session_id, images=None):
+async def _invoke(agent, task, session_id, images=None, stream_event_sink=None):
     media = {'images':images} if images is not None else {}
-    return await agent.arun(task, session_id=session_id, stream=False, stream_events=False, **media)
+    if stream_event_sink is None:
+        return await agent.arun(task, session_id=session_id, stream=False, stream_events=False, **media)
+
+    output = None
+    model_running = False
+    stream = agent.arun(task, session_id=session_id, stream=True, stream_events=True,
+                        yield_run_output=True, **media)
+    async with aclosing(stream):
+        async for update in stream:
+            if isinstance(update, RunOutput):
+                output = update
+            elif update.event == RunEvent.run_error.value:
+                # Agno streams RunError without yielding a final RunOutput.
+                raise ModelProviderError(message=str(update.content or 'Agno stream failed'))
+            elif update.event == RunEvent.run_content.value:
+                if model_running and isinstance(update.content, str) and update.content:
+                    stream_event_sink(dict(event=update.event, content=update.content))
+            elif update.event in (RunEvent.model_request_started.value, RunEvent.model_request_completed.value):
+                model_running = update.event == RunEvent.model_request_started.value
+                stream_event_sink(dict(event=update.event))
+            elif update.event in (RunEvent.tool_call_started.value, RunEvent.tool_call_completed.value,
+                                   RunEvent.tool_call_error.value) and update.tool is not None:
+                stream_event_sink(dict(event=update.event, tool_name=update.tool.tool_name))
+    if output is None:
+        raise RuntimeError('Agno stream ended without a final RunOutput')
+    return output
 
 
 async def _within_budget(operation, state):
@@ -75,6 +104,7 @@ async def astart_task(
     session_id: str | None = None,
     limits: RunLimits | dict | None = None,
     event_sink=None,
+    stream_event_sink=None,
     artifact_dir: str | Path | None = None,
 ) -> TaskResult:
     """Run one native Agno task, audit it, and always attempt bounded cleanup.
@@ -82,6 +112,7 @@ async def astart_task(
     Research policies share a pinned snapshot and a task-local authorized view.
     Development mode retains the existing full memory query.
     Cancellation returns a persisted cancelled TaskResult after cleanup.
+    A synchronous stream_event_sink receives visible text and tool/model progress.
     """
     limits = limits if isinstance(limits, RunLimits) else RunLimits(**(limits or {}))
     run_id = run_id or uuid4().hex
@@ -92,6 +123,7 @@ async def astart_task(
     result = TaskResult(run_id=run_id, session_id=session_id, policy=policy,
                         artifact_dir=str(root.resolve()))
     state = TaskState(result, limits, event_sink)
+    state.completion_distance_m = requested_distance(task)
     token = CURRENT_TASK.set(state)
     output = None
     try:
@@ -150,11 +182,8 @@ async def astart_task(
                     agent.instructions.append('The room_memory JSON is the authorized prior for this task. '
                         'Query only returns this view plus public geometry; expand=true requests one additional '
                         'room only when allowed. Public region IDs do not imply room use. Objects are not robot '
-                        'standpoints. Connection records do not prove live traversability. If no semantic match '
-                        'exists, explore public geometric points and use current RGB.')
-                    agent.instructions.append('When the target object matches an authorized ID, call '
-                        'approach_target(object_id=...) directly. It plans a cross-room route to a free '
-                        'viewpoint and returns a fresh front image. navigate_to(x,y) is for waypoints.')
+                        'standpoints. Use approach_target for an authorized target ID and navigate_to for '
+                        'public waypoints. If no semantic match exists, explore those points with current RGB.')
                 # Native tool_calls need the complete JSON envelope. A token
                 # stop on </tool_call> can truncate the provider's tool message.
                 agent.model.stop = None
@@ -171,16 +200,26 @@ async def astart_task(
                     'A doorway scan turns again after its images; take a final front view before completing.')
                 agent.instructions.append('Only the latest observation group and its latest matching projection '
                     'images are attached in current_images, with explicit source frame IDs and image order. '
-                    'Text history retains four complete decision rounds; task_progress records measured state, '
-                    'not a model conclusion. Keep concise remaining steps and failed branches in each decision. '
-                    'After movement, get a new observation and project that frame before confirming completion.')
+                    'Text history retains four complete decision rounds. Use task_progress for measured '
+                    'state and remaining budget. Reuse the fresh image and any applicable measurement '
+                    'already returned by a tool.')
+                if state.completion_distance_m is not None:
+                    agent.instructions.append(
+                        f'To finish this object task as completed, cite a current image with a measured distance '
+                        f'of at most {state.completion_distance_m:g} m. Reuse the distance from approach_target '
+                        'or use pose_projection on the target box in that image. Check the selected region for '
+                        'identifying features before finishing. A rejected stop parks the robot and leaves the '
+                        'task open. Acquire a better view, continue searching, or explicitly finish incomplete.')
                 http_client = httpx.AsyncClient(transport=AuditTransport(state))
                 # Public client injection keeps a single native OpenAILike model.
                 client = AsyncOpenAI(api_key=os.environ['QWEN_API_KEY'],
                     base_url=os.environ['QWEN_BASE_URL'], http_client=http_client, max_retries=0)
                 agent.model.async_client = client
+                state.verify_target = partial(verify_target, client, agent.model.id, task,
+                    cache_salt=profile['extra_body']['cache_salt'] if profile else None)
                 async with client:
-                    return await _invoke(agent, task_input, session_id, images=images)
+                    return await _invoke(agent, task_input, session_id, images=images,
+                                         stream_event_sink=stream_event_sink)
             output = await _within_budget(execute(), state)
             state.save('agent_output.json', output.to_dict())
             result.report = str(output.content or '')
@@ -196,14 +235,12 @@ async def astart_task(
                 result.requested_finish = True
                 result.report = finish['report']
                 for field in ('confirmation_image_id', 'confirmation_observation_id', 'stop_observation_id',
-                              'episode', 'capture_session_id'):
+                              'episode', 'capture_session_id', 'completion_evidence'):
                     setattr(result, field, finish[field])
                 if not finish['stopped']:
                     result.status, result.termination_reason = 'failed', 'finish_stop_failed'
                 elif finish['outcome'] == 'incomplete':
                     result.status, result.termination_reason = 'incomplete', 'explicit_finish'
-                elif not finish['valid_confirmation']:
-                    result.status, result.termination_reason = 'incomplete', 'invalid_confirmation'
                 else:
                     result.status, result.termination_reason = 'completed', 'explicit_finish'
     except TaskAbort as exc:
@@ -216,7 +253,6 @@ async def astart_task(
         result.status, result.termination_reason = 'cancelled', 'external_cancellation'
     except Exception as exc:
         result.status = 'failed'
-        from agno.exceptions import ModelProviderError
         result.termination_reason = 'api_error' if isinstance(exc, ModelProviderError) else 'execution_error'
         state.save('error.json', {'type': type(exc).__name__, 'message': str(exc)})
     finally:
@@ -277,13 +313,14 @@ def start_task(
     session_id: str | None = None,
     limits: RunLimits | dict | None = None,
     event_sink=None,
+    stream_event_sink=None,
     artifact_dir: str | Path | None = None,
 ) -> TaskResult:
     """Synchronous counterpart; use astart_task from an existing event loop."""
     return asyncio.run(astart_task(task, instructions=instructions, skill_paths=skill_paths,
         skill_names=skill_names, tools=tools, policy=policy, snapshot_path=snapshot_path,
         snapshot_id=snapshot_id, run_id=run_id, session_id=session_id, limits=limits,
-        event_sink=event_sink, artifact_dir=artifact_dir))
+        event_sink=event_sink, stream_event_sink=stream_event_sink, artifact_dir=artifact_dir))
 
 
 async def arun_task(
@@ -299,6 +336,7 @@ async def arun_task(
     run_id: str | None = None,
     limits: dict | None = None,
     event_sink=None,
+    stream_event_sink=None,
     artifact_dir: str | Path | None = None,
     snapshot_path: str | Path | None = None,
 ) -> RunOutput | dict:
@@ -306,13 +344,14 @@ async def arun_task(
         return (await astart_task(task, instructions=instructions, skill_paths=skill_paths,
             skill_names=skill_names, tools=tools, session_id=session_id,
             policy=policy or 'development', snapshot_id=snapshot_id, snapshot_path=snapshot_path,
-            run_id=run_id, limits=limits, event_sink=event_sink, artifact_dir=artifact_dir)).to_dict()
+            run_id=run_id, limits=limits, event_sink=event_sink, stream_event_sink=stream_event_sink,
+            artifact_dir=artifact_dir)).to_dict()
     agent = create_agent(
         instructions=instructions, skill_paths=skill_paths,
         skill_names=skill_names, tools=tools,
     )
     async with agent.model.get_async_client(), velocity_lifespan():
-        return await _invoke(agent, task, session_id)
+        return await _invoke(agent, task, session_id, stream_event_sink=stream_event_sink)
 
 
 def run_task(
@@ -328,6 +367,7 @@ def run_task(
     run_id: str | None = None,
     limits: dict | None = None,
     event_sink=None,
+    stream_event_sink=None,
     artifact_dir: str | Path | None = None,
     snapshot_path: str | Path | None = None,
 ) -> RunOutput | dict:
@@ -335,5 +375,6 @@ def run_task(
         task, instructions=instructions, skill_paths=skill_paths,
         skill_names=skill_names, tools=tools, session_id=session_id,
         policy=policy, snapshot_id=snapshot_id, run_id=run_id, limits=limits,
-        event_sink=event_sink, artifact_dir=artifact_dir, snapshot_path=snapshot_path,
+        event_sink=event_sink, stream_event_sink=stream_event_sink, artifact_dir=artifact_dir,
+        snapshot_path=snapshot_path,
     ))

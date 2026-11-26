@@ -36,6 +36,40 @@ at a time. See [memory policies and input examples](MEMORY_POLICIES.md).
 preflight includes `bounded_image_history`. A passing interface preflight does
 not certify live navigation or a frozen experiment profile.
 
+In structured tasks, a public waypoint move returns a front observation.
+`approach_target` and `recover_navigation` also return a front observation.
+The agent can use these images directly for its next decision. Known-object
+approaches return the distance from the capture pose to the authorized
+snapshot boundary. `task_progress` reports the last navigation result and
+the remaining request, online and wall-clock budgets.
+
+When the task specifies a distance to an authorized object, pass it as
+`approach_target(object_id=..., within_distance_m=...)`. Nav2 can stop for a
+fresh view once feedback places the robot within that range and facing the
+object. When one existing lidar-checked forward step can close the remaining
+gap, the approach tool can use that step and then measure
+`within_requested_distance` at the final capture pose. The agent checks the
+new image and the measured distance before submitting its outcome.
+
+For a waypoint, `goal_occupied` reports a collision with the live costmap at
+the requested pose. `task_progress.blocked_waypoint` keeps this evidence
+available after local recovery. The agent can choose a nearby observation
+point and report whether it reached the original waypoint.
+
+## Live progress
+
+`main.py` streams visible model text and tool start/completion to stderr. The
+final `TaskResult` is printed as JSON on stdout after cleanup. Pass
+`--no-stream` to use the buffered response.
+
+Python callers opt in with a synchronous `stream_event_sink` callback, for
+example `start_task(task, stream_event_sink=print)`. Updates include
+`RunContent` with a text fragment, `ModelRequestStarted` and
+`ModelRequestCompleted`, and `ToolCallStarted`, `ToolCallCompleted` or
+`ToolCallError` with the tool name. Use the returned `TaskResult` to determine
+the task outcome. The evaluator uses `event_sink` to receive budget and phase
+events.
+
 ## Terminal record
 
 The model ends its task with:
@@ -47,18 +81,35 @@ stop(enabled=False, finish=True, outcome="completed",
 ```
 
 `outcome` defaults to `incomplete`. The confirmation must have been returned by
-`get_observation`, sent in an actual model request, and captured after the last
-motion in the same capture session/episode. A numeric `observation_id` resolves
+`get_observation` or a tool that obtains a front observation. It must be in
+the latest observation group, have been sent in an actual model request, and
+have been captured after the last motion in the same capture session/episode.
+A numeric `observation_id` resolves
 only when unambiguous among seen frames. Doorway images precede the final
 restoration turn; take a fresh front observation before declaring completion.
-Parking's newly captured frame is saved as `stop_observation_id` and cannot
-substitute for a seen confirmation. An unsuccessful stop does not end Agno's run.
+Parking's newly captured frame is saved as `stop_observation_id`.
+A task that specifies distance to the target boundary needs a measurement
+from the cited frame. Reuse an authorized object's boundary distance from
+`approach_target`, or use `pose_projection` on the target's box. The runtime
+checks the measured distance against the task before asking the same model
+to verify the target from the task text and the cited view. A projection
+review uses the annotated frame and its crop. The review consumes a request
+from the existing task budget and its verdict is reused for identical
+evidence. Accepted results include the measurement and verdict in
+`completion_evidence`.
+
+A rejected confirmation leaves the robot stopped and the task open so the
+agent can get a fresh observation or explicitly finish incomplete. An
+unsuccessful stop also leaves the task open.
 
 | Trigger | Status / reason |
 |---|---|
 | Valid explicit completion | `completed / explicit_finish` |
 | Explicit incomplete finish | `incomplete / explicit_finish` |
-| Missing or stale confirmation | `incomplete / invalid_confirmation` |
+| Missing or stale confirmation | Tool returns `finish_rejected=invalid_confirmation` |
+| Missing measurement or target outside the requested distance | Tool returns `missing_target_distance` or `target_distance_exceeded` |
+| Target uncertain or contradicted by the submitted image | Tool returns `finish_rejected=visual_target_unconfirmed` |
+| Visual review unavailable | Tool returns `finish_rejected=visual_review_unavailable` |
 | Agent returns without finish | `incomplete / missing_finish` |
 | Provider failure / SDK error status | `failed / api_error` |
 | Other execution exception | `failed / execution_error` |
@@ -76,8 +127,12 @@ after cleanup. Invalid limit configuration is rejected before task creation.
 Defaults are 40 HTTP attempts, 1200 seconds total and 720 seconds online. Requests
 are counted before network send, including failed requests. SDK retries are
 disabled so every attempt is explicit. The public `AsyncOpenAI` client contains
-a thin HTTP transport that stores serialized request/response bodies and raw
-usage while retaining native `OpenAILike` and tool calls.
+a thin HTTP transport that stores serialized requests, responses and provider
+usage while retaining native `OpenAILike` and tool calls. Streamed response
+archives contain the SSE data chunks, finish reason and usage. The model phase
+closes before the next tool runs. An interrupted response retains its partial
+archive, with usage if the provider reported it. The one-time format repair
+for an empty or pseudo-tool response consumes an existing request slot.
 
 ROS tools stream actual action/settling intervals to the host. Unclassified
 startup, snapshot loading, capture, encoding, projection, parsing and transport

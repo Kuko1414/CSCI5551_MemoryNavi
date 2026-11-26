@@ -5,7 +5,6 @@
         <Fallback>
           <ReactiveSequence>
             <Inverter><GlobalUpdatedGoal/></Inverter>
-            <GoalReached goal="{goal}"/>
             <IsPathValid path="{path}"/>
           </ReactiveSequence>
           <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
