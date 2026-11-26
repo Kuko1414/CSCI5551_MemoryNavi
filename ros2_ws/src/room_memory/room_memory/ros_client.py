@@ -114,7 +114,8 @@ class RosClient(Node):
             self.destroy_client(client)
         return result.episode
 
-    def navigate(self,pose,timeout=120.,cancelled=lambda:False,behavior_tree='',simulation_time=False):
+    def navigate(self,pose,timeout=120.,cancelled=lambda:False,behavior_tree='',simulation_time=False,
+                 stop_at=None):
         if cancelled():raise OperationCancelled('cancelled')
         ready_deadline=time.monotonic()+20.
         while time.monotonic()<ready_deadline:
@@ -126,13 +127,32 @@ class RosClient(Node):
         goal=NavigateToPose.Goal();goal.pose.header.frame_id='map';goal.pose.header.stamp=self.get_clock().now().to_msg()
         goal.behavior_tree=behavior_tree
         goal.pose.pose.position.x=float(pose[0]);goal.pose.pose.position.y=float(pose[1]);goal.pose.pose.orientation.z=math.sin(pose[2]/2);goal.pose.pose.orientation.w=math.cos(pose[2]/2)
+        current_pose = None
+        stopped_at_view = False
+
+        def feedback(message):
+            nonlocal current_pose
+            current_pose = message.feedback.current_pose
+
+        def stop_requested():
+            nonlocal stopped_at_view
+            if cancelled():
+                return True
+            if stop_at is not None and current_pose is not None and current_pose.header.frame_id == 'map':
+                stopped_at_view = stop_at(pose_xyyaw(current_pose))
+            return stopped_at_view
+
         self.set_motion(True)
         try:
-            handle=self.wait(self.nav.send_goal_async(goal),5.,cancelled)
+            handle=self.wait(self.nav.send_goal_async(goal, feedback_callback=feedback if stop_at else None),5.,cancelled)
             if not handle.accepted:raise RuntimeError('nav_goal_rejected')
-            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,cancelled,simulation_time)
+            self.active_nav=handle;result=self.wait(handle.get_result_async(),timeout,stop_requested,simulation_time)
             self.active_nav=None
             return dict(status=result.status,arrived=result.status==4)
+        except OperationCancelled:
+            if not stopped_at_view:
+                raise
+            return dict(status='observation_pose_reached', arrived=False, reason='stopped_for_target_observation')
         finally:
             self.stop()
             self.await_stationary(self.get_clock().now().nanoseconds)

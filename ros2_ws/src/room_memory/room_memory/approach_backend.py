@@ -8,7 +8,7 @@ from nav2_msgs.action import ComputePathToPose
 from rclpy.action import ActionClient
 from action_msgs.srv import CancelGoal
 from .ros_client import RosClient,pose_xyyaw
-from spatial_memory.approach import plan_approach,crosses_portal,angle_difference
+from spatial_memory.approach import plan_approach,crosses_portal,angle_difference,boundary_distance
 from spatial_memory.frames import default_store,project_frame
 from spatial_memory.execution_timing import execution_phase
 
@@ -65,15 +65,29 @@ class RosGeometry:
         result['current_pose']=current;result['observation_image_id']=meta['image_id']
         result['footprint_check']='native_global_and_available_local_costmap';return result
 
-    def execute(self,goal,wall_timeout_s=180.):
+    def execute(self,goal,wall_timeout_s=180.,observation_target=None):
         if len(goal)!=3 or not all(math.isfinite(float(v)) for v in goal):raise ValueError('goal_requires_x_y_yaw')
-        start=time.monotonic();before=pose_xyyaw(self.client.observe().pose)
+        start=time.monotonic();initial=self.client.observe();before=pose_xyyaw(initial.pose)
+        stop_at = None
+        if observation_target is not None:
+            bounds = observation_target['aabb']
+            distance = observation_target['within_distance_m']
+            center = np.mean(bounds, axis=0)
+            # Keep the target near the middle of the camera's horizontal view.
+            facing_tolerance = math.atan2(initial.camera_info.width / 4, initial.camera_info.k[0])
+
+            def stop_at(pose):
+                bearing = math.atan2(center[1] - pose[1], center[0] - pose[0])
+                return (abs(angle_difference(bearing, pose[2])) <= facing_tolerance
+                        and boundary_distance(pose[:2], bounds) <= distance)
+
         with self.motion_parameters():
             motion_start=time.monotonic()
             with execution_phase(self.client):
                 try:
                     outcome=self.client.navigate(goal,timeout=120.,simulation_time=True,
-                        cancelled=lambda:time.monotonic()-start>wall_timeout_s,behavior_tree=str(self.root/'configs/navigate_body.xml'))
+                        cancelled=lambda:time.monotonic()-start>wall_timeout_s,
+                        behavior_tree=str(self.root/'configs/navigate_body.xml'),stop_at=stop_at)
                 except (TimeoutError, RuntimeError) as exc:
                     outcome=dict(status='error', arrived=False, reason=str(exc))
             motion_seconds=time.monotonic()-motion_start

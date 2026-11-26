@@ -10,11 +10,11 @@ from typing import Literal
 if __name__ != '__main__':
     from ..ros_transport import run_ros_json
     from .publish_velocity import stop_velocity
-    from .motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from .motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from .body_geometry import read_body_scan
     from .get_observation import _spin_ros
 else:
-    from motion_geometry import local_target, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from body_geometry import read_body_scan
     from get_observation import _spin_ros
 
@@ -39,6 +39,8 @@ async def navigate_to(
 ) -> dict:
     """Navigate from the robot's current position to a map point, then stop.
 
+    Use approach_target first for an authorized object, including in another room.
+
     Args:
         x: Optional known map x coordinate, from a recorded location or user input.
         y: Optional known map y coordinate. For exploration use direction instead.
@@ -55,7 +57,14 @@ async def navigate_to(
     Returns:
         The actual navigation result after stopping: arrived, Nav2 status
         (4 succeeded, 5 cancelled, 6 aborted), start_pose, target, final pose,
-        distance_to_target_m and observation_id. Nav2 plans the path and adjusts
+        distance_to_target_m and observation_id. Structured tasks also receive
+        a fresh front view after waypoint navigation or a failed movement.
+        goal_occupied means the robot's footprint at the requested pose meets
+        an obstacle on the live costmap. If the task calls for an alternative, use a
+        reachable nearby viewpoint and report the original waypoint as incomplete.
+        An aborted waypoint is checked against the live planner before retrying.
+        If it still returns no_path, choose another waypoint or finish incomplete.
+        Nav2 plans the path and adjusts
         linear/angular velocity within the requested limits. Normal navigation
         finishes facing the destination; reverse keeps the current heading.
         Local distance is clipped to the current measured body sweep; speed
@@ -64,7 +73,8 @@ async def navigate_to(
     """
     from ..task_state import CURRENT_TASK
     state = CURRENT_TASK.get()
-    if state and state.memory_view and x is not None and y is not None and not (direction or reverse):
+    waypoint = x is not None and y is not None and direction is None and not reverse
+    if state and state.memory_view and waypoint:
         # A model can copy an object center from its view into this older waypoint tool.
         # Return the matching authorized ID so the next action uses the B3 planner.
         view = state.memory_view
@@ -74,15 +84,34 @@ async def navigate_to(
                     return dict(arrived=False, status='object_center', object_id=obj['id'],
                                 reason='Use approach_target with this object_id to compute a free standpoint.')
     await stop_velocity()
-    result = await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, {
+    payload = {
         'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
         'direction': direction, 'distance': distance,
-    })
-    if not result.get('arrived'):
+    }
+    previous = state.context.failed_waypoints.get((x, y)) if state and waypoint else None
+    if previous:
+        payload['verify_path'] = True
+        if previous['status'] not in ('goal_occupied', 'no_path'):
+            payload['failed_poses'] = [pose for pose in (previous.get('start_pose'), previous.get('pose')) if pose]
+    result = await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, payload)
+    if state and (waypoint or not result.get('arrived')) and result.get('status') != 'no_new_route_evidence':
         from .get_observation import get_observation
-        if state:
-            frame = await state.tool_hook('get_observation', get_observation, {'direction':'front'})
-            result['observation'] = json.loads(frame.content)
+        frame = await state.tool_hook('get_observation', get_observation, {'direction': 'front'})
+        observation = json.loads(frame.content)
+        result['observation'] = observation
+        pose = observation.get('pose')
+        if pose is not None:
+            result.update(pose=pose, observation_id=observation.get('observation_id'))
+            if result.get('target') is not None:
+                distance_to_target = math.dist(pose[:2], result['target'])
+                result['distance_to_target_m'] = distance_to_target
+                result['arrived'] = result.get('arrived', False) and distance_to_target <= XY_TOLERANCE_M
+    if state and waypoint:
+        if result.get('arrived'):
+            state.context.failed_waypoints.pop((x, y), None)
+        elif result.get('status') != 'no_new_route_evidence':
+            state.context.failed_waypoints[x, y] = dict(target=[x, y], status=result.get('status'),
+                reason=result.get('reason'), start_pose=result.get('start_pose'), pose=result.get('pose'))
     return result
 
 
@@ -169,7 +198,16 @@ def _local_ros(client, start, computation, linear):
     return {**result,'actions':actions}, computation, linear
 
 
-def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4):
+def _goal_occupied(client, start, goal):
+    try:
+        geometry = read_motion_geometry(client, start)
+    except TimeoutError:
+        return False  # Native planning remains available.
+    return geometry.collision_cost(goal, 0.) == 254 or geometry.clearance_at(goal) <= geometry.step
+
+
+def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4,
+                 verify_path=False, failed_poses=()):
     import rclpy
     from rcl_interfaces.msg import Parameter as ParameterMessage
     from rcl_interfaces.srv import GetParameters, SetParameters
@@ -219,11 +257,19 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
         else:
             tree = '/project/configs/navigate_body.xml'
             goal_yaw = math.atan2(y-start[1],x-start[0])
-            with execution_phase(client):
-                try:
-                    result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
-                except (TimeoutError, RuntimeError) as exc:
-                    result = dict(status='error', arrived=False, reason=str(exc))
+            try:
+                if _goal_occupied(client, start, [x, y, goal_yaw]):
+                    result = dict(status='goal_occupied', arrived=False, reason='obstacle_at_requested_pose')
+                elif any(math.dist(start[:2], pose[:2]) <= XY_TOLERANCE_M for pose in failed_poses):
+                    result = dict(status='no_new_route_evidence', arrived=False,
+                                  reason='Current position matches the previous failed attempt. Recover locally, choose a new waypoint, or finish incomplete.')
+                elif verify_path and not compute_path(client, start, (x, y)):
+                    result = dict(status='no_path', arrived=False, reason='aborted_waypoint_still_has_no_path')
+                else:
+                    with execution_phase(client):
+                        result = client.navigate([x,y,goal_yaw],behavior_tree=tree,simulation_time=True)
+            except (TimeoutError, RuntimeError) as exc:
+                result = dict(status='error', arrived=False, reason=str(exc))
         obs = client.await_stationary(client.get_clock().now().nanoseconds) if local else client.observe()
         pose = pose_xyyaw(obs.pose)
         if result.get('actions') and 'pose' not in result['actions'][-1]:

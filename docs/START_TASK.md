@@ -47,25 +47,37 @@ stop(enabled=False, finish=True, outcome="completed",
 ```
 
 `outcome` defaults to `incomplete`. The confirmation must have been returned by
-`get_observation`, sent in an actual model request, and captured after the last
-motion in the same capture session/episode. A numeric `observation_id` resolves
-only when unambiguous among seen frames. Doorway images precede the final
+`get_observation` or a navigation tool, sent in an actual model request, and
+belong to the latest observation group captured after the last motion in the
+same capture session and episode. A numeric `observation_id` resolves only when
+unambiguous among seen frames. Doorway images precede the final
 restoration turn; take a fresh front observation before declaring completion.
 Parking's newly captured frame is saved as `stop_observation_id` and cannot
 substitute for a seen confirmation. An unsuccessful stop does not end Agno's run.
+
+For find-object instructions with an explicit target range, reuse the distance
+from a matching authorized object returned by `approach_target`, or measure the
+target box in the current frame with `pose_projection`. The tool checks the
+distance and sends the cited view plus the public instruction to the configured
+model to verify the target's identity. The review consumes a request from the
+task budget and reuses a previous verdict on identical evidence. A completed
+result records the measurement and verdict in `completion_evidence`.
+
+A rejected confirmation leaves the robot parked and returns `finish_rejected`
+to the Agent. It can use a better observation or explicitly finish incomplete
+with the reason. That outcome can be submitted without a confirmation frame.
 
 | Trigger | Status / reason |
 |---|---|
 | Valid explicit completion | `completed / explicit_finish` |
 | Explicit incomplete finish | `incomplete / explicit_finish` |
-| Missing or stale confirmation | `incomplete / invalid_confirmation` |
 | Agent returns without finish | `incomplete / missing_finish` |
 | Provider failure / SDK error status | `failed / api_error` |
 | Other execution exception | `failed / execution_error` |
 | External cancellation | `cancelled / external_cancellation` |
 | Request, total or online budget | `budget_exhausted / <limit>` |
 
-`completed` records the model's structured declaration. Independent navigation
+`completed` records the accepted structured finish. Independent navigation
 acceptance remains separate (`acceptance=null` until evaluation); distance,
 contact, physical stop and target visibility must still be scored independently.
 The coroutine handles cancellation, persists a cancelled result and returns it

@@ -14,10 +14,12 @@ def main():
         op=request['operation']
         if op=='plan_approach':result=backend.plan(request['target'],request.get('start'),request.get('timeout_s',30.),request.get('max_plan_attempts',8))
         elif op=='approach':
-            plan = backend.plan(request['target'])
+            target = request['target']
+            plan = backend.plan(target)
             result = {k:plan[k] for k in ('status','reason','goal_pose','source_ref','path_length_m') if k in plan}
             if plan['status'] == 'ready':
-                motion = backend.execute(plan['goal_pose'])
+                observation_target = target if target.get('within_distance_m') is not None else None
+                motion = backend.execute(plan['goal_pose'], observation_target=observation_target)
                 result.update(motion)
                 result['reason'] = motion.get('reason', 'arrived' if motion['arrived'] else 'nav2_goal_not_reached')
             else:

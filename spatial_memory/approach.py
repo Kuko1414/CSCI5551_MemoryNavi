@@ -87,8 +87,16 @@ def plan_approach(target,start,geometry,camera=None,planner=None,pose_check=None
     base={'source_ref':target.get('source_ref'),'frame_id':'map','backend':backend,
           'world_sha256':geometry.get('world_sha256'),'execution_allowed':False}
     if target.get('aabb') is None and target.get('surface_point') is None:return {**base,'status':'no_geometry','reason':'target_has_no_metric_geometry'}
+    distance = target.get('within_distance_m')
+    if distance is not None:
+        standoff = min(standoff, max(.1, distance))
     candidates=approach_candidates(target,start,standoff,camera)
     if not candidates:return {**base,'status':'no_view_candidate','reason':'no_sampled_pose_satisfies_frustum','global_impossibility_proven':False}
+    if distance is not None:
+        candidates = [row for row in candidates if row['target_boundary_distance_m'] <= distance]
+        if not candidates:
+            return {**base, 'status':'no_view_candidate', 'reason':'no_sampled_pose_within_requested_distance',
+                    'global_impossibility_proven':False}
     free=pose_check or (lambda p:footprint_free(p,geometry));feasible=[]
     for row in candidates:
         if time.monotonic()-started>=timeout_s:break
