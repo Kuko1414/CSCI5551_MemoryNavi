@@ -24,6 +24,7 @@ class ContextWindow:
         self.observations = []
         self.projection = []
         self.last_action = None
+        self.blocked_waypoint = None
         self.last_pose = None
         self.tools_completed = 0
 
@@ -35,10 +36,18 @@ class ContextWindow:
         pose = content.get('pose')
         if pose is not None:
             self.last_pose = pose
-        if name in ('navigate_to', 'approach_target'):
-            self.last_action = {k: content[k] for k in (
-                'arrived', 'status', 'reason', 'start_pose', 'target', 'pose',
-                'distance_to_target_m') if k in content}
+        if name in ('navigate_to', 'approach_target', 'recover_navigation'):
+            self.last_action = dict(tool=name, **{k: content[k] for k in (
+                'arrived', 'status', 'reason', 'start_pose', 'target', 'goal_pose', 'pose',
+                'distance_to_target_m', 'distance_to_memory_boundary_m', 'position_error_m',
+                'yaw_error_rad', 'displacement_m', 'within_requested_distance',
+                'requested_distance_m', 'image_id') if k in content})
+            if name == 'navigate_to' and content.get('navigation_mode') == 'global_route':
+                if content.get('status') in ('goal_occupied', 'no_path'):
+                    self.blocked_waypoint = dict(target=content['target'], status=content['status'],
+                                                 reason=content.get('reason'))
+                elif self.blocked_waypoint and self.blocked_waypoint['target'] == content.get('target'):
+                    self.blocked_waypoint = None
         if not images or name not in ('get_observation', 'pose_projection'):
             return
         if name == 'get_observation':
@@ -77,7 +86,7 @@ class ContextWindow:
         return dict(metadata=metadata, sha256=hashlib.sha256(data).hexdigest(),
                     image_url={'url':'data:image/jpeg;base64,' + base64.b64encode(data).decode()})
 
-    def assemble(self, body, *, requests_completed, motion_generation):
+    def assemble(self, body, *, requests_completed, motion_generation, budget_remaining):
         original = body['messages']
         systems, prefix, rounds = [], [], []
         task_message = None
@@ -108,8 +117,10 @@ class ContextWindow:
         progress = dict(requests_completed=requests_completed, tools_completed=self.tools_completed,
             discarded_decision_rounds=max(0, len(rounds)-MAX_ROUNDS),
             last_pose=self.last_pose, last_navigation=self.last_action,
-            motion_generation=motion_generation,
+            motion_generation=motion_generation, budget_remaining=budget_remaining,
             current_observation_ids=[s['metadata']['image_id'] for s in self.observations])
+        if self.blocked_waypoint is not None:
+            progress['blocked_waypoint'] = self.blocked_waypoint
         messages = [*systems, dict(role='system', content='<task_progress>\n' +
                     json.dumps(progress, ensure_ascii=False, separators=(',', ':')) + '\n</task_progress>')]
         if task_message is not None:

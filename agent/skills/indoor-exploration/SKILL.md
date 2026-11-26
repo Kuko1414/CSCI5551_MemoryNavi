@@ -5,11 +5,27 @@ description: 使用授权房间记忆、当前 RGB 和 Nav2 完成找物、探�
 
 # 室内探索
 
-读取任务、当前位置和最新一组图像。模型选择房间或对象，几何代码计算机器人能站的位置。通过原生 tool_calls 发出动作。
+每轮从任务、授权记忆、当前图像与 task_progress 选一个能推进任务的原生工具调用。
 
-- 已知物体：在 room_memory 中按名称、别名、房间、属性和关系选出 object_id，直接调用 approach_target(object_id=...)。object_center_xy 表示物体占据的位置。机器人落脚点由工具计算。
-- 视觉找物：在当前图中选中目标，使用 approach_target(image_id=...,bbox=[左,上,右,下])。框按原始图像的 0–1000 坐标。使用 pose_projection 检查对应表面距离和裁图。运动之后使用工具返回的新图重新确认。
-- 探索房间：记忆中没有目标时，选择 public_geometry.waypoints 中的观察点，用 navigate_to(x,y) 跨房间前往。用 get_observation(front/left/right/doorway) 观察。门口左右观察会转动车身，读实际位姿与 heading_restored。需要最终确认时取停稳后的 front 图。
-- query_room_memory 按 kind、room_id、record_id、query 筛选当前可见记录。room 查询给出对象 ID 和观察点。只有 selective 可以用 expand=true 扩展一间房。task_only 使用公共几何和当前 RGB 识别目标。多个子任务或重访按当前子目标重新选择记录。
-- 遇阻：读取最新 pose、图像、导航状态。check_occupation 给出八个方向的车身可走距离。可以选择 navigate_to(direction=...,distance=...) 局部移动，或调用一次 recover_navigation，再依据新图决定下一步。已走过的观察位置可以用来返回。重复失败时换可行目标或主动报告 incomplete。
-- 完成：看过最后一次运动后的确认图，识别正确目标，并按任务要求测量距离。调用 stop(enabled=False,finish=True,outcome="completed",image_id=确认图ID,report=实际结果)。未能完成时用 outcome="incomplete" 明确说明原因。最终报告引用实际图像和动作结果。
+## 选择工具
+
+- 当前图像已确认目标且满足任务条件时，直接结束。指令要求去某房间找物体时，房间名用于定位物体。授权记忆已有对应的对象 ID 时，首个移动调用 `approach_target(object_id=...)`。它会规划跨房间路径并返回停稳后的图像。中途航点留给接近失败后有依据的改道。只有候选有歧义或需要新房间时才查询记忆。只有 selective 可以用 `expand=true`。
+- `named_object_candidate` 是授权对象中唯一名称匹配的候选。确认它符合指令后，可直接传其 ID 给接近工具。
+- 找物任务写明距离时，把该距离传给 `approach_target(object_id=..., within_distance_m=...)`。优先复用已授权的对象 ID，图像框接近用于没有授权对象 ID 的可见目标。
+- 当前图像已发现目标且还需接近时，可以用 `approach_target(image_id=..., bbox=...)`。使用最新原图和 0–1000 的框坐标。接近工具会用同帧深度定位，省去接近前的单独投影。
+- 目标还没找到时，从公共几何选一个未访问的观察点，用 `navigate_to(x,y)`。物体中心交给对象接近工具处理。若收到 `object_center`，直接改用返回的对象 ID。复用航点、接近或恢复已带回的新图。缺图时才补 front，有明确的侧向盲区时再选单侧观察。门口双向观察留给需要两个视角的通行判断。
+
+## 失败后怎么走
+
+- `goal_occupied` 表示代价地图显示目标落点与机器人足迹冲突。任务要求尝试备选时，优先用 `recover_navigation` 根据当前净空选择就近观察位，并取得新图。如果已有可达证据支持某个公开航点，也可直接前往。到达备选点或备选动作也受阻时，明确原坐标未到达并主动结束。根据 `blocked_waypoint` 复用此证据，看到障碍移除后才重试原坐标。
+- `no_path`、`no_free_pose` 或全局动作中止／超时后，先读返回的实际位姿与图像。选另一个公开观察点或可达的进房方向，让 Nav2 从实际位置规划。位置已到而朝向未到时，先检查现有图像，必要时换单侧视角或可达机位。
+- 工具返回 `arrived=false` 时，根据失败原因和实际位姿决定下一步。Nav2 动作状态为 4 时仍要核对实测位置误差。
+- 本地被卡住时调用一次 `recover_navigation()`。用返回的位姿、新图和 moved／blocked／failed 决定下一步。只有位置、视角、通路证据或目标发生实质变化时再试原目标。换走仍有依据的路线，或者停车并说明阻碍。
+- 用 task_progress 的剩余请求和在线时间判断能否再走、观察和结束。只剩当前这次决策，或已无依据明确的下一步时，直接给出任务终态。
+
+## 主动结束
+
+- 接近工具返回 `within_requested_distance=true` 时，直接查看它返回的最新图确认目标。若距离与图像证据齐全，下一次调用就是 `stop(finish=true)`。找物任务按指定距离和视觉证据判断。近距离看不清时，先补能看见目标的视角。
+- 航点任务先核对请求的航点已经到达。找物任务用最后一次运动后已看过的最新停稳图确认正确目标，并核对任务要求的距离。可复用当前接近结果的测距。证据不足时，对最新原图的目标框测一次距。门口双图之后还有回正动作，完成前使用回正后的确认图。
+- 满足条件时调用 `stop(enabled=false, finish=true, outcome="completed", image_id=..., report=...)`。任务写明目标距离时，停车工具会用同帧测距和视觉特征复核。若反馈无法确认物体，换个能看到物体轮廓或特征的视角，或主动报未完成。
+- 目标无法确认、通路用尽或剩余预算不足时，用 `stop(enabled=false, finish=true, outcome="incomplete", report=...)` 记录具体原因。

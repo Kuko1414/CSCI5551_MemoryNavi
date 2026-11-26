@@ -5,6 +5,7 @@ from contextvars import ContextVar
 from dataclasses import asdict, dataclass, field
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import time
@@ -17,6 +18,7 @@ from .context_window import ContextWindow
 
 
 CURRENT_TASK: ContextVar[TaskState | None] = ContextVar('memorynavi_task', default=None)
+FINISH_REVIEW: ContextVar[list[dict] | None] = ContextVar('memorynavi_finish_review', default=None)
 
 
 class TaskAbort(BaseException):
@@ -38,6 +40,7 @@ class TaskResult:
     report: str = ''
     confirmation_image_id: str | None = None
     confirmation_observation_id: int | None = None
+    completion_evidence: dict | None = None
     stop_observation_id: int | None = None
     capture_session_id: str | None = None
     episode: int | None = None
@@ -67,10 +70,15 @@ class TaskState:
         self.memory_view = None
         self.navigation_goal = None
         self.last_navigation_failure = None
+        self.aborted_waypoints: set[tuple[float, float]] = set()
         self.context = ContextWindow(result.run_id)
         self.frames: dict[str, dict] = {}
         self.sent_images: set[str] = set()
         self.finish = None
+        self.completion_distance_m = None
+        self.approach_measurement = None
+        self.verify_target = None
+        self.visual_reviews = {}
         self.processes = set()
         self.remote_token = os.urandom(16).hex()
         self.motion_generation = 0
@@ -211,6 +219,7 @@ class TaskState:
                     self.result.capture_session_id = frame.get('capture_session_id')
                     if self.result.last_motion_end_sim_time is None and self.motion_generation == 0:
                         self.result.last_motion_end_sim_time = 0.
+        return content
 
     async def tool_hook(self, name, function, arguments):
         start = time.monotonic()
@@ -219,25 +228,38 @@ class TaskState:
         retrieval = name == 'query_room_memory'
         if retrieval:
             self.event(dict(event='phase_start', phase='retrieval', operation_id=operation))
-        if name == 'navigate_to' and arguments.get('x') is not None and arguments.get('y') is not None:
-            self.navigation_goal = [arguments['x'],arguments['y']]
+        waypoint = (name == 'navigate_to' and arguments.get('x') is not None and
+                    arguments.get('y') is not None and arguments.get('direction') is None and
+                    not arguments.get('reverse'))
+        if waypoint:
+            self.navigation_goal = [arguments['x'], arguments['y']]
+        elif name == 'approach_target':
+            self.navigation_goal = None
         try:
             value = await function(**arguments)
-            self.register_images(value, name)
+            observation = self.register_images(value, name)
             content = value.content if hasattr(value, 'content') else value
-            if name == 'navigate_to' and isinstance(content,dict):
-                if content.get('arrived') is False:
-                    self.last_navigation_failure = dict(arguments=arguments,result=content)
-                elif content.get('arrived') is True and arguments.get('x') is not None and arguments.get('y') is not None:
+            if name == 'approach_target' and arguments.get('object_id') and observation is not None:
+                distance = observation.get('distance_to_memory_boundary_m')
+                if isinstance(distance, (int, float)) and math.isfinite(distance) and distance >= 0:
+                    self.approach_measurement = dict(image_id=observation.get('image_id'),
+                        source='memory_boundary', object_id=arguments['object_id'], distance_m=distance)
+            if name in ('navigate_to', 'approach_target') and observation is not None:
+                if observation.get('arrived') is not True:
+                    self.last_navigation_failure = dict(tool=name, arguments=arguments, result=observation)
+                    if observation.get('status') == 'object_center':
+                        self.navigation_goal = None
+                    elif name == 'approach_target' and observation.get('goal_pose') is not None:
+                        self.navigation_goal = observation['goal_pose'][:2]
+                elif waypoint or name == 'approach_target':
                     self.navigation_goal = None
                     self.last_navigation_failure = None
-            if self.memory_view is not None and name in ('get_observation', 'navigate_to', 'stop'):
-                observation = json.loads(content) if isinstance(content, str) else content
-                if isinstance(observation, dict) and observation.get('pose') is not None:
-                    before = self.memory_view.payload()['memory_view_id']
-                    self.memory_view.update_pose(observation['pose'])
-                    if self.memory_view.payload()['memory_view_id'] != before:
-                        self.audit_memory('pose_update')
+            if (self.memory_view is not None and name in ('get_observation', 'navigate_to', 'stop') and
+                    observation is not None and observation.get('pose') is not None):
+                before = self.memory_view.payload()['memory_view_id']
+                self.memory_view.update_pose(observation['pose'])
+                if self.memory_view.payload()['memory_view_id'] != before:
+                    self.audit_memory('pose_update')
             path = self.save(f'tools/{operation}.json', dict(tool_name=name, arguments=arguments, result=content))
             self.event(dict(event='tool_completed', operation_id=operation, tool_name=name, result_path=path))
             if name == 'query_room_memory' and isinstance(value, dict):
@@ -245,8 +267,8 @@ class TaskState:
                 return ToolResult(content=json.dumps(value, ensure_ascii=False, allow_nan=False))
             return value
         except BaseException as exc:
-            if name == 'navigate_to' and isinstance(exc,Exception):
-                self.last_navigation_failure = dict(arguments=arguments,error=type(exc).__name__)
+            if name in ('navigate_to', 'approach_target') and isinstance(exc, Exception):
+                self.last_navigation_failure = dict(tool=name, arguments=arguments, error=type(exc).__name__)
             self.event(dict(event='tool_failed', operation_id=operation, tool_name=name,
                             error=type(exc).__name__), checked=False)
             raise
@@ -255,7 +277,40 @@ class TaskState:
             if retrieval:
                 self.event(dict(event='phase_end', operation_id=operation))
 
-    def record_finish(self, result, outcome, observation_id, image_id, report):
+    async def _check_completion_evidence(self, image_id):
+        source = next(slot for slot in self.context.observations if slot['metadata']['image_id'] == image_id)
+        measurement = self.approach_measurement
+        slots = [source]
+        if measurement is None or measurement['image_id'] != image_id:
+            slots = [slot for slot in self.context.projection if slot['metadata']['image_id'] == image_id]
+            projection = slots[-1]['metadata']['projection'] if slots else {}
+            distance = projection.get('distance_m')
+            if not isinstance(distance, (float, int)) or not math.isfinite(distance) or distance < 0:
+                return None, dict(finish_rejected='missing_target_distance',
+                                  reason='Measure the target on this image with pose_projection.')
+            measurement = dict(image_id=image_id, source='projected_surface', distance_m=distance,
+                               bbox=projection.get('bbox'))
+        evidence = dict(measurement, requested_distance_m=self.completion_distance_m)
+        if measurement['distance_m'] > self.completion_distance_m:
+            return evidence, dict(finish_rejected='target_distance_exceeded',
+                                  reason='The measured distance exceeds the distance in the task.')
+        key = image_id, tuple(slot['sha256'] for slot in slots)
+        review = self.visual_reviews.get(key)
+        if review is None:
+            if self.meter.requests >= self.meter.limits.max_requests:
+                return evidence, dict(finish_rejected='visual_review_unavailable',
+                                      reason='No model request remains for visual confirmation.')
+            review = await self.verify_target(slots)
+            if review['verdict'] == 'unavailable':
+                return evidence, dict(finish_rejected='visual_review_unavailable', reason=review['evidence'])
+            self.visual_reviews[key] = review
+        evidence['visual_review'] = review
+        if review['verdict'] != 'confirmed':
+            return evidence, dict(finish_rejected='visual_target_unconfirmed',
+                                  reason=review['evidence'])
+        return evidence, None
+
+    async def record_finish(self, result, outcome, observation_id, image_id, report):
         frame = self.frames.get(image_id)
         if image_id is None and observation_id is not None:
             matches = [(iid, f) for iid, f in self.frames.items()
@@ -263,17 +318,28 @@ class TaskState:
             if len(matches) == 1:
                 image_id, frame = matches[0]
         valid = (frame is not None and image_id in self.sent_images and
+                 any(slot['metadata']['image_id'] == image_id for slot in self.context.observations) and
                  frame['motion_generation'] == self.motion_generation and
                  frame.get('episode') == result.get('episode') and
                  frame.get('capture_session_id') == result.get('capture_session_id') and
                  (observation_id is None or frame.get('observation_id') == observation_id))
-        self.finish = dict(outcome=outcome, valid_confirmation=valid,
+        if outcome == 'completed' and not valid:
+            return dict(finish_rejected='invalid_confirmation',
+                        reason='Use a current image already seen after the last movement, or finish incomplete.')
+        evidence = None
+        if outcome == 'completed' and self.completion_distance_m is not None:
+            evidence, rejection = await self._check_completion_evidence(image_id)
+            if rejection:
+                return {**rejection, 'completion_evidence': evidence}
+        self.finish = dict(outcome=outcome,
                            confirmation_image_id=image_id if valid else None,
                            confirmation_observation_id=frame.get('observation_id') if valid else observation_id,
                            capture_session_id=frame.get('capture_session_id') if valid else result.get('capture_session_id'),
                            episode=frame.get('episode') if valid else result.get('episode'),
+                           completion_evidence=evidence,
                            stop_observation_id=result.get('observation_id'), report=report,
                            stopped=result.get('status') == 'stopped' and result.get('motion_enabled') is False)
+        return None
 
     def close_phases(self):
         # An interrupted interval has no completed execution measurement. Count
@@ -283,40 +349,180 @@ class TaskState:
             self.meter.active.pop(operation, None)
 
 
+def _format_repair_reason(content, tool_calls, finish_reason):
+    if tool_calls:
+        return None
+    if '<tool_code>' in content:
+        return 'pseudo_tool_code'
+    if finish_reason == 'stop' and not content.strip():
+        return 'empty_response'
+    return None
+
+
+async def _sse_frames(response):
+    lines = []
+    async for line in response.aiter_lines():
+        if line:
+            lines.append(line)
+        elif lines:
+            data = '\n'.join(field[5:].removeprefix(' ') for field in lines if field.startswith('data:'))
+            yield ('\n'.join(lines) + '\n\n').encode('utf-8'), data
+            lines.clear()
+
+
+class AuditedModelStream(httpx.AsyncByteStream):
+    """Forward SSE frames and complete the model phase before handing off to tools."""
+
+    def __init__(self, transport, request_id, operation, response, repair):
+        self.transport = transport
+        self.request_id = request_id
+        self.operation = operation
+        self.response = response
+        self.repair = repair
+        self.chunks = []
+        self.usage = None
+        self.finish_reason = None
+        self.done = False
+        self.closed = False
+
+    async def __aiter__(self):
+        content = []
+        tool_calls = False
+        done_frame = b''
+        try:
+            async for frame, data in _sse_frames(self.response):
+                if data == '[DONE]':
+                    self.done = True
+                    done_frame = frame
+                    break
+                if data:
+                    try:
+                        chunk = json.loads(data)
+                    except ValueError:
+                        self.chunks.append({'invalid_json': data})
+                        raise
+                    self.chunks.append(chunk)
+                    if chunk.get('error'):
+                        raise ValueError('Model returned an SSE error event')
+                    if chunk.get('usage') is not None:
+                        self.usage = chunk['usage']
+                    choices = chunk.get('choices') or []
+                    if choices:
+                        choice = choices[0]
+                        delta = choice.get('delta') or {}
+                        if delta.get('content'):
+                            content.append(delta['content'])
+                        tool_calls = tool_calls or bool(delta.get('tool_calls'))
+                        self.finish_reason = choice.get('finish_reason') or self.finish_reason
+                yield frame
+            if not self.done and self.finish_reason is None:
+                raise httpx.RemoteProtocolError('Model stream ended before completion')
+        except BaseException as exc:
+            await self._close(error=type(exc).__name__)
+            raise
+
+        await self._close()
+        reason = _format_repair_reason(''.join(content), tool_calls, self.finish_reason)
+        if self.repair and reason:
+            retry = await self.repair(reason)
+            if retry is not None:
+                try:
+                    retry.raise_for_status()
+                    if not isinstance(retry.stream, AuditedModelStream):
+                        raise httpx.RemoteProtocolError('Model format repair did not return SSE')
+                    async for frame in retry.aiter_bytes():
+                        yield frame
+                finally:
+                    await retry.aclose()
+                return
+        if done_frame:
+            yield done_frame
+
+    async def _close(self, error=None):
+        if self.closed:
+            return
+        self.closed = True
+        self.transport.streams.discard(self)
+        state = self.transport.state
+        try:
+            payload = dict(stream=True, chunks=self.chunks, usage=self.usage,
+                           finish_reason=self.finish_reason, done=self.done)
+            if error is not None:
+                payload['error'] = error
+            path = state.save(f'responses/{self.request_id}.json', payload)
+            if error is None or self.usage is not None:
+                state.result.usage.append(self.usage)
+                state.event(dict(event='model_request_completed', request_id=self.request_id,
+                                 response_path=path, usage=self.usage, status=self.response.status_code))
+            if error is not None:
+                state.event(dict(event='model_request_failed', request_id=self.request_id,
+                                 response_path=path, error=error), checked=False)
+        finally:
+            try:
+                await self.response.aclose()
+            finally:
+                state.event(dict(event='phase_end', operation_id=self.operation))
+
+    async def aclose(self):
+        await self._close(error='stream_closed')
+
+
 class AuditTransport(httpx.AsyncBaseTransport):
-    """Record actual JSON bodies at the HTTP boundary; never persist headers."""
+    """Audit JSON and SSE model responses at the HTTP boundary."""
     def __init__(self, state: TaskState, transport=None):
         self.state = state
         self.inner = transport or httpx.AsyncHTTPTransport()
         self.format_repaired = False
+        self.streams = set()
 
     async def handle_async_request(self, request):
         response = await self._send(request)
-        if self.format_repaired or not response.is_success:
+        if (FINISH_REVIEW.get() is not None or isinstance(response.stream, AuditedModelStream)
+                or self.format_repaired or not response.is_success):
             return response
         choices = response.json().get('choices') or []
         if choices:
-            message = choices[0].get('message', {})
-            if '<tool_code>' in (message.get('content') or '') and not message.get('tool_calls'):
-                self.format_repaired = True
-                self.state.event(dict(event='tool_format_repair'))
-                await response.aclose()
-                return await self._send(request, repair=True)
+            choice = choices[0]
+            message = choice.get('message', {})
+            reason = _format_repair_reason(message.get('content') or '', message.get('tool_calls'),
+                                           choice.get('finish_reason'))
+            if reason:
+                repaired = await self._repair(request, reason)
+                if repaired is not None:
+                    return repaired
         return response
 
-    async def _send(self, request, repair=False):
+    async def _repair(self, request, reason):
+        if self.format_repaired or self.state.meter.requests >= self.state.meter.limits.max_requests:
+            return None
+        self.format_repaired = True
+        self.state.event(dict(event='tool_format_repair', reason=reason))
+        return await self._send(request, repair_reason=reason)
+
+    async def _send(self, request, repair_reason=None):
         state = self.state
         body = json.loads(await request.aread())
         request_id = state.next_id('request')
-        operation = state.next_id('context')
-        state.event(dict(event='phase_start', phase='context_window', operation_id=operation))
-        try:
-            body, context_audit = state.context.assemble(body,
-                requests_completed=state.meter.requests, motion_generation=state.motion_generation)
+        review_images = FINISH_REVIEW.get()
+        if review_images is not None:
+            context_audit = dict(purpose='finish_review', images=review_images)
             state.save(f'context/{request_id}.json', context_audit)
-        finally:
-            state.event(dict(event='phase_end', operation_id=operation))
-        body = state.assemble_memory(body, request_id)
+        else:
+            operation = state.next_id('context')
+            state.event(dict(event='phase_start', phase='context_window', operation_id=operation))
+            try:
+                wall, online = state.meter.times()
+                limits = state.meter.limits
+                body, context_audit = state.context.assemble(body,
+                    requests_completed=state.meter.requests, motion_generation=state.motion_generation,
+                    budget_remaining=dict(
+                        requests_after_this=max(0, limits.max_requests - state.meter.requests - 1),
+                        wall_seconds=round(max(0., limits.wall_seconds - wall), 1),
+                        online_seconds=round(max(0., limits.online_seconds - online), 1)))
+                state.save(f'context/{request_id}.json', context_audit)
+            finally:
+                state.event(dict(event='phase_end', operation_id=operation))
+            body = state.assemble_memory(body, request_id)
         # Qwen's native chat template accepts only one leading system message.
         # Keep every instruction/progress/memory block, in its original order.
         messages = body['messages']
@@ -326,12 +532,15 @@ class AuditTransport(httpx.AsyncBaseTransport):
         if leading > 1:
             body['messages'] = [dict(role='system', content='\n\n'.join(
                 message['content'] for message in messages[:leading]))] + messages[leading:]
-        if repair:
+        if repair_reason:
+            previous = ('Your last response used <tool_code> text.' if repair_reason == 'pseudo_tool_code'
+                        else 'Your last response returned no text or tool calls.')
             body['messages'][0]['content'] += (
-                '\nYour last response used <tool_code> text. That action did not execute. '
-                'Use a native tool call now, or call stop to finish the task.')
+                f'\n{previous} No action ran. Use a native tool call now, '
+                'including stop if you can give the task outcome.')
         encoded = json.dumps(body, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
         headers = {k:v for k,v in request.headers.items() if k.lower() != 'content-length'}
+        original_request = request
         request = httpx.Request(request.method, request.url, headers=headers,
                                 content=encoded, extensions=request.extensions)
         image_ids = [r['image_id'] for r in context_audit['images']]
@@ -343,8 +552,23 @@ class AuditTransport(httpx.AsyncBaseTransport):
         operation = state.next_id('api')
         state.event(dict(event='phase_start', phase='model', operation_id=operation))
         response = None
+        streaming = False
         try:
             response = await self.inner.handle_async_request(request)
+            headers = {k: v for k, v in response.headers.items()
+                       if k.lower() not in ('content-encoding', 'content-length')}
+            content_type = response.headers.get('content-type', '').split(';', 1)[0].strip().lower()
+            if response.is_success and content_type == 'text/event-stream':
+                async def repair(reason):
+                    return await self._repair(original_request, reason)
+
+                stream = AuditedModelStream(self, request_id, operation, response,
+                                            repair if repair_reason is None else None)
+                forwarded = httpx.Response(response.status_code, headers=headers, stream=stream,
+                                           request=request, extensions=response.extensions)
+                self.streams.add(stream)
+                streaming = True
+                return forwarded
             raw = await response.aread()
             try:
                 payload = json.loads(raw)
@@ -357,17 +581,22 @@ class AuditTransport(httpx.AsyncBaseTransport):
                              response_path=response_path, usage=usage, status=response.status_code))
             # aread() has decoded gzip/deflate. The rebuilt response contains
             # decoded bytes and must not advertise the old encoding/length.
-            headers = {k: v for k, v in response.headers.items()
-                       if k.lower() not in ('content-encoding', 'content-length')}
             return httpx.Response(response.status_code, headers=headers, content=raw, request=request)
         except BaseException as exc:
             state.event(dict(event='model_request_failed', request_id=request_id,
                              error=type(exc).__name__), checked=False)
             raise
         finally:
-            if response is not None:
-                await response.aclose()
-            state.event(dict(event='phase_end', operation_id=operation))
+            if not streaming:
+                try:
+                    if response is not None:
+                        await response.aclose()
+                finally:
+                    state.event(dict(event='phase_end', operation_id=operation))
 
     async def aclose(self):
-        await self.inner.aclose()
+        try:
+            for stream in tuple(self.streams):
+                await stream.aclose()
+        finally:
+            await self.inner.aclose()

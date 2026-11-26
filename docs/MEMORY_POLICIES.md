@@ -36,6 +36,7 @@ uv run --locked python main.py "Find the refrigerator and stop after confirming 
 | `has_more` | selective 是否仍有可显式扩展的房间 |
 | `public_geometry` | 公共区域 ID、门的两侧接近位置和观察点 |
 | `semantic_memory` | `rooms`、`connections`、`unassigned_objects` 三个数组 |
+| `named_object_candidate` | 当前授权记录中唯一匹配任务名称或别名的候选 ID、名称和房间。无记忆组及无唯一匹配时省略此字段 |
 
 | 策略 | 先验语义输入及查询范围 |
 |---|---|

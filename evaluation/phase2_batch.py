@@ -209,10 +209,12 @@ def run_batch(args):
             salt=uuid4().hex
             atomic_json(attempt/'attempt.json',dict(row,seed=seed,cache_salt=salt,limits=limits,
                         source_commit=load(root/'protocol.json')['source_commit'],profile_id=profile['profile_id']))
-            env=dict(os.environ, QWEN_MODEL=profile['served_model'],QWEN_BASE_URL=profile['endpoint'],QWEN_API_KEY='local',
+            env=dict(os.environ, QWEN_MODEL=profile['served_model'],QWEN_BASE_URL=profile['endpoint'],
+                     QWEN_API_KEY=os.environ.get('QWEN_API_KEY', 'local'),
                      ROBOT_RUNTIME='docker',ROBOT_DOCKER_CONTAINER=args.container,
                      ROOM_MEMORY_PHASE2_PROFILE=str(root/'profile.json'),ROOM_MEMORY_TRIAL_SEED=str(seed),ROOM_MEMORY_CACHE_SALT=salt)
             command=[sys.executable,'-m','evaluation.run_native','run','--task',row['task_id'],'--policy',row['policy'],
+                     '--backend',profile.get('evaluation_backend','agent.runner'),
                      '--container',args.container,'--tasks',str(root/'tasks.json'),'--answers',str(root/'answers.private.json'),
                      '--max-requests',str(limits['max_requests']),'--wall-seconds',str(limits['wall_seconds']),
                      '--online-seconds',str(limits['online_seconds']),'--output',str(attempt/run_id)]
