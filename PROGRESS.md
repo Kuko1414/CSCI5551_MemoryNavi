@@ -2,6 +2,10 @@
 
 更新：2026-11-27（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
 
+## 2026-11-27 Phase D pilot 完成运行，队友盲评待回传
+
+冻结版本 `8c34d1f` 已在 Spark 完成 12/12 次正式 pilot，12 次均独立停车。180 次模型请求，8 项由自动条件判失败，4 项待真实人工判读。12 项共同计算的对照预算为 360 秒。正式对照为 0/60，待本方导入队友标签并确认 `comparison_ready=true` 后开始。队友分支 `work/phase-d-teammate` 提供[匿名评图](evaluation/phase_d/review-pilot/README.md)、[标签表](evaluation/phase_d/review-pilot/labels.csv)和[分工与提交说明](docs/plans/PHASE_D_TEAMMATE_PLAN.md)。
+
 ## 2026-11-27 Phase D 计划已制定，待执行
 
 [Phase D 任务与验收](docs/plans/PHASE_D_PLAN.md)选取 `8c34d1f` 为运行基线。本方先在独立工作树装入完整 RGB-D 快照、准备评价容器，队友核对三策略实际输入并负责匿名初审。新批次依次完成 12 次 pilot、冻结本版预算、60 次配对对照及课程交付；本次仅发布计划，该批次为 0/12、0/60。旧 `dad5252` 批次的 3 项待盲评可并行收尾。已核对 proposal、已存矩阵、评分入口、分析产物与原批次状态。

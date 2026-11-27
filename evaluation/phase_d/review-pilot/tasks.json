@@ -1,0 +1,31 @@
+[
+  {
+    "instruction": "去东侧卧室找到单人扶手椅。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
+    "item": "b127d29700",
+    "reference_options": [
+      "reference_1"
+    ]
+  },
+  {
+    "instruction": "去西侧卧室找到白色储物柜。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
+    "item": "c1c9b2b90a",
+    "reference_options": [
+      "reference_1"
+    ]
+  },
+  {
+    "instruction": "去东侧卧室找到单人扶手椅。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
+    "item": "c7b5de963e",
+    "reference_options": [
+      "reference_1"
+    ]
+  },
+  {
+    "instruction": "去厨房找一台烤箱，嵌入式烤箱或台面微波炉均可。请靠近至目标水平边界0.75米内，用当前相机确认后停车并报告完成情况。",
+    "item": "9edb378c93",
+    "reference_options": [
+      "reference_1",
+      "reference_2"
+    ]
+  }
+]

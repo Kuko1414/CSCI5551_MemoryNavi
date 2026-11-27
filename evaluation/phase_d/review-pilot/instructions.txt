@@ -1,0 +1,4 @@
+Open tasks.json and compare each confirmation.jpg with the listed reference images.
+Fill labels.csv with your reviewer ID and visible_correct (select a reference), wrong_target, or uncertain.
+A second reviewer resolves uncertain rows as visible_correct, wrong_target or unverifiable.
+Keep blank any item that has not been assessed. Return the labels CSV to the operator.

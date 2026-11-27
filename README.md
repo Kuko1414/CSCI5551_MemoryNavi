@@ -2,6 +2,10 @@
 
 A CSCI5551 project studying whether selective room memory reduces the cost of actual cross-room navigation. [Chinese guide](README.zh-CN.md) · [Research intent](PROJECT_INTENT.md) · [Progress and evidence](PROGRESS.md)
 
+## Phase D teammate handoff
+
+Start with the four anonymous pilot items. Commit the completed labels CSV to `work/phase-d-teammate`. The task sheet also includes the earlier T01 agent inputs for the policy audit. [Review the images](evaluation/phase_d/review-pilot/README.md) · [Teammate tasks and submission](docs/plans/PHASE_D_TEAMMATE_PLAN.md)
+
 ## Current baseline
 
 Phase D plans a fresh 12-run pilot and 60 matched trials on the same Spark model and apartment. Its proposed execution commit, `8c34d1f`, includes the tested C01–C03 agent and timeout accounting fix. The team will use the pilot to set this version’s shared online budget. [Phase D tasks and acceptance criteria](docs/plans/PHASE_D_PLAN.md)
