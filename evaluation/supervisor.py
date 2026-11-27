@@ -2,7 +2,7 @@
 import importlib,importlib.util,json,os,signal,subprocess,sys,time
 from pathlib import Path
 from .contracts import RunLimits,check_backend
-from .runner import BudgetMeter,BudgetExceeded,ContractError,union_duration,CLEANUP_GRACE_SECONDS
+from .runner import BudgetMeter,BudgetExceeded,ContractError,union_duration,CLEANUP_GRACE_SECONDS,copy_terminal_measurements
 
 
 def finalize_interrupted_cost(result, folder, ended):
@@ -99,7 +99,12 @@ def supervise(backend,instruction,context,limits,output,stop_callback,mode='rese
         if cursor is not None:cursor.close()
         try:cleanup=stop_callback()
         except Exception as exc:cleanup={'status':'error','reason':str(exc)}
-    if 'online_seconds' not in result and result.get('execution_started'):
-        finalize_interrupted_cost(result,output/'agent',ended)
+    if 'online_seconds' not in result and result.get('execution_started') is not False:
+        # A watchdog decision may race the worker's last atomic terminal write.
+        terminal_path=output/'agent/terminal.json'
+        if terminal_path.is_file():
+            copy_terminal_measurements(result,json.loads(terminal_path.read_text())['result'])
+        else:
+            finalize_interrupted_cost(result,output/'agent',ended)
     result['cleanup_stop']=cleanup
     (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');return result
