@@ -38,6 +38,14 @@ git push origin work/phase-d-teammate
 
 核查每行的授权房间、对象 ID、当前图像和首个原生调用。在使用对象 ID 的调用中，对照当前授权表；在无记忆组中检查查询能否获得远端对象先验。再核对三组导航 seed 和 `finish_reviews`，该数组列出计入总请求的身份复核。摘录覆盖首轮输入、首个调用及返回摘要，并列出复核请求。还可对照[开发复测记录](../PHASE3_AGENT_RETEST_2026-11-26.md)。可将三组各一句核查结论附在本节，按实际发现注明策略、请求号和工具。此项与 pilot 四行标签分别提交。
 
+### 2026-12-01 核查结果
+
+- 无记忆 `request0005` 附当前 RGB，授权房间和对象均为 0。首个 `query_room_memory(kind="room")` 返回 0 条语义房间、对象和连接。
+- 全量 `request0005` 附当前 RGB，授权 8 个房间和 194 个对象。首个 `approach_target` 使用授权房间 `r3` 中的冰箱 `o91e9178bf992`，请求接近至 0.75 m，工具返回 `ros_operation_timeout`。
+- 选择性 `request0005` 附当前 RGB，仅授权 `r3` 和 `r6` 内的 75 个对象。首个 `approach_target` 使用获准的同一个冰箱 ID 和距离，工具也返回 `ros_operation_timeout`。
+
+三张 JPEG 的 SHA-256 均与摘录匹配，三组首轮导航 seed 均为 `1693368178`。全量组的 `request0034` 是关闭 thinking 的终态身份复核，计入该组 5 次总请求。其余两组在摘录中没有终态复核。核查范围为 T01 开发摘录中的首轮输入、工具返回摘要与终态复核记录。 [请求摘录](../../evaluation/phase_d/development-t01/request-excerpts.json) · [开发复测记录](../PHASE3_AGENT_RETEST_2026-11-26.md)
+
 ## 正式对照之后
 
 - **D03**　本方跑完 60 项后，会提供该批自己的匿名确认帧与标签表。按同一规则初审，疑难项交另一位成员。
