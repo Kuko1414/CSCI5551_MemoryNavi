@@ -79,7 +79,6 @@ def validate_metadata(meta):
     if k.shape!=(9,) or not np.all(np.isfinite(k)) or k[0]<=0 or k[4]<=0: raise ValueError('invalid_camera_intrinsics')
     if meta['frame_id']!='camera_optical_frame' or meta['robot_pose']['frame_id']!='map':
         raise ValueError('unsupported_coordinate_frame:'+repr((meta['frame_id'],meta['robot_pose']['frame_id'])))
-    json_bytes(meta)
 
 
 def default_store():
@@ -93,38 +92,41 @@ class FrameStore:
         atomic_json(self.root/'ACTIVE.json', dict(layout_id=layout,world_sha256=world_hash,
                     capture_session_id=session,episode=int(episode)))
 
-    def resolve(self, image_id=None, observation_id=None, current_only=False):
-        active=None
+    def metadata(self, image_id=None, observation_id=None, current_only=False):
+        active = None
         if image_id is None or current_only:
-            active=json.loads((self.root/'ACTIVE.json').read_text())
+            active = json.loads((self.root / 'ACTIVE.json').read_text())
         if image_id is None:
-            if observation_id is None: raise ValueError('image_reference_required')
-            image_id=f'img_{active["capture_session_id"]}_e{active["episode"]}_o{int(observation_id)}'
-        if not IMAGE_ID.fullmatch(image_id): raise ValueError('invalid_image_id')
-        meta=self.metadata(image_id)
-        if observation_id is not None and meta['observation_id']!=int(observation_id): raise ValueError('image_reference_mismatch')
-        if current_only and any(meta[k]!=active[k] for k in active): raise ValueError('stale_capture_scope')
-        return image_id
+            if observation_id is None:
+                raise ValueError('image_reference_required')
+            image_id = f'img_{active["capture_session_id"]}_e{active["episode"]}_o{int(observation_id)}'
+        if not IMAGE_ID.fullmatch(image_id):
+            raise ValueError('invalid_image_id')
 
-    def metadata(self, image_id, verify=True):
-        if not IMAGE_ID.fullmatch(image_id): raise ValueError('invalid_image_id')
-        folder=self.root/image_id
-        meta=json.loads((folder/'frame.json').read_text());validate_metadata(meta)
-        if meta['image_id']!=image_id: raise ValueError('frame_identity_mismatch')
-        if verify:
-            for resource in meta['resources'].values():
-                p=(folder/resource['path']).resolve()
-                if p.parent!=folder.resolve(): raise ValueError('invalid_resource_path')
-                if sha256(p)!=resource['sha256']: raise ValueError('frame_hash_mismatch')
+        meta = json.loads((self.root / image_id / 'frame.json').read_text())
+        validate_metadata(meta)
+        if meta['image_id'] != image_id:
+            raise ValueError('frame_identity_mismatch')
+        if observation_id is not None and meta['observation_id'] != int(observation_id):
+            raise ValueError('image_reference_mismatch')
+        if current_only and any(meta[key] != value for key, value in active.items()):
+            raise ValueError('stale_capture_scope')
         return meta
 
-    def load(self, image_id):
-        meta=self.metadata(image_id)
-        with np.load(self.root/image_id/meta['resources']['raw']['path'],allow_pickle=False) as data:
-            rgb,depth=data['rgb'].copy(),data['depth'].copy()
-        if rgb.shape!=(meta['height'],meta['width'],3) or depth.shape!=rgb.shape[:2] or rgb.dtype!=np.uint8 or depth.dtype!=np.float32:
+    def resolve(self, image_id=None, observation_id=None, current_only=False):
+        return self.metadata(image_id, observation_id, current_only)['image_id']
+
+    def load(self, image_id=None, observation_id=None, current_only=False):
+        meta = self.metadata(image_id, observation_id, current_only)
+        folder = (self.root / meta['image_id']).resolve()
+        raw = (folder / meta['resources']['raw']['path']).resolve()
+        if raw.parent != folder:
+            raise ValueError('invalid_resource_path')
+        with np.load(raw, allow_pickle=False) as data:
+            rgb, depth = data['rgb'], data['depth']
+        if rgb.shape != (meta['height'], meta['width'], 3) or depth.shape != rgb.shape[:2] or rgb.dtype != np.uint8 or depth.dtype != np.float32:
             raise ValueError('stored_frame_shape_or_encoding_mismatch')
-        return meta,rgb,depth
+        return meta, rgb, depth
 
     def put(self, rgb, depth, meta):
         import cv2
@@ -169,7 +171,13 @@ def pixel_roi(meta, bbox):
 
 
 def project_frame(store, image_id, bbox, standoff=.60):
-    meta,rgb,depth=store.load(image_id);roi=pixel_roi(meta,bbox)
+    meta, _, depth = store.load(image_id)
+    return project_depth(meta, depth, bbox, standoff)
+
+
+def project_depth(meta, depth, bbox, standoff=.60):
+    image_id = meta['image_id']
+    roi = pixel_roi(meta, bbox)
     x0,y0,x1,y1=roi;u=(x0+x1)/2;v=(y0+y1)/2
     xa,xb=int(x0+(x1-x0)*.25),int(x1-(x1-x0)*.25)
     ya,yb=int(y0+(y1-y0)*.25),int(y1-(y1-y0)*.25)

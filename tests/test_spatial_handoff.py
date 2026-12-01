@@ -22,16 +22,17 @@ def test_fixture_loads_binary_resources_and_is_marked_synthetic():
     assert meta['source_kind']=='synthetic_fixture' and record['review_status']=='unverified'
 
 
-def test_toolkit_joins_snapshot_ids_without_legacy_room_name_duplicates(monkeypatch):
+def test_toolkit_queries_the_two_rooms_from_the_authorized_snapshot():
     pytest.importorskip('agno')
     from agent.tools.room_memory import RoomMemoryTools
-    monkeypatch.setenv('ROOM_MEMORY_SNAPSHOT',str(FIXTURE))
-    result=RoomMemoryTools().query_room_memory()
+    from spatial_memory.memory import MemoryView
+    view=MemoryView(Snapshot(FIXTURE), 'complete', 'List rooms')
+    result=RoomMemoryTools(view).query_room_memory()
     assert result['count']==2
     assert result['layout_id']=='synthetic_fixture'
     assert {r['id'] for r in result['records']}=={'r0','r1'}
     assert result['semantic_counts']['objects']==2
-    assert result['geometry_map']['source'].startswith('snapshot:')
+    assert result['snapshot_id']==view.store.manifest['snapshot_id']
 
 
 def test_archive_install_and_checksum_failure_preserve_published_version(tmp_path):

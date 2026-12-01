@@ -27,7 +27,7 @@ frame_info JSON 字段：`image_id`、`layout`、`episode`、`observation_id`、
 
 image_id 格式为 `layout:episode:sec.nanosec`（纳秒九位）。RGB、depth、CameraInfo 和元数据按采集时间配对，不按网络到达顺序配对。元数据中保存拍摄变换，机器人转动后也不改用当前 TF。原浮点深度四舍五入为毫米，PNG 保留整数值；解码后乘 0.001 得米，0 转为不可测。该 PNG **没有 compressedDepth 专用头部**，直接使用 OpenCV IMREAD_UNCHANGED 解码。
 
-ROS 订阅及解码示例：`python3 scripts/inside.py python3 /project/scripts/read_rgbd.py`。代码位于 [read_rgbd.py](../../scripts/read_rgbd.py)。工具侧可在外部保存每帧数据；底层不维护任务历史或替模型选择图片。
+ROS 订阅及解码示例：`python3 scripts/inside.py python3 /project/scripts/read_rgbd.py`。代码位于 [read_rgbd.py](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/scripts/read_rgbd.py)。工具侧可在外部保存每帧数据；底层不维护任务历史或替模型选择图片。
 
 ## 相对目标与机器人状态
 

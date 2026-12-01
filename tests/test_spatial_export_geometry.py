@@ -1,8 +1,7 @@
 """Compound PROTO geometry must not depend on unsupported internal getPose."""
 import numpy as np
 import pytest
-pytest.importorskip('cv2')
-from room_memory.spatial_export import object_collision_vertices,quaternion
+from room_memory.scene_geometry import object_collision_vertices,quaternion
 from spatial_memory.frames import pose_matrix
 
 

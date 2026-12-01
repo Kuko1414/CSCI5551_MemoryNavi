@@ -36,7 +36,7 @@ objects = snapshot.objects
 # 此实例固定解析后的版本；CURRENT 后续变化不改变本次任务的数据。
 ```
 
-SDK 校验 manifest 身份、文件哈希、未知引用、证据文件、公共几何语义泄漏和路径。发布先完整写入临时目录并校验，最后原子切换 CURRENT；中断不覆盖旧版本。v1 简化布局仍可加载。
+SDK 校验 manifest 身份、文件哈希、未知引用、证据文件、公共几何语义泄漏和路径。发布先完整写入临时目录并校验，最后原子切换 CURRENT；中断不覆盖旧版本。课程运行入口加载 v2 公寓快照。
 
 **Git 只保存源码、JSON 和小型合成 fixture。** 全量真实 RGB-D 通过校验包交付；新 clone 必须安装数据包，不能仅凭 JSON 宣称快照已完整加载。本机包为 `results/handoff/complete_apartment_b1b2_20261115.tar.gz`，SHA-256：
 
@@ -93,10 +93,6 @@ depth_m = depth_mm.astype("float32") * 0.001
 
 这是普通 16 位 PNG，不是带额外专用头的 ROS `compressedDepth`。
 
-## 重采与重新发布
+## 数据来源
 
-离线独占 Webots controller：`scripts/collect_spatial_memory.py`；只读复核：`scripts/audit_spatial_collection.py`；逐图审核后：`scripts/publish_spatial_memory.py`。导出器不保存或重写 world。采集允许复位机器人获取证据，属于数据建设，不计导航成功。原生 bridge、采集 controller、evaluation bridge 三者不能在同一个 Webots controller 接口同时运行。
-
-本轮修复了同一个 ROS Header 被 odom 修改、导致观察 pose.frame_id 变成 odom 的问题；也修复了离线恢复场景时混用参数与实际物体变换的问题。早期失败和漂移审计保留在 results，最终补采后的对象最大位移为约 0.00000496 m。
-
-开发模式 `RoomMemoryTools` 已能加载新快照，并优先使用快照区域 ID 和公共观察点。**它目前仍是全量开发查询，未实现研究三策略权限**；正式研究入口要等队友完成 A1–A6，详见 [对接说明](PHASE2_B345_HANDOFF.md)。
+导出、采集和发布流程归档于精简前的[数据制备说明](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/docs/SPATIAL_MEMORY_V2.md#重采与重新发布)。本课程版直接安装上面的同版数据包。

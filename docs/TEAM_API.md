@@ -8,7 +8,7 @@
 | 两人实验 API | `http://192.168.8.140:8012/v1`，csci5551-qwen-api |
 | model | `qwen3.6-35b-a3b` |
 | 本机 venv | 工作区 `.venv/`；VS Code 默认解释器已指向此目录 |
-| 客户端 | `clients/qwen_client.py`；[组员步骤](../clients/README.md) |
+| 客户端 | `clients/qwen_client.py`；[组员步骤](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/clients/README.md) |
 
 代理绑定 Spark 的 LAN IPv4 192.168.8.140，采用每人独立 Bearer key；GL.iNet 负责远程子网路由。启动代理无需调用 Spark 上的 Tailscale CLI 或配置 Serve。推理后端仍监听 127.0.0.1:8011。
 

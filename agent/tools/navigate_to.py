@@ -1,7 +1,6 @@
 """Navigate from the current pose to a map point with Nav2 speed limits."""
 from __future__ import annotations
 
-import asyncio
 import json
 import math
 import sys
@@ -9,7 +8,6 @@ from typing import Literal
 
 if __name__ != '__main__':
     from ..ros_transport import run_ros_json
-    from .publish_velocity import stop_velocity
     from .motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from .body_geometry import read_body_scan
     from .get_observation import _spin_ros
@@ -17,17 +15,6 @@ else:
     from motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from body_geometry import read_body_scan
     from get_observation import _spin_ros
-
-
-ROS_COMMAND = """\
-source /opt/ros/humble/setup.bash
-source /project/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
-export RCUTILS_LOGGING_USE_STDOUT=0
-exec /usr/bin/python3 agent/tools/navigate_to.py
-"""
 
 
 async def navigate_to(
@@ -83,7 +70,6 @@ async def navigate_to(
                 if math.dist(obj['position'][:2], (x, y)) <= .015:
                     return dict(arrived=False, status='object_center', object_id=obj['id'],
                                 reason='Use approach_target with this object_id to compute a free standpoint.')
-    await stop_velocity()
     payload = {
         'x': x, 'y': y, 'linear': linear, 'angular': angular, 'reverse': reverse,
         'direction': direction, 'distance': distance,
@@ -93,7 +79,7 @@ async def navigate_to(
         payload['verify_path'] = True
         if previous['status'] not in ('goal_occupied', 'no_path'):
             payload['failed_poses'] = [pose for pose in (previous.get('start_pose'), previous.get('pose')) if pose]
-    result = await run_ros_json('agent/tools/navigate_to.py', ROS_COMMAND, payload)
+    result = await run_ros_json('agent/tools/navigate_to.py', payload)
     if state and (waypoint or not result.get('arrived')) and result.get('status') != 'no_new_route_evidence':
         from .get_observation import get_observation
         frame = await state.tool_hook('get_observation', get_observation, {'direction': 'front'})
@@ -198,12 +184,12 @@ def _local_ros(client, start, computation, linear):
     return {**result,'actions':actions}, computation, linear
 
 
-def _goal_occupied(client, start, goal):
+def _goal_occupied(client, goal):
     try:
-        geometry = read_motion_geometry(client, start)
+        geometry = read_motion_geometry(client)
     except TimeoutError:
         return False  # Native planning remains available.
-    return geometry.collision_cost(goal, 0.) == 254 or geometry.clearance_at(goal) <= geometry.step
+    return geometry.collision_cost(goal) == 254 or geometry.clearance_at(goal) <= geometry.step
 
 
 def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4,
@@ -258,7 +244,7 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
             tree = '/project/configs/navigate_body.xml'
             goal_yaw = math.atan2(y-start[1],x-start[0])
             try:
-                if _goal_occupied(client, start, [x, y, goal_yaw]):
+                if _goal_occupied(client, [x, y, goal_yaw]):
                     result = dict(status='goal_occupied', arrived=False, reason='obstacle_at_requested_pose')
                 elif any(math.dist(start[:2], pose[:2]) <= XY_TOLERANCE_M for pose in failed_poses):
                     result = dict(status='no_new_route_evidence', arrived=False,

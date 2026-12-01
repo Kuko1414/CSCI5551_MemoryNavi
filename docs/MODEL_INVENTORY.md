@@ -33,4 +33,4 @@ Flash-Next 已按用户最新指示停止，保持关闭，不按旧的临时暂
 
 前处理运行时：Transformers 5.15.1，PyTorch 2.13.0+cu130，vLLM 0.1.dev20073+g8e685d198。RedHatAI 的前处理配置采用嵌套 processor_config.json，实际离线检查已通过，不能因缺少旧式文件名误判不可用。
 
-现阶段可以进入部署验证的是五套 35B 候选；具体选择应依据后续实际资源和生成测试，不按 Fast 名称或发行方 README 的速度数字排序。各目录的确切配置哈希、元数据 revision 和检查记录见 [local_model_inventory.json](../configs/local_model_inventory.json)。
+现阶段可以进入部署验证的是五套 35B 候选；具体选择应依据后续实际资源和生成测试，不按 Fast 名称或发行方 README 的速度数字排序。各目录的确切配置哈希、元数据 revision 和检查记录见 [local_model_inventory.json](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/configs/local_model_inventory.json)。

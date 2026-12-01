@@ -1,7 +1,6 @@
 """Agno observation tool and its ROS execution entry point."""
 from __future__ import annotations
 
-import asyncio
 import base64
 import json
 import math
@@ -18,7 +17,6 @@ if __package__:
     from agno.tools.function import ToolResult
 
     from ..ros_transport import run_ros_json
-    from .publish_velocity import stop_velocity
 
 
 OBSERVATION_ANGLE_DEG = 60
@@ -27,16 +25,6 @@ DIRECTION_ANGLES = {
     'left': OBSERVATION_ANGLE_DEG,
     'right': -OBSERVATION_ANGLE_DEG,
 }
-ROS_COMMAND = """\
-source /opt/ros/humble/setup.bash
-source /project/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
-export RCUTILS_LOGGING_USE_STDOUT=0
-exec /usr/bin/python3 agent/tools/get_observation.py
-"""
-
 
 async def get_observation(direction: Literal['front', 'left', 'right', 'doorway']) -> ToolResult:
     """Observe the front/one side, or look both ways before crossing a doorway.
@@ -55,8 +43,7 @@ async def get_observation(direction: Literal['front', 'left', 'right', 'doorway'
             observation_id=...) to measure a selected object's visible surface
             using this exact frame's aligned depth. Boxes use 0..1000 coordinates.
     """
-    await stop_velocity()
-    result = await run_ros_json('agent/tools/get_observation.py', ROS_COMMAND, direction)
+    result = await run_ros_json('agent/tools/get_observation.py', direction)
     if result.get('status')=='error':return ToolResult(content=json.dumps(result))
     if direction == 'doorway':
         images = [Image(content=base64.b64decode(frame.pop('image')),mime_type='image/jpeg')
@@ -97,7 +84,7 @@ def _frame(client, direction, start, turn, status, reason):
     from room_memory.ros_client import pose_xyyaw
     obs = client.await_stationary(client.get_clock().now().nanoseconds)
     pose = pose_xyyaw(obs.pose)
-    metadata=store_observation(obs, pose, client.observation_metadata(obs))
+    metadata=store_observation(obs, client.observation_metadata(obs))
     actual_turn = math.atan2(math.sin(pose[2]-start[2]), math.cos(pose[2]-start[2]))
     jpeg = observation_image_bytes(metadata)
     return {

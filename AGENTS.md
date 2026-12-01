@@ -7,6 +7,8 @@
 3. [docs/IMPLEMENTATION_SCOPE.md](docs/IMPLEMENTATION_SCOPE.md) 和 [docs/RUNTIME_CONTRACT.md](docs/RUNTIME_CONTRACT.md)：当前实施取舍与运行契约；ENGINEERING_PLAN.md 保留送审参考版本。
 4. [structure.md](structure.md)：当前文件和计划中的模块边界。
 
+当前学生交付维护 Spark 单公寓、三策略导航、盲评与报告重算。优先采用 [README](README.md) 的课程版入口。历史实验 `8c34d1f` 与本版回归单列。下列带日期的决定及外部团队环境说明保留开发背景，已移出的原型和验收脚本可从精简前提交 `06a606a` 追溯。
+
 第一阶段协作开发另读 [共同接口契约](docs/plans/INTERFACE_CONTRACT.md)、[组员 MCP／AI 计划](docs/plans/MCP_AI_PLAN.md)、[本方 ROS／仿真计划](docs/plans/ROS2_SIM_PLAN.md)。组员负责 agent/MCP，ROS 消息与执行器由本方负责；旧 /agent/* 计划已由用户替换为压缩 topic、相对 controller 与 APF；代码和验收状态以 PROGRESS 为准。
 
 第二阶段另读 [研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)、[队友AI计划](docs/plans/PHASE2_AI_PLAN.md)、[本方数据／评估计划](docs/plans/PHASE2_DATA_EVAL_PLAN.md)。2026-11-15本方B1/B2数据与图像、B3–B5底层已在work/phase2-memory实现，详见[数据契约](docs/SPATIAL_MEMORY_V2.md)、[接口交接](docs/PHASE2_B345_HANDOFF.md)、[验证](docs/PHASE2_B345_VALIDATION.md)。实际完整位姿执行仍失败，队友研究策略尚未接入，72次研究运行仍为0；不能把计划或底层测试当正式实验。
@@ -52,7 +54,7 @@
 ## 当前 ARS 审查状态
 
 采用 `academic-paper-reviewer` 的 `full` 工作流，审查对象是工程计划，不是有实验结果的投稿论文。
-Phase 0 配置见 [审查准备](docs/reviews/2026-11-06-engineering/PHASE0_REVIEW_SETUP.md)。用户回复“可以开始审核”后，本轮五席位审查、仲裁与综合已完成，结论为 Major Revision（可修复）。[正式审查报告](docs/reviews/2026-11-06-engineering/synthesis/EDITORIAL_DECISION.md) 与机器路线图是后续修订的依据；原工程计划保持不变。Phase 0 文件保留当时的等待状态作为历史材料，当前状态以 PROGRESS 和 review_state.json 为准。
+Phase 0 配置见 [审查准备](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/docs/reviews/2026-11-06-engineering/PHASE0_REVIEW_SETUP.md)。用户回复“可以开始审核”后，本轮五席位审查、仲裁与综合已完成，结论为 Major Revision（可修复）。[正式审查报告](https://github.com/Kuko1414/CSCI5551_MemoryNavi/blob/06a606accf1ca4cb3e392e6f4bf2075276532257/docs/reviews/2026-11-06-engineering/synthesis/EDITORIAL_DECISION.md) 与机器路线图是后续修订的依据；原工程计划保持不变。Phase 0 文件保留当时的等待状态作为历史材料，当前状态以 PROGRESS 和 review_state.json 为准。
 
 不要重问已经确认的评审卡。用户已授权优先落实影响闭环与实验的修订，书目、缩略语及审查格式暂缓；不擅自改变模型白名单或研究目标。大修结论约束正式实验冻结，不要求在基础容器和 Nav2 编码之前取得实验结果。
 

@@ -59,10 +59,7 @@ def test_navigation_feedback_and_finish_repair(monkeypatch, tmp_path, policy, co
     pose = [.5, 1., 0.]
     requests = []
 
-    async def no_velocity():
-        pass
-
-    async def ros(script, command, payload):
+    async def ros(script, payload):
         nonlocal capture_count, pose
         state = CURRENT_TASK.get()
         if script.endswith('get_observation.py'):
@@ -131,9 +128,6 @@ def test_navigation_feedback_and_finish_repair(monkeypatch, tmp_path, policy, co
     monkeypatch.delenv('ROOM_MEMORY_PHASE2_PROFILE', raising=False)
     for name in ('get_observation', 'navigate_to', 'approach_target', 'stop'):
         monkeypatch.setattr(import_module(f'agent.tools.{name}'), 'run_ros_json', ros)
-    for name in ('get_observation', 'navigate_to'):
-        monkeypatch.setattr(import_module(f'agent.tools.{name}'), 'stop_velocity', no_velocity)
-    monkeypatch.setattr(import_module('agent.tools.stop'), 'pause_velocity', no_velocity)
     monkeypatch.setattr(recovery, 'check_occupation', scan)
     monkeypatch.setattr(recovery, 'select_exit', choose_exit)
 
@@ -149,6 +143,9 @@ def test_navigation_feedback_and_finish_repair(monkeypatch, tmp_path, policy, co
     assert result.model_requests == 4 and capture_count == 3
     assert sum(request['prompt_tokens'] for request in result.usage) == 400
     assert result.cleanup_stop['status'] == 'stopped'
+    for request in requests:
+        assert request['max_completion_tokens'] == 32768
+        assert request['chat_template_kwargs']['enable_thinking'] is False
     first_system = requests[0]['messages'][0]['content']
     memory = json.loads(first_system.split('<room_memory>\n')[1].split('\n</room_memory>')[0])
     if policy == 'task_only':
@@ -287,18 +284,14 @@ def test_only_previously_aborted_waypoint_is_rechecked(monkeypatch, tmp_path):
         {'status': 4, 'arrived': True},
     ])
 
-    async def ros(script, command, payload):
+    async def ros(script, payload):
         calls.append(payload)
         return next(results)
 
     async def observe(direction):
         return ToolResult(content='{}')
 
-    async def no_velocity():
-        pass
-
     monkeypatch.setattr(navigation, 'run_ros_json', ros)
-    monkeypatch.setattr(navigation, 'stop_velocity', no_velocity)
     monkeypatch.setattr(observation, 'get_observation', observe)
 
     async def exercise():
@@ -401,7 +394,7 @@ def test_range_finish_requires_current_target_evidence(monkeypatch, tmp_path, di
         def __init__(self, state):
             super().__init__(state, transport=httpx.MockTransport(respond))
 
-    async def ros(script, command, payload):
+    async def ros(script, payload):
         if script.endswith('get_observation.py'):
             return dict(frame, image=jpeg)
         if script.endswith('pose_projection.py'):
@@ -412,9 +405,6 @@ def test_range_finish_requires_current_target_evidence(monkeypatch, tmp_path, di
         return dict(status='stopped', motion_enabled=False, observation_id=43,
                     pose=pose, episode=1, capture_session_id='session')
 
-    async def no_velocity():
-        pass
-
     monkeypatch.setattr(runner, 'AuditTransport', ReplayTransport)
     monkeypatch.setenv('QWEN_MODEL', 'qwen3.6-35b-a3b')
     monkeypatch.setenv('QWEN_BASE_URL', 'http://model.invalid/v1')
@@ -422,8 +412,6 @@ def test_range_finish_requires_current_target_evidence(monkeypatch, tmp_path, di
     monkeypatch.delenv('ROOM_MEMORY_PHASE2_PROFILE', raising=False)
     for name in ('get_observation', 'pose_projection', 'stop'):
         monkeypatch.setattr(import_module(f'agent.tools.{name}'), 'run_ros_json', ros)
-    monkeypatch.setattr(import_module('agent.tools.get_observation'), 'stop_velocity', no_velocity)
-    monkeypatch.setattr(import_module('agent.tools.stop'), 'pause_velocity', no_velocity)
 
     task = 'Find the marker and stop within 75 cm of its horizontal boundary.'
     result = asyncio.run(runner.astart_task(task, policy='task_only', snapshot_path=SNAPSHOT, artifact_dir=tmp_path))

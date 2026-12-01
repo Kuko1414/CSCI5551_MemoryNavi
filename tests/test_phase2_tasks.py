@@ -20,11 +20,11 @@ def test_task_matrix_preserves_matched_starts_and_hides_answers():
             assert all(r['start']==task['start'] for r in rows)
 
 
-def test_single_model_budget_keeps_failed_samples_and_old_scope_separate():
-    rows=[dict(model='m',policy=p,task=t,online_seconds=100.,status='completed')
+def test_single_model_budget_keeps_failed_samples():
+    rows=[dict(model='m',policy=p,task=t,online_seconds=100.,status='completed',independent_success=True)
           for p in ('task_only','complete','selective') for t in range(4)]
     result=freeze_single_model_budget(rows)
     assert result['pool_size']==12 and result['budget_seconds']==150 and result['pilot_failed_count']==0
-    rows[-1].update(online_seconds=600.,status='budget_exhausted')
+    rows[-1].update(online_seconds=600.,status='budget_exhausted',independent_success=False)
     assert freeze_single_model_budget(rows)['pilot_failed_count']==1
     with pytest.raises(ValueError):freeze_single_model_budget(rows[:-1])

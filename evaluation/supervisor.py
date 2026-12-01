@@ -1,7 +1,7 @@
 """Process-level watchdog around the cooperative agent runner."""
 import importlib,importlib.util,json,os,signal,subprocess,sys,time
 from pathlib import Path
-from .contracts import RunLimits,check_backend
+from .contracts import RunLimits
 from .runner import BudgetMeter,BudgetExceeded,ContractError,union_duration,CLEANUP_GRACE_SECONDS,copy_terminal_measurements
 
 
@@ -38,19 +38,13 @@ def load_backend(name):
     return importlib.import_module(name)
 
 
-def supervise(backend,instruction,context,limits,output,stop_callback,mode='research'):
+def supervise(backend,instruction,context,limits,output,stop_callback,mode='research',*,worker_env=None):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
-    capabilities=check_backend(load_backend(backend))
-    expected='mock' if mode=='mock' else 'real'
-    if not capabilities['ready'] or capabilities['execution_kind']!=expected:
-        result={**context,'mode':mode,'status':'not_started','termination_reason':'agent_contract_not_ready',
-                'capabilities':capabilities,'execution_started':False}
-        (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');return result
     control={'backend':str(Path(backend).resolve()) if backend.endswith('.py') else backend,
              'instruction':instruction,'context':context,'limits':limits.to_dict(),'mode':mode,'output':str((output/'agent').resolve())}
     control_path=output/'control.json';control_path.write_text(json.dumps(control,ensure_ascii=False,indent=2)+'\n')
     command=[sys.executable,'-m','evaluation.run_native','worker','--control',str(control_path.resolve())]
-    log=(output/'worker.log').open('w');process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    log=(output/'worker.log').open('w');process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,env=worker_env)
     began=time.monotonic();cursor=None;meter=None;virtual_time=[began];result=None
     try:
         while result is None:

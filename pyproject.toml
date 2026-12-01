@@ -1,19 +1,16 @@
 [project]
 name = "csci5551-memorynavi"
 version = "0.1.0"
-description = "Selective room memory navigation with a single Agno agent"
+description = "Selective room memory for indoor navigation on Spark"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "agno[os,sqlite]==3.1.12",
+    "agno==3.1.12",
     "httpx==0.28.1",
     "jsonschema==4.26.0",
     "numpy==2.2.6",
     "openai==3.46.0",
     "python-dotenv==1.2.1",
-    "requests==2.32.5",
-    "sqlalchemy[asyncio]==2.0.57; python_version < '3.11'",
-    "sqlalchemy[asyncio]==2.1.8; python_version >= '3.11'",
 ]
 
 [dependency-groups]
@@ -21,10 +18,3 @@ dev = ["pytest==8.4.2"]
 
 [tool.uv]
 package = false
-
-# Use upstream's pure Python wheels on Windows with application control.
-[tool.uv.sources]
-sqlalchemy = [
-    { url = "https://files.pythonhosted.org/packages/fd/0e/ed54ed17987f65115360b124ab943d955c04906fd589411627805afe7b57/sqlalchemy-2.0.57-py3-none-any.whl", marker = "sys_platform == 'win32' and python_version < '3.11'" },
-    { url = "https://files.pythonhosted.org/packages/a3/1e/6eba6770b626a991e58de306385d414b9f3ae780ae60c61aa1d0841dcaaf/sqlalchemy-2.1.8-py3-none-any.whl", marker = "sys_platform == 'win32' and python_version >= '3.11'" },
-]

@@ -15,6 +15,7 @@ from spatial_memory.frames import atomic_json
 from .budget import freeze_single_model_budget
 from .matrix_v2 import build_matrix
 from .request_profile import derive_seed
+from .ros_io import default_container
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'evaluation/phase2'
@@ -210,7 +211,7 @@ def run_batch(args):
             atomic_json(attempt/'attempt.json',dict(row,seed=seed,cache_salt=salt,limits=limits,
                         source_commit=load(root/'protocol.json')['source_commit'],profile_id=profile['profile_id']))
             env=dict(os.environ, QWEN_MODEL=profile['served_model'],QWEN_BASE_URL=profile['endpoint'],QWEN_API_KEY='local',
-                     ROBOT_RUNTIME='docker',ROBOT_DOCKER_CONTAINER=args.container,
+                     ROBOT_DOCKER_CONTAINER=args.container,
                      ROOM_MEMORY_PHASE2_PROFILE=str(root/'profile.json'),ROOM_MEMORY_TRIAL_SEED=str(seed),ROOM_MEMORY_CACHE_SALT=salt)
             command=[sys.executable,'-m','evaluation.run_native','run','--task',row['task_id'],'--policy',row['policy'],
                      '--container',args.container,'--tasks',str(root/'tasks.json'),'--answers',str(root/'answers.private.json'),
@@ -237,7 +238,7 @@ def main():
         p.add_argument('--output',required=True,type=Path,help='Batch directory, shared by pilot and comparison')
         p.add_argument('--phase',choices=['pilot','comparison'],default='pilot')
         if name=='run':
-            p.add_argument('--container',default='csci5551-room-memory')
+            p.add_argument('--container',default=default_container())
             p.add_argument('--profile',type=Path,default=ROOT/'configs/phase2_spark_formal_v1.json')
         if name=='review':
             p.add_argument('--references',type=Path,default=DATA/'review_references/references.json')

@@ -1,66 +1,38 @@
-"""Run the ROS half of an Agent tool in the selected local runtime."""
-import os
+"""Run the ROS side of a tool inside the Spark ROS container."""
 import asyncio
 import json
-from pathlib import PurePosixPath
-import subprocess
-import sys
-
-from .config import PROJECT_DIR, WSL_DISTRO
+import os
 
 
-SUBPROCESS_OPTIONS = (
-    {'creationflags': subprocess.CREATE_NO_WINDOW} if sys.platform == 'win32' else {}
-)
-
-
-def ros_command(script, wsl_command):
-    runtime = os.getenv('ROBOT_RUNTIME', 'docker')
-    python_command = ['/usr/bin/python3', '/project/scripts/run_ros_tool.py',
-                      str(PurePosixPath('/project') / script)]
+def ros_command(script):
     from .task_state import CURRENT_TASK
+
+    command = ['docker', 'exec', '-i', '-e', 'RCUTILS_LOGGING_USE_STDOUT=0',
+               os.getenv('ROBOT_DOCKER_CONTAINER', 'csci5551-course-slim'),
+               os.getenv('ROBOT_DOCKER_ENTRYPOINT', '/usr/local/bin/room-memory-entrypoint'),
+               '/usr/bin/python3', '/project/scripts/run_ros_tool.py']
     state = CURRENT_TASK.get()
     if state is not None:
-        python_command[2:2] = ['--task-id', state.remote_token]
-    if runtime == 'local':
-        entrypoint = os.getenv('ROBOT_ROS_ENTRYPOINT', '/usr/local/bin/sim-entrypoint.sh')
-        return [entrypoint, *python_command]
-    if runtime == 'docker':
-        windows = sys.platform == 'win32'
-        container = os.getenv('ROBOT_DOCKER_CONTAINER',
-                              'csci5551-native-ros-1' if windows else 'csci5551-room-memory')
-        entrypoint = os.getenv('ROBOT_DOCKER_ENTRYPOINT',
-                               'sim-entrypoint.sh' if windows else '/usr/local/bin/room-memory-entrypoint')
-        return ['docker', 'exec', '-i', '-e', 'RCUTILS_LOGGING_USE_STDOUT=0',
-                container, entrypoint, *python_command]
-    wsl_command = wsl_command.replace(
-        'exec /usr/bin/python3 ' + script,
-        'exec /usr/bin/python3 scripts/run_ros_tool.py ' + script,
-    )
-    if state is not None:
-        wsl_command = wsl_command.replace('scripts/run_ros_tool.py ',
-            'scripts/run_ros_tool.py --task-id ' + state.remote_token + ' ')
-    return ['wsl.exe', '-d', WSL_DISTRO, '--cd', str(PROJECT_DIR),
-            '--', 'bash', '-c', wsl_command]
+        command.extend(['--task-id', state.remote_token])
+    return [*command, '/project/' + script]
 
 
-async def start_ros_process(script, command):
+async def start_ros_process(script):
     from .task_state import CURRENT_TASK
     process = await asyncio.create_subprocess_exec(
-        *ros_command(script, command), stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
-        **SUBPROCESS_OPTIONS)
+        *ros_command(script), stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
     state = CURRENT_TASK.get()
     if state is not None:
         state.processes.add(process)
     return process
 
 
-async def run_ros_json(script, command, payload=None):
+async def run_ros_json(script, payload=None):
     """One tool process, with streamed ROS execution phases and cancellation."""
     from .task_state import CURRENT_TASK
     state = CURRENT_TASK.get()
-    process = await start_ros_process(script, command)
+    process = await start_ros_process(script)
     errors = []
     async def read_errors():
         while line := await process.stderr.readline():
@@ -113,14 +85,13 @@ async def terminate_process(process):
 
 
 async def cancel_tool_processes(state):
-    """Terminate remote ROS Python processes as well as local docker/WSL clients."""
+    """Terminate remote ROS Python processes as well as local Docker clients."""
     if state.processes:
         process = None
         try:
-            command = ros_command('scripts/cancel_task_tools.py',
-                'exec /usr/bin/python3 scripts/cancel_task_tools.py')
+            command = ros_command('scripts/cancel_task_tools.py')
             process = await asyncio.create_subprocess_exec(*command, stdin=asyncio.subprocess.PIPE,
-                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, **SUBPROCESS_OPTIONS)
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
             stdout, _ = await asyncio.wait_for(process.communicate(json.dumps(state.remote_token).encode()), 5.)
             state.save('process_cleanup.json', json.loads(stdout) if process.returncode == 0 else
                        {'status': 'failed', 'returncode': process.returncode})

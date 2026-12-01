@@ -2,7 +2,7 @@
 from __future__ import annotations
 import asyncio,json,math,time
 from pathlib import Path
-from .contracts import RunLimits,check_backend,normalize_result
+from .contracts import RunLimits,normalize_result
 from spatial_memory.frames import atomic_json
 
 
@@ -61,11 +61,13 @@ class BudgetMeter:
 async def run_agent_episode(module,instruction,context,limits,output,stop_callback,mode='research'):
     """The caller handles world reset and hidden truth recording separately."""
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
-    capabilities=check_backend(module)
-    if not capabilities['ready'] or capabilities['execution_kind']!=('mock' if mode=='mock' else 'real'):
-        result={**context,'mode':mode,'status':'not_started','termination_reason':'agent_contract_not_ready',
-                'capabilities':capabilities,'execution_started':False}
-        (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');return result
+    # The public run entry checks the full contract before any robot operation.
+    # Direct workers also keep synthetic backends explicitly scoped to mock runs.
+    if getattr(module, 'EXECUTION_KIND', None) != ('mock' if mode == 'mock' else 'real'):
+        result = {**context, 'mode': mode, 'status': 'not_started', 'execution_started': False,
+                  'termination_reason': 'agent_contract_not_ready'}
+        atomic_json(output/'result.json', result)
+        return result
     meter=BudgetMeter(limits);events=(output/'events.jsonl').open('w');usage=[];task=None;raw=None
     terminal=None
     atomic_json(output/'clock.json',{'start_monotonic':meter.start})

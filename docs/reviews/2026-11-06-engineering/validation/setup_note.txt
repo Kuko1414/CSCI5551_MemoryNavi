@@ -1,1 +1,0 @@
-Before any reviewer was started, contract setup validation rejected additional_measurement_hints as a string; corrected only this runtime field to the required array. Frozen baseline fields were not changed.

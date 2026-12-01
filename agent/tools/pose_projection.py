@@ -1,7 +1,6 @@
 """Measure map-point distance or ground a selected RGB region using its depth."""
 from __future__ import annotations
 
-import asyncio
 import json
 import math
 import sys
@@ -11,17 +10,6 @@ if __name__ != '__main__':
     from agno.media import Image
     from agno.tools.function import ToolResult
     from ..ros_transport import run_ros_json
-
-
-ROS_COMMAND = """\
-source /opt/ros/humble/setup.bash
-source /project/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
-export RCUTILS_LOGGING_USE_STDOUT=0
-exec /usr/bin/python3 agent/tools/pose_projection.py
-"""
 
 
 async def pose_projection(x: float | None = None, y: float | None = None,
@@ -60,7 +48,7 @@ async def pose_projection(x: float | None = None, y: float | None = None,
     request = {'x': x, 'y': y}
     if bbox is not None:
         request = dict(observation_id=observation_id, bbox=bbox, standoff=standoff,image_id=image_id)
-    result = await run_ros_json('agent/tools/pose_projection.py', ROS_COMMAND, request)
+    result = await run_ros_json('agent/tools/pose_projection.py', request)
     if result.get('status')=='error':return result
     if bbox is not None:
         images = result.pop('images')
@@ -72,12 +60,10 @@ async def pose_projection(x: float | None = None, y: float | None = None,
 def project_ros(x=None, y=None, observation_id=None, bbox=None, standoff=.60,image_id=None):
     if bbox is not None:
         if __package__:
-            from .observation_geometry import project_observation, projection_images
+            from .observation_geometry import project_observation
         else:
-            from observation_geometry import project_observation, projection_images
-        result = project_observation(observation_id, bbox, standoff,image_id=image_id)
-        return {**result, 'images':projection_images(observation_id,bbox,image_id=result['image_id']),
-                'image_order':['bbox_on_original','selected_region']}
+            from observation_geometry import project_observation
+        return project_observation(observation_id, bbox, standoff, image_id=image_id)
     import rclpy
     from room_memory.ros_client import RosClient, pose_xyyaw
 

@@ -7,7 +7,7 @@ from spatial_memory.approach import boundary_distance
 
 from ..ros_transport import run_ros_json
 from ..task_state import CURRENT_TASK
-from .get_observation import ROS_COMMAND, get_observation
+from .get_observation import get_observation
 from .motion_geometry import MAX_STEP_M, MIN_STEP_M, XY_TOLERANCE_M, local_target
 from .navigate_to import navigate_to
 
@@ -57,14 +57,10 @@ async def approach_target(object_id: str | None = None, image_id: str | None = N
     """
     state = CURRENT_TASK.get()
     if object_id is not None and image_id is None and bbox is None:
-        if state is None or state.result.policy == 'development':
-            from .room_memory import _load_memory
-            obj = _load_memory()['objects'].get(object_id)
-        else:
-            view = state.memory_view
-            obj = view.store.objects.get(object_id) if view and view.policy != 'task_only' else None
-            if obj and obj['room_id'] not in view.selected and view.selected != set(view.store.rooms):
-                obj = None
+        view = state.memory_view if state else None
+        obj = view.store.objects.get(object_id) if view and view.policy != 'task_only' else None
+        if obj and obj['room_id'] not in view.selected and view.selected != set(view.store.rooms):
+            obj = None
         if obj is None:
             return ToolResult(content='{"status":"object_not_in_view"}')
         target = dict(aabb=obj.get('geometry', {}).get('aabb'), source_ref=object_id)
@@ -94,8 +90,7 @@ async def approach_target(object_id: str | None = None, image_id: str | None = N
         motion = dict(status='local_approach', arrived=False, start_pose=initial_pose)
     else:
         script = 'scripts/robot_geometry.py'
-        command = ROS_COMMAND.replace('agent/tools/get_observation.py', script)
-        motion = await run_ros_json(script, command, dict(operation='approach', target=target))
+        motion = await run_ros_json(script, dict(operation='approach', target=target))
         pose = motion.get('pose')
         if has_range and pose is not None:
             step = _forward_distance_to_range(pose, bounds, within_distance_m)

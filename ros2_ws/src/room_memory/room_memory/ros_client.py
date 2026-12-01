@@ -13,7 +13,7 @@ from std_srvs.srv import SetBool
 from geometry_msgs.msg import Twist
 from std_msgs.msg import String
 from rclpy.qos import QoSProfile,DurabilityPolicy
-from room_memory_interfaces.srv import Observation,ResetEpisode,QueryMemory
+from room_memory_interfaces.srv import Observation,ResetEpisode
 
 
 class OperationCancelled(RuntimeError):pass
@@ -28,7 +28,7 @@ class RosClient(Node):
     def __init__(self,name='navigation_client'):
         super().__init__(name,parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.obs=self.create_client(Observation,'/observe');self.reset_srv=self.create_client(ResetEpisode,'/reset_episode')
-        self.memory=self.create_client(QueryMemory,'/query_memory');self.motion=self.create_client(SetBool,'/set_motion_enabled')
+        self.motion=self.create_client(SetBool,'/set_motion_enabled')
         self.nav=ActionClient(self,NavigateToPose,'/navigate_to_pose');self.active_nav=None
         self.nav_state=self.create_client(GetState,'/bt_navigator/get_state')
         self.zero=self.create_publisher(Twist,'/cmd_vel',10)
