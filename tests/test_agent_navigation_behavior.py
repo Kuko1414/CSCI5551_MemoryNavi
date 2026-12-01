@@ -149,6 +149,9 @@ def test_navigation_feedback_and_finish_repair(monkeypatch, tmp_path, policy, co
     assert result.model_requests == 4 and capture_count == 3
     assert sum(request['prompt_tokens'] for request in result.usage) == 400
     assert result.cleanup_stop['status'] == 'stopped'
+    for request in requests:
+        assert request['max_completion_tokens'] == 32768
+        assert request['chat_template_kwargs']['enable_thinking'] is False
     first_system = requests[0]['messages'][0]['content']
     memory = json.loads(first_system.split('<room_memory>\n')[1].split('\n</room_memory>')[0])
     if policy == 'task_only':

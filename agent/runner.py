@@ -196,6 +196,7 @@ async def astart_task(
                     agent.model.temperature = profile['temperature']
                     agent.model.top_p = profile['top_p']
                     agent.model.seed = profile['seed']
+                    agent.model.max_completion_tokens = None
                     agent.model.extra_body = profile['extra_body']
                 agent.instructions.append('End the task by calling stop(enabled=false, finish=true, '
                     'outcome="completed" or "incomplete", report=...). For completed, cite the '

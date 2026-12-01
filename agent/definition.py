@@ -55,6 +55,8 @@ def create_agent(
             base_url=os.environ["QWEN_BASE_URL"],
             api_key=os.environ["QWEN_API_KEY"],
             request_params={"parallel_tool_calls": False},
+            max_completion_tokens=32768,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
             stop=["</tool_call>"],
         ),
         instructions=prompts,

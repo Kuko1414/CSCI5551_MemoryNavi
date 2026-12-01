@@ -87,7 +87,8 @@ def test_text_arrives_during_request_and_streamed_tools_finish(monkeypatch, tmp_
         def respond(request):
             body = json.loads(request.content)
             assert body['stream'] is True and body['stream_options']['include_usage'] is True
-            assert not body.keys() & {'max_tokens', 'max_completion_tokens', 'max_output_tokens'}
+            assert body['max_completion_tokens'] == 32768
+            assert body['chat_template_kwargs']['enable_thinking'] is False
             requests.append(body)
             index = len(requests) - 1
             if invalid_content is not None and index == 0:

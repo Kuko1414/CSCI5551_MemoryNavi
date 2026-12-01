@@ -1,6 +1,28 @@
 # 项目进度
 
-更新：2026-11-27（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+更新：2026-12-01（America/Chicago）。本表区分可运行原型、开发验证和正式研究结果。
+
+## 2026-12-01 Agent 默认关闭 thinking，输出上限 32,768 tokens
+
+按用户指示更新 Agent 的默认请求，移除尚未提交的 512-token 开发开关。冻结 Phase D v1 运行仍按其 profile 构造请求。通过 Spark 网关重放近目标和受阻输入，服务计量均为 0 个推理 tokens，分别在 3.28 秒收到 `approach_target`、3.88 秒收到 `stop`。本次重放验证请求和工具输出，未执行导航。回归测试 91 项通过、7 项跳过。
+
+## 2026-12-01 Phase D 队友核查
+
+已核对 T01 开发摘录的首轮授权记忆和原生调用、RGB 文件哈希、配对 seed 及全量组的终态身份复核计量，提交 `c0ca16e`。评审回复四项均通过，以 Git 用户名 `aliyun3778159844` 记录，提交 `bb7eef0`。两个提交已推到 `work/phase-d-teammate`。最新归档的正式对照仍为 0/60，待 Spark 导入标签后核实 `comparison_ready`。 [队友任务单](docs/plans/PHASE_D_TEAMMATE_PLAN.md#2026-12-01-核查结果) · [标签表](evaluation/phase_d/review-pilot/labels.csv)
+
+## 2026-12-01 Agent 长推理诊断
+
+检查 11 月 26 日流式开发归档 `results/c01-c03-rerun.gqVJ7Q/`。`near-target-retry` 的 `request0023` 在 324.27 秒内收到 10,613 条含 `reasoning` 的 SSE 片段，`simulation` 受阻场景的 `request0022` 在 328.12 秒内收到 10,647 条。两条请求均因在线预算耗尽而取消，取消前均未收到正文或原生工具调用。另两条非流式超时缺少部分响应，原因仍待确认。
+
+经 Spark 团队网关各重放一次，保留原请求消息、图像和工具，设置 `chat_template_kwargs.enable_thinking=false` 并使用新的缓存盐。近目标请求在 3.83 秒收到 `pose_projection`，受阻请求在 6.98 秒收到 `stop`，两条均以 `tool_calls` 结束。重放只验证模型能返回动作，未执行工具或测量导航成功率。正式对照仍使用登记的 thinking 配置。后续可用独立开发配置测试关闭 thinking，比较首个有效工具调用延迟、提前结束比例及实际导航结果，再决定是否冻结新版实验配置。 [正式配置](configs/phase2_spark_formal_v1.json)
+
+同两条归档请求另以 `chat_template_kwargs.enable_thinking=true`、顶层 `thinking_token_budget=512` 和独立缓存盐各重放一次。近目标请求在 8.77 秒发出 `get_observation`，服务报告 511 个 reasoning tokens。受阻请求在 8.48 秒发出 `stop`，报告 370 个 reasoning tokens。两条均正常以 `tool_calls` 结束。这是未执行工具的开发重放，仍需实走验证任务表现。 [vLLM 0.28.0 请求字段](https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/entrypoints/openai/chat_completion/protocol.py)
+
+开发运行通过 `ROOM_MEMORY_DEV_THINKING_TOKEN_BUDGET=512` 启用单请求推理预算，正式 worker 使用冻结 profile。使用本机 Webots／Nav2 与 Spark 团队网关串行实跑三项，均独立停车且零接触。第一次跨房间启动遇到 ROS 服务发现超时，复位重试后完成实际运行。宿主回归 91 项通过、7 项跳过。
+
+- 跨房间 T01（选择性）首个模型请求 5.84 秒返回 `approach_target`，6 次请求均有响应。实际行驶约 13.59 m，末段视图身份复核未通过，随后继续接近并耗尽本次 220 秒总时限。 [运行报告](results/phase_d_thinking_512_20261201/cross-room-retry/report.json)
+- 近目标（选择性）首个模型请求 4.80 秒返回 `approach_target`，三次请求后主动完成，确认帧测得目标边界距离 0.595 m，自动条件通过，独立可见性待评。 [运行报告](results/phase_d_thinking_512_20261201/near-target/report.json)
+- 受阻航点（无记忆）首个模型请求 5.44 秒返回 `check_occupation`，停止时距原坐标约 0.052 m，恢复工具返回错误，最终耗尽 75 秒在线预算。第 6 次模型请求在预算截止时取消，前 5 次均有响应。该坐标任务用运动遥测描述结果。 [运行报告](results/phase_d_thinking_512_20261201/blocked/report.json)
 
 ## 2026-11-27 Phase D pilot 完成运行，队友盲评待回传
 
