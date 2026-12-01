@@ -1,25 +1,12 @@
 """Stop through the simulator's motor-enable service and report its state."""
 from __future__ import annotations
 
-import asyncio
 import json
 import sys
 from typing import Literal
 
 if __name__ != '__main__':
     from ..ros_transport import run_ros_json
-    from .publish_velocity import pause_velocity
-
-
-ROS_COMMAND = """\
-source /opt/ros/humble/setup.bash
-source /project/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
-export RCUTILS_LOGGING_USE_STDOUT=0
-exec /usr/bin/python3 agent/tools/stop.py
-"""
 
 
 async def stop(enabled: bool = False, finish: bool = False, report: str = '',
@@ -42,8 +29,7 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '',
 
     Returns:
         Motion-enable state, stationary pose, measured velocity and observation
-        ID. Continuous velocity publication is paused without publishing a new
-        velocity command. Stopping also cancels active Nav2 navigation and backup.
+        ID. Stopping also cancels active Nav2 navigation and backup.
         An accepted finish ends the Agno run after the actual stop. A rejected
         confirmation leaves the task open with the robot stopped.
     """
@@ -51,8 +37,7 @@ async def stop(enabled: bool = False, finish: bool = False, report: str = '',
         raise ValueError('finish_requires_disabled_motion')
     if outcome not in ('completed', 'incomplete'):
         raise ValueError('invalid_finish_outcome')
-    await pause_velocity()
-    result = await run_ros_json('agent/tools/stop.py', ROS_COMMAND, enabled)
+    result = await run_ros_json('agent/tools/stop.py', enabled)
     if finish and result.get('status') == 'stopped' and result.get('motion_enabled') is False:
         from ..task_state import CURRENT_TASK
         state = CURRENT_TASK.get()

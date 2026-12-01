@@ -13,7 +13,7 @@ import time
 import httpx
 
 from evaluation.contracts import RunLimits
-from evaluation.runner import BudgetExceeded, BudgetMeter
+from evaluation.runner import BudgetMeter
 from .context_window import ContextWindow
 from .tools.motion_geometry import XY_TOLERANCE_M
 

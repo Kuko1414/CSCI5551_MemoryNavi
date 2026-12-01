@@ -1,30 +1,48 @@
-# Formal Spark batch
+# Matched navigation experiment on Spark
 
-The batch reads the checked-in 72-slot schedule and uses the same native runner as the development trials. Run it on the Spark from the repository root after the evaluation bridge and Nav2 are ready. Use a dedicated container that mounts this checkout at `/project` and reserve the local Qwen service for this batch. Set the two shell variables below to the batch directory and the prepared container name.
+The experiment uses one apartment snapshot, one Qwen model and three memory policies. Four pilot tasks calibrate a common online budget. Ten comparison tasks with two repeats per policy produce 60 scored slots. The batch records the code commit, snapshot, world, task matrix and model profile so another run can use the same inputs.
+
+## Run a fresh batch
+
+Install the RGB-D release and complete bootstrap in the same checkout. Stop any running demo from that checkout with `make stop`, then use the evaluation bridge to restore episodes and record hidden truth. Use a clean, committed runtime tree and a fresh batch directory under `results/`. A persistent terminal such as tmux is convenient for the serial run. [Spark setup](../README.md)
 
 ```bash
-BATCH=results/phase2_pilot_20261121/formal_v1
-ROBOT=csci5551-phase2-pilot
-.venv/bin/python -m evaluation.phase2_batch run --phase pilot --output "$BATCH" --container "$ROBOT"
-.venv/bin/python -m evaluation.phase2_batch summarize --phase pilot --output "$BATCH"
+make evaluation
+make status
+BATCH=results/course-batch/v1
+.venv/bin/python -m evaluation.phase2_batch run --phase pilot --output "$BATCH"
 .venv/bin/python -m evaluation.phase2_batch review --phase pilot --output "$BATCH"
 ```
 
-The first run freezes the source commit, snapshot, world, profile, tasks, answers and schedule. Each attempt records its seed, unique cache salt and limits. Run the batch under a persistent operator shell such as tmux. Re-entering the same command skips finished attempts, including navigation, budget and API failures. A failed preflight can be attempted again in a fresh attempt directory. A missing terminal report or an unconfirmed independent stop requires checking the worker and robot before another episode. Keep the original artifacts whenever an infrastructure interruption requires a revised batch.
-
-Give the human reviewer **only the `review-pilot/` directory**. It contains task instructions, references and anonymized confirmation frames for eligible runs. Keep the mapping, telemetry and costs with the independent evaluator. The first reviewer fills in `labels.csv`; a different second reviewer resolves uncertain items. Blank rows remain pending. Apply the returned form and read the resulting budget and scores:
+The operator gives the reviewer `review-pilot/`, which contains anonymous IDs, the public instructions, target references, confirmation images and a blank CSV. The operator keeps the key, raw requests and telemetry. One reviewer records each verdict and a reference for `visible_correct`. A different reviewer resolves uncertain cases. Enter the completed form at the path passed to `--labels` before grading.
 
 ```bash
-.venv/bin/python -m evaluation.phase2_batch grade --phase pilot --output "$BATCH" --labels "$BATCH/review-pilot/labels.csv"
-```
-
-`pilot.csv` distinguishes agent completion from independent success and records requests, returned usage, wall/online time, navigation/recovery attempts, path, contacts and peak sampled whole-host memory. All twelve measured online times enter `budget.json`, including failed runs. Comparison becomes available once the pilot has twelve terminal records, confirmed cleanup stops and resolved independent grades. The primary verdict remains pending while a candidate is awaiting a human label.
-
-```bash
-.venv/bin/python -m evaluation.phase2_batch run --phase comparison --output "$BATCH" --container "$ROBOT"
+.venv/bin/python -m evaluation.phase2_batch grade --phase pilot \
+  --output "$BATCH" --labels "$BATCH/review-pilot/labels.csv"
+.venv/bin/python -m evaluation.phase2_batch run --phase comparison --output "$BATCH"
 .venv/bin/python -m evaluation.phase2_batch review --phase comparison --output "$BATCH"
-.venv/bin/python -m evaluation.phase2_batch grade --phase comparison --output "$BATCH" --labels "$BATCH/review-comparison/labels.csv"
-.venv/bin/python -m evaluation.phase2_analysis "$BATCH/comparison.csv"
 ```
 
-The final table contains 60 matched slots. `comparison_analysis/` contains the per-policy summaries and common-success pairs. The experiment uses one Qwen base model, three memory policies, and identical start conditions within each task/repeat block.
+Comparison requires 12 measured pilot terminals, independent stops and resolved grades. The online cap uses all 12 measurements, including failures. Multiply the linear 90th percentile by 1.25, round up to a multiple of 30 seconds and bound the result to 120–360 seconds. The three policies use the same seed within each task and repeat, with a separate cache salt per run. The formal configuration controls thinking and decoding for these calls. [Model profile](../configs/phase2_spark_formal_v1.json)
+
+After the comparison review, import the returned labels and generate the analysis:
+
+```bash
+.venv/bin/python -m evaluation.phase2_batch grade --phase comparison \
+  --output "$BATCH" --labels "$BATCH/review-comparison/labels.csv"
+.venv/bin/python -m evaluation.phase2_analysis "$BATCH/comparison.csv"
+make stop
+```
+
+Re-enter the same run command on the original commit and batch directory to resume. Finished failures remain in their slots. For a missing terminal after interruption, reconcile the original episode, recorder and stop before continuing.
+
+## Recompute archived results
+
+Phase D v1 ran on `8c34d1f` in `results/phase_d_8c34d1f/v1/` of its separate worktree. Keep the archive as collected. To regenerate CSVs or apply returned labels, make a working copy of the complete batch, preserving its relative directories, protocol, trial reports, telemetry and private review keys. Set `BATCH` to the copy. Summarizing, grading and analysis run on the host and can be done with the robot and model offline.
+
+```bash
+.venv/bin/python -m evaluation.phase2_batch summarize --phase pilot --output "$BATCH"
+.venv/bin/python -m evaluation.phase2_batch summarize --phase comparison --output "$BATCH"
+```
+
+Use the matching original reviewer form for the `grade` command above. Blank items remain pending. For 60 independently scored slots, `phase2_analysis` writes `comparison_analysis/summary.md`, `paired.csv` and `analysis.json`. It reports all outcomes and separately measures cost differences on jointly successful pairs. Token means use runs with complete usage.

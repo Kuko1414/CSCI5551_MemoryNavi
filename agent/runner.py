@@ -17,10 +17,8 @@ from agno.run.agent import RunEvent, RunOutput
 
 from .definition import create_agent
 from .finish_confirmation import requested_distance, requested_waypoint, verify_target
-from .tools.publish_velocity import velocity_lifespan
-from .tools.publish_velocity import close_velocity
 from .tools.stop import stop
-from .config import PROJECT_DIR, ROOM_MEMORY_LAYOUT
+from .config import PROJECT_DIR
 from .ros_transport import cancel_tool_processes
 from .task_state import AuditTransport, CURRENT_TASK, TaskAbort, TaskResult, TaskState
 from evaluation.contracts import RunLimits
@@ -97,7 +95,7 @@ async def astart_task(
     skill_paths: Sequence[str | Path] | None = None,
     skill_names: Sequence[str] = ('indoor-exploration',),
     tools: list | None = None,
-    policy: str = 'development',
+    policy: str = 'selective',
     snapshot_path: str | Path | None = None,
     snapshot_id: str | None = None,
     run_id: str | None = None,
@@ -110,7 +108,6 @@ async def astart_task(
     """Run one native Agno task, audit it, and always attempt bounded cleanup.
 
     Research policies share a pinned snapshot and a task-local authorized view.
-    Development mode retains the existing full memory query.
     Cancellation returns a persisted cancelled TaskResult after cleanup.
     """
     limits = limits if isinstance(limits, RunLimits) else RunLimits(**(limits or {}))
@@ -125,7 +122,6 @@ async def astart_task(
     state.completion_distance_m = requested_distance(task)
     state.completion_waypoint = requested_waypoint(task)
     token = CURRENT_TASK.set(state)
-    output = None
     try:
         profile = formal_request_profile(policy, snapshot_id, os.getenv('QWEN_MODEL', ''),
                                          os.getenv('QWEN_BASE_URL', ''))
@@ -136,7 +132,7 @@ async def astart_task(
             run_id=run_id, session_id=session_id, policy=policy, snapshot_path=snapshot_path,
             snapshot_id=snapshot_id, limits=limits.to_dict(), model=os.getenv('QWEN_MODEL'),
             endpoint=os.getenv('QWEN_BASE_URL', '').split('?')[0].split('@')[-1]))
-        if policy not in ('development', *POLICIES):
+        if policy not in POLICIES:
             result.termination_reason = 'invalid_policy'
         elif _configured_base_model() is None:
             result.termination_reason = 'model_not_allowed'
@@ -146,53 +142,41 @@ async def astart_task(
                 state.event(dict(event='phase_start', phase='input_loading', operation_id=operation))
                 try:
                     path = snapshot_path or os.getenv('ROOM_MEMORY_SNAPSHOT') or (
-                        PROJECT_DIR / 'memory' / ROOM_MEMORY_LAYOUT / 'snapshot_v1')
+                        PROJECT_DIR / 'memory' / 'complete_apartment' / 'snapshot_v1')
                     state.snapshot = Snapshot(path, snapshot_id=snapshot_id, verify=False)
                     result.snapshot_path = str(state.snapshot.root)
                     result.snapshot_id = state.snapshot.manifest['snapshot_id']
-                    state.save('snapshot.json', state.snapshot.manifest)
                 finally:
                     state.event(dict(event='phase_end', operation_id=operation))
-                task_input, images = task, None
-                if policy in POLICIES:
-                    if state.snapshot.manifest['schema_version'] != 2:
-                        raise ValueError('research_requires_v2_snapshot')
-                    observation = await state.tool_hook('get_observation', get_observation, {'direction':'front'})
-                    metadata = json.loads(observation.content)
-                    if not observation.images or metadata.get('pose') is None:
-                        raise ValueError('initial_observation_unavailable')
-                    operation = state.next_id('retrieve')
-                    state.event(dict(event='phase_start', phase='retrieval', operation_id=operation))
-                    try:
-                        state.memory_view = MemoryView(state.snapshot, policy, task, metadata['pose'])
-                        state.audit_memory('initial', details={'ranking':state.memory_view.ranking, 'pose':metadata['pose']})
-                    finally:
-                        state.event(dict(event='phase_end', operation_id=operation))
-                    images = observation.images
-                    task_input = task + '\n<initial_observation>\n' + observation.content + '\n</initial_observation>'
+                if state.snapshot.manifest['schema_version'] != 2:
+                    raise ValueError('research_requires_v2_snapshot')
+                observation = await state.tool_hook('get_observation', get_observation, {'direction':'front'})
+                metadata = json.loads(observation.content)
+                if not observation.images or metadata.get('pose') is None:
+                    raise ValueError('initial_observation_unavailable')
+                operation = state.next_id('retrieve')
+                state.event(dict(event='phase_start', phase='retrieval', operation_id=operation))
+                try:
+                    state.memory_view = MemoryView(state.snapshot, policy, task, metadata['pose'])
+                    state.audit_memory('initial', details={'ranking':state.memory_view.ranking, 'pose':metadata['pose']})
+                finally:
+                    state.event(dict(event='phase_end', operation_id=operation))
+                images = observation.images
+                task_input = task + '\n<initial_observation>\n' + observation.content + '\n</initial_observation>'
                 state.context.task_input = task_input
                 agent = create_agent(instructions=instructions, skill_paths=skill_paths,
                                      skill_names=skill_names, tools=tools)
                 agent.tool_hooks = [state.tool_hook]
-                if state.memory_view is not None:
-                    # Even an explicitly reused ID cannot import a prior
-                    # policy's semantic text or media from sessions.db.
-                    agent.add_history_to_context = False
-                    agent.db = None
-                    agent.instructions.append('The room_memory JSON is the authorized prior for this task. '
-                        'Query only returns this view plus public geometry; expand=true requests one additional '
-                        'room only when allowed. Public region IDs do not imply room use. Objects are not robot '
-                        'standpoints. Connection records do not prove live traversability. If no semantic match '
-                        'exists, explore public geometric points and use current RGB.')
-                    agent.instructions.append('When the target object matches an authorized ID, call '
-                        'approach_target(object_id=...) directly. It plans a cross-room route to a free '
-                        'viewpoint and returns a fresh front image. navigate_to(x,y) is for waypoints.')
-                # Native tool_calls need the complete JSON envelope. A token
-                # stop on </tool_call> can truncate the provider's tool message.
-                agent.model.stop = None
-                agent.model.retries = 0
-                agent.retries = 0
+                agent.instructions.append('The room_memory JSON is the authorized prior for this task. '
+                    'Query only returns this view plus public geometry; expand=true requests one additional '
+                    'room only when allowed. Public region IDs do not imply room use. Objects are not robot '
+                    'standpoints. Connection records do not prove live traversability. If no semantic match '
+                    'exists, explore public geometric points and use current RGB.')
+                agent.instructions.append('When the target object matches an authorized ID, call '
+                    'approach_target(object_id=...) directly. It plans a cross-room route to a free '
+                    'viewpoint and returns a fresh front image. navigate_to(x,y) is for waypoints.')
                 if profile:
+                    agent.model.max_completion_tokens = None
                     agent.model.temperature = profile['temperature']
                     agent.model.top_p = profile['top_p']
                     agent.model.seed = profile['seed']
@@ -223,7 +207,6 @@ async def astart_task(
                 async with client:
                     return await _invoke(agent, task_input, session_id, images=images, stream_event_sink=stream_event_sink)
             output = await _within_budget(execute(), state)
-            state.save('agent_output.json', output.to_dict())
             result.report = str(output.content or '')
             status = str(getattr(output.status, 'value', output.status)).lower()
             if status == 'cancelled':
@@ -278,7 +261,6 @@ async def astart_task(
                 result.status, result.termination_reason = 'failed', 'event_sink_error'
         try:
             await cancel_tool_processes(state)
-            await close_velocity()
         except Exception as exc:
             state.save('process_cleanup_error.json', {'type': type(exc).__name__})
         try:
@@ -302,79 +284,15 @@ async def astart_task(
     return result
 
 
-def start_task(
-    task: str, *,
-    instructions: str | Sequence[str] | None = None,
-    skill_paths: Sequence[str | Path] | None = None,
-    skill_names: Sequence[str] = ('indoor-exploration',),
-    tools: list | None = None,
-    policy: str = 'development',
-    snapshot_path: str | Path | None = None,
-    snapshot_id: str | None = None,
-    run_id: str | None = None,
-    session_id: str | None = None,
-    limits: RunLimits | dict | None = None,
-    event_sink=None,
-    stream_event_sink=None,
-    artifact_dir: str | Path | None = None,
-) -> TaskResult:
-    """Synchronous counterpart; use astart_task from an existing event loop."""
-    return asyncio.run(astart_task(task, instructions=instructions, skill_paths=skill_paths,
-        skill_names=skill_names, tools=tools, policy=policy, snapshot_path=snapshot_path,
-        snapshot_id=snapshot_id, run_id=run_id, session_id=session_id, limits=limits,
-        event_sink=event_sink, stream_event_sink=stream_event_sink, artifact_dir=artifact_dir))
+def start_task(task: str, **options) -> TaskResult:
+    """Run one task synchronously using the options of astart_task."""
+    return asyncio.run(astart_task(task, **options))
 
 
-async def arun_task(
-    task: str,
-    *,
-    instructions: str | Sequence[str] | None = None,
-    skill_paths: Sequence[str | Path] | None = None,
-    skill_names: Sequence[str] = ('indoor-exploration',),
-    tools: list | None = None,
-    session_id: str | None = None,
-    policy: str | None = None,
-    snapshot_id: str | None = None,
-    run_id: str | None = None,
-    limits: dict | None = None,
-    event_sink=None,
-    stream_event_sink=None,
-    artifact_dir: str | Path | None = None,
-    snapshot_path: str | Path | None = None,
-) -> RunOutput | dict:
-    if any(value is not None for value in (policy, snapshot_id, run_id, limits, event_sink, artifact_dir, snapshot_path)):
-        return (await astart_task(task, instructions=instructions, skill_paths=skill_paths,
-            skill_names=skill_names, tools=tools, session_id=session_id,
-            policy=policy or 'development', snapshot_id=snapshot_id, snapshot_path=snapshot_path,
-            run_id=run_id, limits=limits, event_sink=event_sink, stream_event_sink=stream_event_sink, artifact_dir=artifact_dir)).to_dict()
-    agent = create_agent(
-        instructions=instructions, skill_paths=skill_paths,
-        skill_names=skill_names, tools=tools,
+async def arun_task(task: str, *, policy, snapshot_id, run_id, session_id, limits, event_sink, artifact_dir) -> dict:
+    """Pass the native task result to the experiment supervisor."""
+    result = await astart_task(
+        task, policy=policy, snapshot_id=snapshot_id, run_id=run_id, session_id=session_id,
+        limits=limits, event_sink=event_sink, artifact_dir=artifact_dir,
     )
-    async with agent.model.get_async_client(), velocity_lifespan():
-        return await _invoke(agent, task, session_id, stream_event_sink=stream_event_sink)
-
-
-def run_task(
-    task: str,
-    *,
-    instructions: str | Sequence[str] | None = None,
-    skill_paths: Sequence[str | Path] | None = None,
-    skill_names: Sequence[str] = ('indoor-exploration',),
-    tools: list | None = None,
-    session_id: str | None = None,
-    policy: str | None = None,
-    snapshot_id: str | None = None,
-    run_id: str | None = None,
-    limits: dict | None = None,
-    event_sink=None,
-    stream_event_sink=None,
-    artifact_dir: str | Path | None = None,
-    snapshot_path: str | Path | None = None,
-) -> RunOutput | dict:
-    return asyncio.run(arun_task(
-        task, instructions=instructions, skill_paths=skill_paths,
-        skill_names=skill_names, tools=tools, session_id=session_id,
-        policy=policy, snapshot_id=snapshot_id, run_id=run_id, limits=limits,
-        event_sink=event_sink, stream_event_sink=stream_event_sink, artifact_dir=artifact_dir, snapshot_path=snapshot_path,
-    ))
+    return result.to_dict()

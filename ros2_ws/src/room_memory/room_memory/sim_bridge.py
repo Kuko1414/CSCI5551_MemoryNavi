@@ -1,9 +1,4 @@
-"""Single Webots controller publishing synchronized ROS sensors and truth pose.
-
-The observation service exposes RGB/depth/robot pose only. Instance masks and
-contact truth are published exclusively on the evaluator topic; agent code must
-never subscribe to that topic. Motion watchdog uses monotonic wall time.
-"""
+"""Publish synchronized Webots sensors, robot state and independent telemetry."""
 from __future__ import annotations
 
 import json
@@ -25,7 +20,7 @@ from sensor_msgs.msg import CameraInfo, Image, LaserScan
 from std_msgs.msg import String
 from std_srvs.srv import SetBool
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
-from room_memory_interfaces.srv import Observation, ResetEpisode, LoadWorld
+from room_memory_interfaces.srv import Observation, ResetEpisode
 from .geometry import filter_scan
 from spatial_memory.frames import frame_metadata, default_store
 
@@ -42,16 +37,11 @@ class SimBridge(Node):
         super().__init__('sim_bridge')
         self.robot=robot; self.body=robot.getSelf()
         self.root=Path(self.declare_parameter('project_root','/project').value)
-        self.layout=self.declare_parameter('layout','layout_a').value
+        self.layout='complete_apartment'
         self.scene=json.loads((self.root/'assets/scenes'/f'{self.layout}.json').read_text())
         self.capture_session_id=uuid.uuid4().hex
         self.frame_store=default_store()
         self.latest_frame_metadata=None
-        for obj in self.scene['objects']:
-            node=robot.getFromDef(obj['id'])
-            if node is None or math.dist(node.getPosition(),obj['position'])>1e-5:
-                raise RuntimeError('world_scene_mismatch:'+obj['id'])
-        self.next_world=None
         self.timestep=int(robot.getBasicTimeStep()); self.tick=0
         self.body.enablePoseTracking(self.timestep)
         self.body.enableContactPointsTracking(self.timestep, True)
@@ -66,8 +56,6 @@ class SimBridge(Node):
         self.lidar=robot.getDevice('lidar');self.camera=robot.getDevice('rgb');self.depth=robot.getDevice('depth')
         self.lidar.enable(self.timestep*3)
         self.camera.enable(self.timestep*5);self.depth.enable(self.timestep*5)
-        self.camera.recognitionEnable(self.timestep*5)
-        self.camera.enableRecognitionSegmentation()
         sensor_qos=QoSProfile(depth=5,reliability=ReliabilityPolicy.BEST_EFFORT)
         self.pub_clock=self.create_publisher(Clock,'/clock',10)
         self.pub_odom=self.create_publisher(Odometry,'/odom',10)
@@ -84,7 +72,6 @@ class SimBridge(Node):
         self.create_service(Observation,'/observe',self.observe)
         self.create_service(ResetEpisode,'/reset_episode',self.reset)
         self.create_service(SetBool,'/set_motion_enabled',self.set_motion)
-        self.create_service(LoadWorld,'/load_world',self.load_world)
         self.static.sendTransform([self.transform('map','odom',[0,0,0],[0,0,0,1]),
                                   self.transform('base_link','lidar_link',[0,0,.15],[0,0,0,1]),
                                   self.transform('base_link','camera_optical_frame',[.12,0,.5],[-.5,.5,-.5,.5])])
@@ -113,15 +100,6 @@ class SimBridge(Node):
         if not req.data:
             for motor in self.motors:motor.setVelocity(0.)
         res.success=True;res.message='enabled' if req.data else 'stopped';return res
-
-    def load_world(self,req,res):
-        host_root=os.getenv('ROOM_MEMORY_HOST_ROOT')
-        if req.layout not in ('layout_a','layout_b','complete_apartment') or not host_root:
-            res.message='unknown_layout_or_host_root';return res
-        self.motion_enabled=False;self.target=Twist()
-        for motor in self.motors:motor.setVelocity(0.)
-        self.next_world=str(Path(host_root)/'assets/worlds'/f'{req.layout}.wbt')
-        res.accepted=True;res.message='loading';return res
 
     def reset(self,request,response):
         if not all(math.isfinite(v) for v in [request.x,request.y,request.yaw]):
@@ -203,16 +181,10 @@ class SimBridge(Node):
                                                  self.episode,self.observation_id,pose,info)
         self.pub_frame_info.publish(String(data=json.dumps(self.latest_frame_metadata,allow_nan=False)))
         self.pub_rgb.publish(rgbmsg);self.pub_depth.publish(depmsg);self.pub_info.publish(info)
-        visible={}
-        segbuf=self.camera.getRecognitionSegmentationImage()
-        if segbuf:
-            seg=np.frombuffer(segbuf,dtype=np.uint8).reshape(height,width,4)[:,:,:3]
-            for o in self.scene['objects']:
-                visible[o['id']]=int(np.count_nonzero(np.all(seg==o['recognition_rgb'][::-1],axis=2)))
         telemetry=dict(episode=self.episode,observation_id=self.observation_id,sim_time=now,
                        pose=[xyz[0],xyz[1],yaw],speed=math.hypot(vel[0],vel[1]),
                        angular_speed=vel[5],path_length_m=self.path_length,contact_count=self.contact_count,
-                       contact=contact,visible_pixels=visible,scan_min=closest,
+                       contact=contact,scan_min=closest,
                        scan_min_raw=min((r for r in self.raw_ranges if math.isfinite(r) and r>.05),default=12.),
                        scan_filter='circular_median_3')
         self.pub_eval.publish(String(data=json.dumps(telemetry)))
@@ -225,14 +197,8 @@ def main(args=None):
     try:
         while rclpy.ok() and robot.step(node.timestep)!=-1:
             rclpy.spin_once(node,timeout_sec=0.)
-            if node.next_world:
-                time.sleep(.1)
-                robot.worldLoad(node.next_world)
-                robot.step(node.timestep)  # Flush the queued Supervisor command before cleanup.
-                break
             node.step()
     finally:
-        if not node.next_world:
-            for motor in node.motors:motor.setVelocity(0.)
+        for motor in node.motors:motor.setVelocity(0.)
         node.destroy_node()
         if rclpy.ok():rclpy.shutdown()

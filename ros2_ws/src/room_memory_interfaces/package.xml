@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>room_memory_interfaces</name><version>0.1.0</version>
-  <description>Course navigation action and observation contracts.</description>
+  <description>Synchronized observation and simulator reset services.</description>
   <maintainer email="wan04036@umn.edu">MemoryNavi course team</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

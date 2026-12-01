@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Inspect or install a checksum-verified snapshot artifact."""
-import argparse,json,os,shutil,sys,tarfile,tempfile
+import argparse,json,os,sys,tarfile,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from spatial_memory.snapshot import Snapshot,safe_path
@@ -22,12 +22,21 @@ def install(archive,checksum,root):
         if version!=versions[0].name:raise ValueError('archive_identity_mismatch')
         dest=root/'versions'/version;dest.parent.mkdir(exist_ok=True)
         # A Git checkout already contains this version's JSON, but not its images.
-        if dest.exists():shutil.copytree(versions[0],dest,dirs_exist_ok=True)
-        else:os.replace(versions[0],dest)
+        if dest.exists():
+            files = [Path(name) for name in loaded.manifest['files']] + [Path('manifest.json')]
+            existing = {p.relative_to(dest) for p in dest.rglob('*') if p.is_file()}
+            if existing.difference(files):
+                raise ValueError('snapshot_file_inventory_mismatch')
+            for name in files:
+                target = safe_path(dest, name)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(versions[0] / name, target)
+        else:
+            os.replace(versions[0], dest)
         fd,pointer=tempfile.mkstemp(prefix='.CURRENT-',dir=root)
         with os.fdopen(fd,'w') as f:f.write('versions/'+version+'\n');f.flush();os.fsync(f.fileno())
         os.replace(pointer,root/'CURRENT')
-    return Snapshot(root)
+    return Snapshot(root, snapshot_id=version, verify=False)
 
 
 def main():

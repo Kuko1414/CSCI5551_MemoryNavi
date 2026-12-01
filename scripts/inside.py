@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Run an argv command with the project container's ROS environment."""
-import os,sys
+"""Run a command in this checkout's course ROS container."""
+import sys
 
-if len(sys.argv)<2:raise SystemExit('usage: python3 scripts/inside.py <command> [arguments...]')
-os.execvp('docker',['docker','exec',*(['-it'] if sys.stdin.isatty() else []),
-                   'csci5551-room-memory','/usr/local/bin/room-memory-entrypoint',*sys.argv[1:]])
+from project import container_info, docker_exec
+
+if len(sys.argv) < 2:
+    raise SystemExit('usage: python3 scripts/inside.py <command> [arguments...]')
+if not container_info():
+    raise SystemExit('Create the course container with python3 scripts/bootstrap.py.')
+docker_exec(*sys.argv[1:])

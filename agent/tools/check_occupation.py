@@ -1,7 +1,6 @@
 """Report surrounding free space from one ROS laser scan."""
 from __future__ import annotations
 
-import asyncio
 import json
 import math
 
@@ -16,15 +15,6 @@ else:
 
 SECTOR_WIDTH_DEG = 45
 OPEN_DISTANCE_M = 1.0
-ROS_COMMAND = """\
-source /opt/ros/humble/setup.bash
-source /project/ros2_ws/install/setup.bash
-export ROS_DOMAIN_ID=55 ROS_LOCALHOST_ONLY=1
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI=file:///project/configs/cyclonedds.xml
-export RCUTILS_LOGGING_USE_STDOUT=0
-exec /usr/bin/python3 agent/tools/check_occupation.py
-"""
 
 
 async def check_occupation() -> dict:
@@ -46,7 +36,7 @@ async def check_occupation() -> dict:
         A single horizontal scan cannot guarantee physical collision freedom.
         The tool does not move, turn or stop the robot.
     """
-    return await run_ros_json('agent/tools/check_occupation.py', ROS_COMMAND)
+    return await run_ros_json('agent/tools/check_occupation.py')
 
 
 def summarize_scan(scan):

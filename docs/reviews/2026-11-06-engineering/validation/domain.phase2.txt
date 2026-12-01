@@ -1,4 +1,0 @@
-[PHASE1-TRIGGER-SHORT: docs/reviews/2026-11-06-engineering/phase1/domain.md: D2 what_triggers_block has fewer than 8 words]
-[PHASE1-TRIGGER-SHORT: docs/reviews/2026-11-06-engineering/phase1/domain.md: D2 what_triggers_warn has fewer than 8 words]
-[PHASE1-TRIGGER-SHORT: docs/reviews/2026-11-06-engineering/phase1/domain.md: D2 what_triggers_fatal has fewer than 8 words]
-PHASE-CONFORMANCE: PASS

@@ -1,29 +1,10 @@
-# 单模型正式实验操作说明
+# 单模型配对实验与历史结果重算
 
-在已安装公寓 RGB-D 快照的工作区运行。宿主使用锁定的 Python 环境，仿真使用独占的 evaluation bridge 和原生 Nav2。组员评图时只取匿名包。
+在 Spark 上完成环境安装、完整快照加载及 `make bootstrap` 后，用 `make evaluation` 启动评价 bridge 和 Nav2。普通演示入口为 `make up`，同一工作树切换模式先执行 `make stop`。默认容器 `csci5551-course-slim`、ROS 域 69、Webots 端口 1251。可复用完整批次命令。[批跑与离线重算](../evaluation/PHASE2_BATCH.md)
 
-## 冻结与批跑
+1. 课程版从干净提交开新批次，例如 `BATCH=results/course-batch/v1`。用 `evaluation.phase2_batch run --phase pilot` 串行执行 P01–P04 × 三策略，每次复位、独立停车并归档。
+2. 用 `review` 导出匿名图包，初审只看公开任务、候选参考和确认帧。疑难交另一位评审复核。本方用 `grade` 导入签名的标签表。12 项真实耗时（含失败）确定共同预算，`budget.json` 的 `comparison_ready=true` 后启动对照。
+3. 按预存顺序跑 T01–T10 × 两次重复 × 三策略，在 60 次全部结束后生成正式对照专用的匿名图包。每个回合以独立评分为准，保留超时、碰撞、主动未完成和不完整的请求用量。
+4. 回填全部正式标签后，运行 `.venv/bin/python -m evaluation.phase2_analysis "$BATCH/comparison.csv"`。结果包含三策略成功率、整体成本、共同成功配对差异和有效样本数。T01、T02 有开发曝光，另报 T03–T10。[离线记忆成本](OFFLINE_MEMORY_COST.md)
 
-本轮采用 `phase2_spark_formal_v1`，快照 `0ccffe17f2f1a08721e3`，本机 Qwen3.6-35B-A3B NVFP4。模型和 ROS 独占串行运行，每项开始前完整复位。区组内三策略共享同一任务和重复派生的采样 seed，每次运行独立分配 cache_salt。运行目录记录源码提交、配置、预存矩阵、每次启动记录及原始请求。
-
-```bash
-OUT=results/phase2_pilot_20261121/formal_v1
-.venv/bin/python -m evaluation.phase2_batch run --phase pilot --container csci5551-phase2-pilot --output "$OUT"
-.venv/bin/python -m evaluation.phase2_batch review --phase pilot --output "$OUT"
-```
-
-使用相同冻结版本和输出目录续跑。已运行的失败保留为终态。若控制进程被强行终止，先核对进程、机器人停止状态和事件文件，归档中断事实，再处理受影响区组。
-
-## 人工可见性和共享预算
-
-将 `review-pilot` 目录独立交一名成员。按匿名编号看任务、参考图和确认图，填写 `labels.csv`；疑难项交另一人复核。研究成功取独立评分。所有 12 条在线耗时均进入线性 P90。计算 `1.25 × P90`，向上取整为 30 秒倍数，截断到 120–360 秒，写入 `budget.json`。
-
-```bash
-.venv/bin/python -m evaluation.phase2_batch grade --phase pilot --output "$OUT" --labels "$OUT/review-pilot/labels.csv"
-.venv/bin/python -m evaluation.phase2_batch run --phase comparison --container csci5551-phase2-pilot --output "$OUT"
-.venv/bin/python -m evaluation.phase2_batch review --phase comparison --output "$OUT"
-.venv/bin/python -m evaluation.phase2_batch grade --phase comparison --output "$OUT" --labels "$OUT/review-comparison/labels.csv"
-.venv/bin/python -m evaluation.phase2_analysis "$OUT/comparison.csv"
-```
-
-复核时使用原审图包的匿名编号。自动条件失败的样本也保留。请求超时或在途取消造成 usage 缺失时只累计已知 tokens 并标记完整性。六十项按十个任务聚类，共同成功的全量／选择性配对另计累计成本差。T01/T02 使用过开发反馈，披露这两项并另列 T03–T10 的结果。离线采集时间见[快照成本](OFFLINE_MEMORY_COST.md)。
+归档 Phase D v1 的实际运行提交是 `8c34d1f`，工作树内保存的原批次在 `results/phase_d_8c34d1f/v1/`。用原批次的副本做重算，保留目录关系、终态、遥测、已回传标签和匿名映射。离线 `summarize`、`grade`、`phase2_analysis` 均可在宿主执行。新版本的物理运行使用新的结果目录和源码提交。

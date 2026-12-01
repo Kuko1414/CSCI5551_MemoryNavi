@@ -1,5 +1,10 @@
 # 当前闭环契约
 
+当前默认评价容器为 `csci5551-course-slim`，ROS 域 69，Webots 端口 1251。演示与评价分别启动普通 bridge 和 evaluation bridge。学生版按原帧的深度、内参与拍摄变换投影，保留八个工具、运动取消、独立停车和人工可见性评分。 参见[课程版用法](../README.md)。
+
+以下为开发期间的历史记录。
+
+
 ## 2026-11-20 研究工具与六次复测
 
 默认 Agno 工具已接入 `approach_target(object_id=...)` 与 `approach_target(image_id=..., bbox=...)`。两条入口共用 B3 规划和完整位姿执行，并通过原生观察工具登记停稳后的图像。查询视图采用 schema_version 2，完整碰撞几何由 ROS 读取。任务终态、确认图、接触、实际目标距离由评价端独立核对。最新开发结果为冰箱 2/3、电视 0/3。[运行结果](PHASE2_SPARK_RETEST_2026-11-20.md)

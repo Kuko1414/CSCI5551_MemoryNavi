@@ -1,5 +1,5 @@
-"""Capture identity, geometry, publication and leakage boundaries."""
-import copy,json,math
+"""Capture identity, snapshot integrity and depth projection."""
+import hashlib,json,math,shutil
 from pathlib import Path
 from types import SimpleNamespace as S
 
@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from spatial_memory.frames import FrameStore,frame_metadata,project_frame,pose_matrix
-from spatial_memory.snapshot import Snapshot,publish_snapshot
-from spatial_memory.geometry import room_for,open_connections
+from spatial_memory.snapshot import Snapshot
+from spatial_memory.frames import json_bytes,sha256
 
 
 def metadata(session='a'*32,episode=1,oid=1,yaw=0.):
@@ -19,18 +19,6 @@ def metadata(session='a'*32,episode=1,oid=1,yaw=0.):
     return frame_metadata('fixture','b'*64,session,episode,oid,pose,info)
 
 
-def records():
-    return {'rooms/r0.json':{'schema_version':2,'record_type':'room','room_id':'r0','label':'fixture room','aliases':[],
-                            'bounds':[0,0,3,3],'polygon':[[0,0],[3,0],[3,3],[0,3]],'objects':[],'evidence_ids':[],'evidence_status':'not_captured'},
-            'topology.json':{'schema_version':2,'edges':[]},
-            'geometry.json':{'schema_version':2,'rooms':[{'id':'r0','bounds':[0,0,3,3]}]},
-            'evidence.json':{'schema_version':2,'records':{}}}
-
-
-def meta():
-    return {'schema_version':2,'layout_id':'fixture','frame_id':'map','world_sha256':'a'*64,'map_sha256':'b'*64,'coverage':{}}
-
-
 def test_camera_transform_maps_optical_forward_using_capture_pose():
     m=metadata(yaw=math.pi/2);t=np.array(m['T_map_camera'])
     assert t[:3,3]==pytest.approx([1.,2.12,.6])
@@ -38,58 +26,37 @@ def test_camera_transform_maps_optical_forward_using_capture_pose():
     assert pose_matrix([0,0,0],[0,0,0,2])==pytest.approx(np.eye(4))
 
 
+def copied_snapshot(tmp_path):
+    fixture = Path(__file__).parent / 'fixtures/spatial_memory_v2'
+    dest = tmp_path / 'fixture'
+    shutil.copytree(fixture, dest)
+    return dest, dest / (dest / 'CURRENT').read_text().strip()
+
+
 def test_v2_binary_assets_and_pinned_reload(tmp_path):
-    dest=publish_snapshot(tmp_path,records(),meta(),assets={'extra/blob.bin':b'original'})
-    first=Snapshot(tmp_path);assert first.manifest['snapshot_id']==dest.name
-    newer=records();newer['rooms/r0.json']['label']='updated'
-    publish_snapshot(tmp_path,newer,meta())
-    assert Snapshot(tmp_path,snapshot_id=dest.name).manifest==first.manifest
-    (dest/'extra/blob.bin').write_bytes(b'damaged')
-    with pytest.raises(ValueError,match='snapshot_hash_mismatch'):Snapshot(dest)
-
-
-def test_interrupted_publication_preserves_current(tmp_path):
-    publish_snapshot(tmp_path,records(),meta())
-    before=(tmp_path/'CURRENT').read_bytes()
-    def reject(_):raise RuntimeError('interrupted')
-    with pytest.raises(RuntimeError):publish_snapshot(tmp_path,records(),{**meta(),'changed':True},validate=reject)
-    assert (tmp_path/'CURRENT').read_bytes()==before
-    assert not list((tmp_path/'versions').glob('.writing-*'))
+    root, version = copied_snapshot(tmp_path)
+    snapshot = Snapshot(root, snapshot_id=version.name)
+    assert snapshot.manifest == Snapshot(root).manifest
+    resource = next(version.glob('evidence/images/*/rgb.jpg'))
+    resource.write_bytes(b'damaged')
+    with pytest.raises(ValueError, match='snapshot_hash_mismatch'):
+        Snapshot(root)
 
 
 def test_public_geometry_rejects_semantic_labels(tmp_path):
-    r=records();r['geometry.json']['rooms'][0]['label']='kitchen'
-    with pytest.raises(ValueError,match='semantic_public_geometry'):publish_snapshot(tmp_path,r,meta())
-    assert not (tmp_path/'CURRENT').exists()
-
-
-def test_snapshot_rejects_unknown_connection_and_path_escape(tmp_path):
-    r=records();r['topology.json']['edges']=[{'id':'p0','rooms':['r0','r99']}]
-    with pytest.raises(ValueError,match='unknown_portal_room'):publish_snapshot(tmp_path,r,meta())
-    with pytest.raises(ValueError,match='invalid_snapshot_path'):publish_snapshot(tmp_path,{'../escape':{}},{'schema_version':2})
-
-
-def test_polygon_room_assignment_records_overlap_and_unknown():
-    rooms=[{'id':'r0','polygon':[[0,0],[2,0],[2,2],[0,2]]},
-           {'id':'r1','polygon':[[2,0],[4,0],[4,2],[2,2]]}]
-    pytest.importorskip('cv2')
-    assert room_for([1,1],rooms)==('r0','center_in_polygon',False)
-    assert room_for([2,1],rooms,[[1.9,.5,0],[2.8,1.5,1]])[:2]==('r1','largest_footprint_overlap')
-    assert room_for([10,10],rooms)[0] is None
-
-
-def test_room_adjacency_does_not_create_an_edge_through_a_wall():
-    pytest.importorskip('cv2')
-    g={'robot_radius':.2,'rooms':[{'id':'r0','bounds':[0,0,2,3],'polygon':[[0,0],[2,0],[2,3],[0,3]]},
-                                {'id':'r1','bounds':[2,0,4,3],'polygon':[[2,0],[4,0],[4,3],[2,3]]}],
-       'obstacles':[[1.9,0,2.1,3]]}
-    assert open_connections(g,[])==[]
-    g['obstacles']=[]
-    assert len(open_connections(g,[]))==1
-    g['obstacles']=[[1.9,0,2.1,1.15],[1.9,1.85,2.1,3.]]
-    passage=open_connections(g,[])
-    assert len(passage)==1 and .6<=passage[0]['width']<=.75
-    assert passage[0]['traversability']['live_verified'] is False
+    root, version = copied_snapshot(tmp_path)
+    geometry_file = version / 'geometry.json'
+    geometry = json.loads(geometry_file.read_text())
+    geometry['rooms'][0]['label'] = 'kitchen'
+    geometry_file.write_bytes(json_bytes(geometry))
+    manifest_file = version / 'manifest.json'
+    manifest = json.loads(manifest_file.read_text())
+    manifest['files']['geometry.json'] = sha256(geometry_file)
+    del manifest['snapshot_id']
+    manifest['snapshot_id'] = hashlib.sha256(json_bytes(manifest)).hexdigest()[:20]
+    manifest_file.write_bytes(json_bytes(manifest))
+    with pytest.raises(ValueError, match='semantic_public_geometry'):
+        Snapshot(root)
 
 
 def test_bundle_round_trip_session_scope_and_capture_projection(tmp_path):

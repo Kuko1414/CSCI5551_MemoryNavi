@@ -34,10 +34,10 @@ def attribute_values(value):
 
 
 class MemoryStore:
-    def __init__(self, root, top_k=1):
+    def __init__(self, root):
         loaded = root if isinstance(root, Snapshot) else Snapshot(root)
         self.snapshot = loaded
-        self.root, self.top_k = loaded.root, top_k
+        self.root = loaded.root
         self.manifest, self.rooms = loaded.manifest, loaded.rooms
         self.topology, self.objects = loaded.topology, loaded.objects
         self.geometry = loaded.geometry
@@ -65,9 +65,6 @@ class MemoryStore:
                                    name_score=name_score, attribute_score=attr_score))
         return sorted(ranked, key=lambda r: (not r['explicit_room'], -r['name_score'], -r['attribute_score'], r['room_id']))
 
-    def ranked_rooms(self, instruction):
-        return [r['room_id'] for r in self.rank_details(instruction)]
-
     def connections(self, start, targets):
         # Generic topology paths select records, not executable task routes.
         result = {}
@@ -85,14 +82,6 @@ class MemoryStore:
                         seen.add(other)
                         queue.append((other, [*path, edge]))
         return [copy.deepcopy(result[k]) for k in sorted(result)]
-
-    def query(self, policy, instruction, current_room, offset=0):
-        """Compatibility adapter for the retained ROS research prototype."""
-        view = MemoryView(self, policy, instruction, current_room=current_room, top_k=self.top_k)
-        if policy == 'selective':
-            for _ in range(self.top_k * offset):
-                view.expand()
-        return view.semantic()
 
 
 class MemoryView:

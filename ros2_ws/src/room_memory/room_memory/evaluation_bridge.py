@@ -6,8 +6,8 @@ import rclpy
 from std_msgs.msg import String
 from rclpy.qos import QoSProfile,DurabilityPolicy
 from .sim_bridge import SimBridge
-from .spatial_export import local_transform,object_collision_vertices,quaternion
-from spatial_memory.frames import pose_matrix,sha256
+from .scene_geometry import local_transform,object_collision_vertices,quaternion
+from spatial_memory.frames import pose_matrix
 from spatial_memory.snapshot import Snapshot
 
 
@@ -60,7 +60,8 @@ class EvaluationBridge(SimBridge):
 
     def reset(self,request,response):
         result=super().reset(request,response)
-        if hasattr(self,'snapshot'):self.restore_environment()
+        if result.success:
+            self.restore_environment()
         return result
 
     def capture_shapes(self):
@@ -73,14 +74,13 @@ class EvaluationBridge(SimBridge):
 
     def step(self):
         super().step()
-        if not hasattr(self,'snapshot') or self.latest is None or self.tick%5:return
+        if self.latest is None or self.tick%5:return
         if not self.ready and self.tick>=self.ready_after:
             drift=[]
             for oid in self.target_ids:
                 obj=self.snapshot.objects[oid];node,_=resolve_node(self.robot,obj['source']['source_key'])
-                position=np.asarray(node.getPose()).reshape(4,4)[:3,3]
-                delta=float(np.linalg.norm(position-obj['source_pose']['position']))
                 matrix=np.asarray(node.getPose()).reshape(4,4)
+                delta=float(np.linalg.norm(matrix[:3,3]-obj['source_pose']['position']))
                 dot=abs(float(np.dot(quaternion(matrix),obj['source_pose']['orientation_xyzw'])))
                 angle=2*math.acos(min(1.,dot))
                 if delta>.03 or angle>.05:drift.append({'id':oid,'position_shift_m':delta,'orientation_shift_rad':angle})

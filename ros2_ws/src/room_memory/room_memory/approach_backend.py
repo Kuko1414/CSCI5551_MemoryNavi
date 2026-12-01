@@ -8,8 +8,8 @@ from nav2_msgs.action import ComputePathToPose
 from rclpy.action import ActionClient
 from action_msgs.srv import CancelGoal
 from .ros_client import RosClient,pose_xyyaw
-from spatial_memory.approach import plan_approach,crosses_portal,angle_difference,boundary_distance
-from spatial_memory.frames import default_store,project_frame
+from spatial_memory.approach import plan_approach,angle_difference,boundary_distance
+from spatial_memory.frames import default_store,project_depth
 from spatial_memory.execution_timing import execution_phase
 
 
@@ -47,21 +47,20 @@ class RosGeometry:
             return {'status':'timeout','reason':'planner_timeout'}
         finally:action.destroy()
 
-    def plan(self,target,start=None,timeout_s=30.,max_plan_attempts=8):
+    def plan(self,target):
         obs,meta=self.observation();current=pose_xyyaw(obs.pose)
-        if start is None:start=current
         if target.get('image_id'):
-            image_id=self.store.resolve(image_id=target['image_id'],current_only=True)
-            grounded=project_frame(self.store,image_id,target['bbox'])
+            capture, _, depth = self.store.load(image_id=target['image_id'], current_only=True)
+            image_id = capture['image_id']
+            grounded = project_depth(capture, depth, target['bbox'])
             target={'surface_point':grounded['surface_point'],'source_ref':{'image_id':image_id,'bbox':target['bbox']}}
         spec=importlib.util.spec_from_file_location('_native_motion_geometry',self.root/'agent/tools/motion_geometry.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-        checks=module.read_motion_geometry(self.client,current)
+        checks=module.read_motion_geometry(self.client)
         camera={'k':meta['camera_info']['k'],'width':meta['width'],'height':meta['height'],
                 'base_z':meta['robot_pose']['position'][2]}
-        free=lambda p:0<=checks.collision_cost(p,0.)<254 and checks.clearance_at(p)>0.
-        result=plan_approach(target,start,self.geometry,camera,self.compute_path,free,
-            timeout_s=timeout_s,max_plan_attempts=max_plan_attempts,backend='nav2')
+        free=lambda p:0<=checks.collision_cost(p)<254 and checks.clearance_at(p)>0.
+        result=plan_approach(target,current,self.geometry,camera,self.compute_path,free,backend='nav2')
         result['current_pose']=current;result['observation_image_id']=meta['image_id']
         result['footprint_check']='native_global_and_available_local_costmap';return result
 
@@ -119,13 +118,6 @@ class RosGeometry:
         finally:
             for writer,values in previous:
                 self.client.service(writer,SetParameters.Request(parameters=values));self.client.destroy_client(writer)
-
-    def connection(self,portal):
-        a,b=portal['approach_poses'];start=[*a['position'],a['yaw']];goal=[*b['position'],b['yaw']]
-        result=self.compute_path(start,goal)
-        passes=result['status']=='succeeded' and crosses_portal(result.get('path',[]),portal)
-        return {'connection_id':portal['id'],'planner':result,'passes_requested_portal':passes,
-                'status':'planned_through_portal' if passes else 'detour_or_no_path','live_verified':False}
 
     def stop(self):
         self.client.set_motion(False)

@@ -1,5 +1,10 @@
 # Task lifecycle entrypoint
 
+当前入口为 `main.py`、`start_task`、`astart_task` 和评价 worker 的 `arun_task`。演示默认 selective，默认流式输出；三种策略分别建立任务内历史。 参见[课程版用法](../README.md)。
+
+以下为开发期间的历史记录。
+
+
 `agent.start_task()` and `agent.astart_task()` execute one native Agno agent and
 return a `TaskResult`. `main.py` uses the same entrypoint. The old
 `run_task/arun_task` calls still return `RunOutput` when no research arguments

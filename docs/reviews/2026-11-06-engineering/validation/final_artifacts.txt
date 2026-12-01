@@ -1,1 +1,0 @@
-PASS: 5 original inputs unchanged; 6 output hashes match; validated synthesis body unchanged before ordered advisory suffix; 32 local deliverable links resolve.

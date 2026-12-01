@@ -1,12 +1,6 @@
 {
-  "course_assets": "Procedurally generated native Webots primitives; no network PROTO or heavy meshes required",
+  "course_assets": "Webots R2025a research apartment, course robot, frozen metric map and public navigation geometry.",
   "sources": [
-    {
-      "source_path": "/home/kuko1414/MemoryNavi_ws/webots_ws/src/webots_ros2_robomaster-dgx-codex/worlds/complete_apartment_exploration.wbt",
-      "source_commit": "492f92642f42b89c6e42982c539e91a1605f71ec",
-      "source_file_sha256": "11a6aee741c86681599f5062e1a0a2ecd800cb3911a0622f49085e126d645f9c",
-      "reuse": "Layout B selected floor bounds, rounded and rebuilt with simplified furniture and wider apertures"
-    },
     {
       "source_path": "/home/kuko1414/MemoryNavi_ws/webots_ws/src/webots_ros2_robomaster-dgx-codex/webots_ros2_robomaster/kinematics.py",
       "source_commit": "492f92642f42b89c6e42982c539e91a1605f71ec",

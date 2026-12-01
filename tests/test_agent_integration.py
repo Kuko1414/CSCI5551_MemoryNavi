@@ -29,18 +29,13 @@ def test_ros_tool_uses_ros_package_and_local_helpers(tmp_path):
     assert json.loads(result.stdout) == ['installed_ros', 7, {'value': 3}, ['arg']]
 
 
-@pytest.mark.parametrize('runtime', ['docker', 'local', 'wsl'])
-def test_transport_routes_through_ros_runner(monkeypatch, runtime):
+def test_transport_routes_through_docker_ros_runner(monkeypatch):
     pytest.importorskip('agno')
     from agent.ros_transport import ros_command
-    monkeypatch.setenv('ROBOT_RUNTIME', runtime)
+
     monkeypatch.setenv('ROBOT_DOCKER_CONTAINER', 'integration-test')
-    monkeypatch.setenv('ROBOT_DOCKER_ENTRYPOINT', 'ros-entrypoint')
-    monkeypatch.setenv('ROBOT_ROS_ENTRYPOINT', 'local-entrypoint')
-    script = 'agent/tools/stop.py'
-    command = ros_command(script, 'exec /usr/bin/python3 ' + script)
-    if runtime == 'wsl':
-        assert command[-1] == 'exec /usr/bin/python3 scripts/run_ros_tool.py agent/tools/stop.py'
-    else:
-        assert command[-3:] == ['/usr/bin/python3', '/project/scripts/run_ros_tool.py', '/project/agent/tools/stop.py']
-        assert ('integration-test' in command) if runtime == 'docker' else command[0] == 'local-entrypoint'
+    assert ros_command('agent/tools/stop.py') == [
+        'docker', 'exec', '-i', '-e', 'RCUTILS_LOGGING_USE_STDOUT=0', 'integration-test',
+        '/usr/local/bin/room-memory-entrypoint', '/usr/bin/python3', '/project/scripts/run_ros_tool.py',
+        '/project/agent/tools/stop.py',
+    ]

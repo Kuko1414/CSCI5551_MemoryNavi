@@ -1,6 +1,7 @@
 """Exercise Agno streaming through the task and HTTP audit entrypoints."""
 
 import asyncio
+from base64 import b64encode
 from importlib import import_module
 import json
 from pathlib import Path
@@ -52,7 +53,13 @@ def replay(monkeypatch, respond):
     async def stop_ros(*_):
         return dict(status='stopped', motion_enabled=False)
 
+    async def camera_ros(script, direction):
+        return dict(image=b64encode(next(SNAPSHOT.rglob('rgb.jpg')).read_bytes()).decode(),
+                    direction=direction, image_id='front-1', observation_id=1, pose=[0., 0., 0.],
+                    capture_session_id='session', episode=1)
+
     monkeypatch.setattr(runner, 'AuditTransport', ReplayTransport)
+    monkeypatch.setattr(import_module('agent.tools.get_observation'), 'run_ros_json', camera_ros)
     monkeypatch.setattr(import_module('agent.tools.stop'), 'run_ros_json', stop_ros)
     monkeypatch.setenv('QWEN_MODEL', 'qwen3.6-35b-a3b')
     monkeypatch.setenv('QWEN_BASE_URL', 'http://model.invalid/v1')
@@ -87,7 +94,8 @@ def test_text_arrives_during_request_and_streamed_tools_finish(monkeypatch, tmp_
         def respond(request):
             body = json.loads(request.content)
             assert body['stream'] is True and body['stream_options']['include_usage'] is True
-            assert not body.keys() & {'max_tokens', 'max_completion_tokens', 'max_output_tokens'}
+            assert body['max_completion_tokens'] == 32768
+            assert body['chat_template_kwargs']['enable_thinking'] is False
             requests.append(body)
             index = len(requests) - 1
             if invalid_content is not None and index == 0:
