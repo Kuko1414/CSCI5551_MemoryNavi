@@ -7,7 +7,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import shutil
 from pathlib import Path
 from uuid import uuid4
 
@@ -19,6 +18,7 @@ from .ros_io import default_container
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'evaluation/phase2'
+DEFAULT_PROFILE = ROOT / 'configs/phase2_spark_nothink_v2.json'
 
 
 def load(path):
@@ -42,7 +42,11 @@ def freeze_protocol(root, args):
     snapshot = ROOT/'memory/complete_apartment/snapshot_v1'
     version = snapshot/(snapshot/'CURRENT').read_text().strip()
     manifest = load(version/'manifest.json')
-    profile = load(args.profile)
+    profile_path = args.profile
+    if profile_path is None:
+        profile_path = root/'profile.json' if (root/'protocol.json').exists() else DEFAULT_PROFILE
+    profile_bytes = profile_path.read_bytes()
+    profile = json.loads(profile_bytes)
     answers = load(DATA/'answers.private.json')
     if not (manifest['snapshot_id'] == tasks['snapshot_id'] == profile['snapshot_id'] == answers['snapshot_id']):
         raise ValueError('snapshot mismatch')
@@ -64,9 +68,9 @@ def freeze_protocol(root, args):
         if load(root/'protocol.json') != protocol:
             raise ValueError('protocol changed; keep this batch and start a new version')
     else:
-        for name, value in settings.items():
-            atomic_json(root/(name+'.json'),value)
-        shutil.copyfile(args.profile,root/'profile.json')
+        for name in ('matrix', 'tasks', 'answers.private'):
+            atomic_json(root/(name+'.json'),settings[name])
+        (root/'profile.json').write_bytes(profile_bytes)
         atomic_json(root/'protocol.json',protocol)
     return tasks, matrix, profile
 
@@ -239,7 +243,7 @@ def main():
         p.add_argument('--phase',choices=['pilot','comparison'],default='pilot')
         if name=='run':
             p.add_argument('--container',default=default_container())
-            p.add_argument('--profile',type=Path,default=ROOT/'configs/phase2_spark_formal_v1.json')
+            p.add_argument('--profile', type=Path, help='New batches default to no-thinking v2. Resume uses the batch profile.')
         if name=='review':
             p.add_argument('--references',type=Path,default=DATA/'review_references/references.json')
         if name=='grade':

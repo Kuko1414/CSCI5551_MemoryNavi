@@ -5,7 +5,7 @@
 1. 在仓库根目录运行 `make venv`、`cp -n .env.example .env`、`make model-status` 和 `make bootstrap`。模型端点为 `127.0.0.1:8011/v1`。宿主使用 Python 3.12，ROS 容器使用自己的系统 Python。
 2. 按英文说明安装校验包并执行 `scripts/spatial_memory.py inspect`，确认快照 `0ccffe17f2f1a08721e3`、8 个区域、194 个对象。完整快照含 240 组 RGB-D。[数据说明](docs/SPATIAL_MEMORY_V2.md)
 3. 运行 `make up` 启动普通公寓，`make sensors` 检查相机和深度。默认容器 `csci5551-course-slim`、ROS 域 69、Webots 端口 1251。
-4. 用下方命令启动一个新任务。演示默认使用选择性记忆，也可指定 `--policy task_only` 或 `--policy complete`。完成后执行 `make stop`。
+4. 用下方命令启动一个新任务。演示默认关闭 thinking、每项上限 50 次模型请求，使用选择性记忆，也可指定 `--policy task_only` 或 `--policy complete`。完成后执行 `make stop`。
 
 ```bash
 .venv/bin/python main.py "去厨房找到冰箱，靠近后用当前图像确认并停车。"

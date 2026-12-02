@@ -87,7 +87,7 @@ def main():
     p.add_argument('--tasks',default='evaluation/phase2/tasks.json');p.add_argument('--answers',default='evaluation/phase2/answers.private.json')
     p.add_argument('--snapshot',default='memory/complete_apartment/snapshot_v1');p.add_argument('--container',default=default_container())
     p.add_argument('--backend',default='agent.runner');p.add_argument('--policy',choices=['task_only','complete','selective'],default='selective')
-    p.add_argument('--max-requests',type=int,default=40);p.add_argument('--wall-seconds',type=float,default=1200.);p.add_argument('--online-seconds',type=float,default=720.)
+    p.add_argument('--max-requests',type=int,default=RunLimits.max_requests);p.add_argument('--wall-seconds',type=float,default=1200.);p.add_argument('--online-seconds',type=float,default=720.)
     a=parser.parse_args()
     if a.command=='check':print(json.dumps(check_backend(load_backend(a.backend)),indent=2));return
     if a.command=='rescore':

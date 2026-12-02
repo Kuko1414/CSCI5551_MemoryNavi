@@ -23,7 +23,7 @@ The operator gives the reviewer `review-pilot/`, which contains anonymous IDs, t
 .venv/bin/python -m evaluation.phase2_batch review --phase comparison --output "$BATCH"
 ```
 
-Comparison requires 12 measured pilot terminals, independent stops and resolved grades. The online cap uses all 12 measurements, including failures. Multiply the linear 90th percentile by 1.25, round up to a multiple of 30 seconds and bound the result to 120–360 seconds. The three policies use the same seed within each task and repeat, with a separate cache salt per run. The formal configuration controls thinking and decoding for these calls. [Model profile](../configs/phase2_spark_formal_v1.json)
+Comparison requires 12 measured pilot terminals, independent stops and resolved grades. The online cap uses all 12 measurements, including failures. Multiply the linear 90th percentile by 1.25, round up to a multiple of 30 seconds and bound the result to 120–360 seconds. The three policies use the same seed within each task and repeat, with a separate cache salt per run. New batches default to navigation thinking off and at most 50 model requests per episode. `--profile` selects an explicit profile; resuming without it reads the profile already recorded in that batch. [New batch profile](../configs/phase2_spark_nothink_v2.json) · [Phase D v1 profile](../configs/phase2_spark_formal_v1.json)
 
 After the comparison review, import the returned labels and generate the analysis:
 

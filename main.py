@@ -5,6 +5,7 @@ import json
 import sys
 
 from agent import start_task
+from evaluation.contracts import RunLimits
 
 
 TASK = "Query the current scene's room memory, summarize known records, then finish with stop(outcome='incomplete', finish=true)."
@@ -34,7 +35,7 @@ def main():
     parser.add_argument('--no-stream', action='store_true', help='Use the buffered model response.')
     parser.add_argument('--policy', default='selective',
                         choices=['task_only', 'complete', 'selective'])
-    parser.add_argument('--max-requests', type=int, default=40)
+    parser.add_argument('--max-requests', type=int, default=RunLimits.max_requests)
     parser.add_argument('--wall-seconds', type=float, default=1200.)
     parser.add_argument('--online-seconds', type=float, default=720.)
     args = parser.parse_args()

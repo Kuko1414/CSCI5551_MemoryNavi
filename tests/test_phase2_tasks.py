@@ -28,3 +28,33 @@ def test_single_model_budget_keeps_failed_samples():
     rows[-1].update(online_seconds=600.,status='budget_exhausted',independent_success=False)
     assert freeze_single_model_budget(rows)['pilot_failed_count']==1
     with pytest.raises(ValueError):freeze_single_model_budget(rows[:-1])
+
+
+@pytest.mark.parametrize('use_legacy', [False, True], ids=['new-v2', 'explicit-v1'])
+def test_new_batch_and_resume_use_the_selected_decoding_profile(tmp_path, monkeypatch, use_legacy):
+    from argparse import Namespace
+    from evaluation import phase2_batch
+    from evaluation.contracts import RunLimits
+    from evaluation.request_profile import formal_request_profile
+
+    # Protocol freezing requires a clean checkout; the inputs come from the real checked-in files.
+    def clean_git(command, **kwargs):
+        return {'status': '', 'rev-parse': 'fixture-sha\n'}[command[1]]
+
+    monkeypatch.setattr(phase2_batch.subprocess, 'check_output', clean_git)
+    legacy = ROOT / 'configs/phase2_spark_formal_v1.json'
+    source = legacy if use_legacy else phase2_batch.DEFAULT_PROFILE
+    expected_cap = 40 if use_legacy else 50
+    _, _, profile = phase2_batch.freeze_protocol(tmp_path, Namespace(profile=legacy if use_legacy else None))
+    assert RunLimits().max_requests == 50
+    assert profile['pilot_limits']['max_requests'] == profile['comparison_limits']['max_requests'] == expected_cap
+    saved = tmp_path / 'profile.json'
+    assert saved.read_bytes() == source.read_bytes()
+
+    # Resuming without --profile must keep an explicitly frozen v1 profile as well.
+    assert phase2_batch.freeze_protocol(tmp_path, Namespace(profile=None))[2] == profile
+    monkeypatch.setenv('ROOM_MEMORY_PHASE2_PROFILE', str(saved))
+    monkeypatch.setenv('ROOM_MEMORY_TRIAL_SEED', '5551')
+    monkeypatch.setenv('ROOM_MEMORY_CACHE_SALT', 'test-run')
+    wire = formal_request_profile('selective', profile['snapshot_id'], profile['served_model'], profile['endpoint'])
+    assert wire['extra_body']['chat_template_kwargs']['enable_thinking'] is use_legacy

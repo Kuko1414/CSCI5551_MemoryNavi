@@ -2,7 +2,7 @@
 
 最后更新：2026-12-01（America/Chicago）。这是长期任务的核心说明，新会话和上下文压缩后先读本文件。运行进度见 [PROGRESS.md](PROGRESS.md)，当前阶段规划见 [第二阶段研究计划](docs/plans/PHASE2_RESEARCH_PLAN.md)，送审参考方案见 [工程计划](docs/ENGINEERING_PLAN.md)。本文件记录研究意图与用户约束，不表示系统已经实现或实验已经成功。
 
-学生交付包含 Spark 单公寓演示和完整三策略实验。演示默认 `selective`，使用队友 `8461c0c` 的关闭 thinking、最多 32768 个输出 tokens 的设置。正式 worker 沿用冻结 profile，启用导航 thinking 并清除演示输出上限。Phase D v1 使用 `8c34d1f`。当前入口见 [README](README.md)，较早记录按日期阅读。
+学生交付包含 Spark 单公寓演示和完整三策略实验。演示默认 `selective`，使用队友 `8461c0c` 的关闭 thinking、最多 32768 个输出 tokens 的设置。新任务的模型请求上限为 50 次。新批次 v2 关闭导航 thinking，正式 worker 按各自冻结的 profile 清除演示输出上限。Phase D v1 使用 `8c34d1f`，该批导航开启 thinking、上限 40 次。当前入口见 [README](README.md)，较早记录按日期阅读。
 
 ## 1. 一句话目标
 

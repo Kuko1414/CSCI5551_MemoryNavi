@@ -2,6 +2,8 @@
 
 在 Spark 上完成环境安装、完整快照加载及 `make bootstrap` 后，用 `make evaluation` 启动评价 bridge 和 Nav2。普通演示入口为 `make up`，同一工作树切换模式先执行 `make stop`。默认容器 `csci5551-course-slim`、ROS 域 69、Webots 端口 1251。可复用完整批次命令。[批跑与离线重算](../evaluation/PHASE2_BATCH.md)
 
+新建批次默认采用 [v2 配置](../configs/phase2_spark_nothink_v2.json)，导航关闭 thinking，每项最多 50 次请求。续跑沿用已经记录的批次配置；旧 Phase D v1 开启导航 thinking、每项 40 次。
+
 1. 课程版从干净提交开新批次，例如 `BATCH=results/course-batch/v1`。用 `evaluation.phase2_batch run --phase pilot` 串行执行 P01–P04 × 三策略，每次复位、独立停车并归档。
 2. 用 `review` 导出匿名图包，初审只看公开任务、候选参考和确认帧。疑难交另一位评审复核。本方用 `grade` 导入签名的标签表。12 项真实耗时（含失败）确定共同预算，`budget.json` 的 `comparison_ready=true` 后启动对照。
 3. 按预存顺序跑 T01–T10 × 两次重复 × 三策略，在 60 次全部结束后生成正式对照专用的匿名图包。每个回合以独立评分为准，保留超时、碰撞、主动未完成和不完整的请求用量。

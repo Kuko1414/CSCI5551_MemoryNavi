@@ -10,7 +10,7 @@ REQUIRED_ARGUMENTS=frozenset({'policy','snapshot_id','run_id','session_id','limi
 
 @dataclass(frozen=True)
 class RunLimits:
-    max_requests:int=40
+    max_requests:int=50
     wall_seconds:float=1200.
     online_seconds:float=720.
     def __post_init__(self):

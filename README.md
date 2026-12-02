@@ -41,11 +41,11 @@ make sensors
 make stop
 ```
 
-`make up` launches the normal simulation bridge and Nav2. `make sensors` writes the current camera image and sensor measurements to `results/bringup/`. Each invocation of `main.py` creates an isolated task, streams progress on stderr and prints its result on stdout. Select a memory policy with `--policy` (default `selective`). Task artifacts default to `results/tasks/`. The demo uses thinking off and an output limit of 32,768 tokens.
+`make up` launches the normal simulation bridge and Nav2. `make sensors` writes the current camera image and sensor measurements to `results/bringup/`. Each invocation of `main.py` creates an isolated task, streams progress on stderr and prints its result on stdout. Select a memory policy with `--policy` (default `selective`). Task artifacts default to `results/tasks/`. The demo uses thinking off, up to 50 model requests per task and an output limit of 32,768 tokens per request. Set `--max-requests` to override the request budget.
 
 ## Run or score an experiment
 
-Use `make evaluation` to launch the evaluation bridge and Nav2. Switch between demo and evaluation with `make stop` first. The evaluation bridge restores each episode and records evaluator-only telemetry. The batch command runs 12 pilot slots, computes a shared budget, and uses signed visual reviews before running 60 matched comparison slots. It applies the formal decoding profile, including thinking-enabled navigation. [Batch and offline scoring commands](evaluation/PHASE2_BATCH.md) · [Chinese run guide](docs/PHASE2_FORMAL_RUNS.md)
+Use `make evaluation` to launch the evaluation bridge and Nav2. Switch between demo and evaluation with `make stop` first. The evaluation bridge restores each episode and records evaluator-only telemetry. The batch command runs 12 pilot slots, computes a shared budget, and uses signed visual reviews before running 60 matched comparison slots. New batches use the v2 profile with navigation thinking off and a ceiling of 50 model requests per task. Time budgets are set by the same pilot protocol. The archived Phase D v1 batch used thinking on and 40 requests. [Batch and offline scoring commands](evaluation/PHASE2_BATCH.md) · [Chinese run guide](docs/PHASE2_FORMAL_RUNS.md)
 
 The original Phase D runs used commit `8c34d1f`. Keep their output and protocol together. New runs from the course edition use their own batch directory and record the current commit.
 
