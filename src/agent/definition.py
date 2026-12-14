@@ -55,6 +55,7 @@ def create_agent(state):
             request_params={"parallel_tool_calls": False},
             max_completion_tokens=32768,
             extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            timeout=1200,
             max_retries=0,
             retries=0,
         ),
