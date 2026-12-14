@@ -22,7 +22,7 @@ class RunLimits:
     def to_dict(self):return asdict(self)
 
 
-def check_backend(module):
+def check_backend(module, expected_model='Qwen/Qwen3.6-35B-A3B'):
     fn=getattr(module,'arun_task',None)
     params=set(inspect.signature(fn).parameters) if callable(fn) else set()
     declared=set(getattr(module,'RESEARCH_CAPABILITIES',()))
@@ -30,7 +30,7 @@ def check_backend(module):
     args=sorted(REQUIRED_ARGUMENTS-params)
     kind=getattr(module,'EXECUTION_KIND','undeclared')
     model=getattr(module,'MODEL_BASE_ID',None)
-    model_ok=kind=='mock' or model=='Qwen/Qwen3.6-35B-A3B'
+    model_ok=kind=='mock' or model==expected_model
     ready=inspect.iscoroutinefunction(fn) and not missing and not args and model_ok and kind in ('mock','real')
     return {'ready':ready,'missing_capabilities':missing,
             'missing_arguments':args,

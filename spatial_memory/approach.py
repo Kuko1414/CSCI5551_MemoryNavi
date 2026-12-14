@@ -32,6 +32,25 @@ def footprint_free(pose,geometry):
     return True
 
 
+def landing_path_clear(path, goal, geometry):
+    """Reserve room for the padded chassis to turn on the final approach."""
+    extent = np.max(np.abs(geometry['footprint']), axis=0) + geometry['footprint_padding']
+    # Half a map cell covers the gap between adjacent sampled path poses.
+    radius = math.hypot(*extent) + geometry['resolution'] / math.sqrt(2)
+    boxes = np.asarray(geometry['obstacles'], dtype=float).reshape(-1, 4)
+    goal_xy = np.asarray(goal[:2])
+    nearby = np.all((boxes[:, :2] <= goal_xy + .60 + radius)
+                    & (boxes[:, 2:] >= goal_xy - .60 - radius), axis=1)
+    boxes = boxes[nearby]
+    for xy in np.asarray([*path, goal])[:, :2]:
+        if np.linalg.norm(xy - goal_xy) > .60:
+            continue
+        delta = np.maximum(np.maximum(boxes[:, :2] - xy, xy - boxes[:, 2:]), 0.)
+        if np.any(np.sum(delta * delta, axis=1) <= radius * radius):
+            return False
+    return True
+
+
 def boundary_distance(xy,bounds):
     low,high=np.asarray(bounds,float)
     return float(np.linalg.norm(np.maximum(np.maximum(low[:2]-xy,np.asarray(xy)-high[:2]),0.)))

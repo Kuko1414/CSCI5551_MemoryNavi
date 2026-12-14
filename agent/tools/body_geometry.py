@@ -8,6 +8,13 @@ else:
     from motion_geometry import DIRECTION_ANGLES
 
 
+def scan_points(scan):
+    return [(r * math.cos(scan.angle_min + i * scan.angle_increment),
+             r * math.sin(scan.angle_min + i * scan.angle_increment))
+            for i, r in enumerate(scan.ranges)
+            if math.isfinite(r) and scan.range_min <= r < scan.range_max]
+
+
 class BodyGeometry:
     def __init__(self, footprint, padding=0., deceleration=.5, response_time=0.):
         self.half_x = max(abs(p[0]) for p in footprint) + padding
@@ -58,10 +65,7 @@ class BodyGeometry:
         return a*(math.sqrt(t*t+2*distance/a)-t)
 
     def options(self, scan, pose, requested_distance=.6):
-        points = [(r*math.cos(scan.angle_min+i*scan.angle_increment),
-                   r*math.sin(scan.angle_min+i*scan.angle_increment))
-                  for i, r in enumerate(scan.ranges)
-                  if math.isfinite(r) and scan.range_min <= r < scan.range_max]
+        points = scan_points(scan)
         result = {}
         for name, angle in DIRECTION_ANGLES.items():
             reverse = name == 'back'

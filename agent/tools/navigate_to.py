@@ -8,11 +8,11 @@ from typing import Literal
 
 if __name__ != '__main__':
     from ..ros_transport import run_ros_json
-    from .motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from .motion_geometry import compute_path, local_target, read_motion_geometry, standpoint_free, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from .body_geometry import read_body_scan
     from .get_observation import _spin_ros
 else:
-    from motion_geometry import compute_path, local_target, read_motion_geometry, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
+    from motion_geometry import compute_path, local_target, read_motion_geometry, standpoint_free, XY_TOLERANCE_M, YAW_TOLERANCE_RAD
     from body_geometry import read_body_scan
     from get_observation import _spin_ros
 
@@ -23,6 +23,7 @@ async def navigate_to(
     direction: Literal['front', 'front_left', 'left', 'back_left', 'back',
                        'back_right', 'right', 'front_right'] | None = None,
     distance: float = .4,
+    photo_step: Literal['closer', 'farther'] | None = None,
 ) -> dict:
     """Navigate from the robot's current position to a map point, then stop.
 
@@ -39,6 +40,9 @@ async def navigate_to(
             and the whole body, then Nav2 Spin/DriveOnHeading/BackUp; it does
             not require a static-map route. Known x/y uses global Nav2 planning.
             back reverses without turning. No coordinates are needed in this mode.
+        photo_step: For a photo task, use "closer" when the target is too small,
+            or "farther" when cropped. One straight 0.20 m adjustment per task.
+            Supply this alone. The tool returns a fresh front view after stopping.
         distance: Desired local step in metres, default .4, capped at .6 m.
 
     Returns:
@@ -60,6 +64,17 @@ async def navigate_to(
     """
     from ..task_state import CURRENT_TASK
     state = CURRENT_TASK.get()
+    straight_step = (reverse or direction in ('front', 'back')
+                     or (direction is None and (x is None or y is None)))
+    if state and state.photo_step_used and (photo_step or straight_step):
+        return dict(arrived=False, status='photo_step_already_used',
+                    reason='Inspect the last stopped image and report what you can identify.')
+    if photo_step is not None:
+        if state is None or x is not None or y is not None or direction is not None or reverse:
+            return dict(arrived=False, status='use_photo_step_alone')
+        state.photo_step_used = True
+        direction = 'back' if photo_step == 'farther' else 'front'
+        distance = .20
     waypoint = x is not None and y is not None and direction is None and not reverse
     if state and state.memory_view and waypoint:
         # A model can copy an object center from its view into this older waypoint tool.
@@ -80,7 +95,7 @@ async def navigate_to(
         if previous['status'] not in ('goal_occupied', 'no_path'):
             payload['failed_poses'] = [pose for pose in (previous.get('start_pose'), previous.get('pose')) if pose]
     result = await run_ros_json('agent/tools/navigate_to.py', payload)
-    if state and (waypoint or not result.get('arrived')) and result.get('status') != 'no_new_route_evidence':
+    if state and (photo_step or waypoint or not result.get('arrived')) and result.get('status') != 'no_new_route_evidence':
         from .get_observation import get_observation
         frame = await state.tool_hook('get_observation', get_observation, {'direction': 'front'})
         observation = json.loads(frame.content)
@@ -164,7 +179,7 @@ def _local_ros(client, start, computation, linear):
             actions.append(dict(action='spin', nav2_status=rotation['status'], start_pose=start,
                                 requested_turn_rad=turn))
             if rotation['status'] != 4:
-                return {**rotation,'arrived':False,'reason':'nav2_spin_not_completed',
+                return {**rotation,'arrived':False,'reason':rotation.get('reason','nav2_spin_not_completed'),
                         'actions':actions}, computation, linear
     pose = pose_xyyaw(client.await_stationary(client.get_clock().now().nanoseconds).pose)
     if actions:
@@ -185,11 +200,7 @@ def _local_ros(client, start, computation, linear):
 
 
 def _goal_occupied(client, goal):
-    try:
-        geometry = read_motion_geometry(client)
-    except TimeoutError:
-        return False  # Native planning remains available.
-    return geometry.collision_cost(goal) == 254 or geometry.clearance_at(goal) <= geometry.step
+    return not standpoint_free(read_motion_geometry(client), goal)
 
 
 def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, direction=None, distance=.4,
@@ -245,7 +256,7 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
             goal_yaw = math.atan2(y-start[1],x-start[0])
             try:
                 if _goal_occupied(client, [x, y, goal_yaw]):
-                    result = dict(status='goal_occupied', arrived=False, reason='obstacle_at_requested_pose')
+                    result = dict(status='goal_occupied', arrived=False, reason='collision_point')
                 elif any(math.dist(start[:2], pose[:2]) <= XY_TOLERANCE_M for pose in failed_poses):
                     result = dict(status='no_new_route_evidence', arrived=False,
                                   reason='Current position matches the previous failed attempt. Recover locally, choose a new waypoint, or finish incomplete.')
@@ -275,7 +286,7 @@ def navigate_ros(x=None, y=None, linear=.15, angular=.4, reverse=False, directio
         'motion_feedback': dict(action='stop',commanded_velocity=dict(linear=0.,angular=0.),
                                observed_velocity=dict(linear=obs.velocity.linear.x,angular=obs.velocity.angular.z)),
         'geometry': computation,
-        'execution_mode': 'nav2', 'tool_collision_checks': False,
+        'execution_mode': 'nav2', 'tool_collision_checks': True,
         'navigation_mode': 'lidar_local' if local else 'global_route',
         'reverse': reverse,
         'speed_limits': {'linear': linear, 'angular': angular},

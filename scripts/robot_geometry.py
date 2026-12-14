@@ -16,6 +16,9 @@ def main():
             target = request['target']
             plan = backend.plan(target)
             result = {k:plan[k] for k in ('status','reason','goal_pose','source_ref','path_length_m') if k in plan}
+            blocked = sum(row.get('reason') == 'collision_point' for row in plan.get('attempts', []))
+            if blocked:
+                result['collision_paths_rejected'] = blocked
             if plan['status'] == 'ready':
                 observation_target = target if target.get('within_distance_m') is not None else None
                 motion = backend.execute(plan['goal_pose'], observation_target=observation_target)
@@ -23,6 +26,8 @@ def main():
                 result['reason'] = motion.get('reason', 'arrived' if motion['arrived'] else 'nav2_goal_not_reached')
             else:
                 result['arrived'] = False
+                if plan['reason'] == 'candidate_footprints_blocked' or (blocked and blocked == len(plan['attempts'])):
+                    result['reason'] = 'collision_point'
         elif op=='reset':result={'status':'reset','episode':backend.client.reset(request['pose'])}
         elif op=='observe':
             obs,meta=backend.observation(save=True);result={'status':'observed','frame':meta}

@@ -8,7 +8,7 @@ from nav2_msgs.action import ComputePathToPose
 from rclpy.action import ActionClient
 from action_msgs.srv import CancelGoal
 from .ros_client import RosClient,pose_xyyaw
-from spatial_memory.approach import plan_approach,angle_difference,boundary_distance
+from spatial_memory.approach import plan_approach,angle_difference,boundary_distance,landing_path_clear
 from spatial_memory.frames import default_store,project_depth
 from spatial_memory.execution_timing import execution_phase
 
@@ -41,6 +41,8 @@ class RosGeometry:
             response=self.client.wait(handle.get_result_async(),min(10.,timeout_s))
             if response.status!=4:return {'status':'failed','reason':'nav2_status_'+str(response.status)}
             path=[[p.pose.position.x,p.pose.position.y,pose_xyyaw(p)[2]] for p in response.result.path.poses]
+            if not landing_path_clear(path, goal, self.geometry):
+                return {'status':'rejected', 'reason':'collision_point'}
             return {'status':'succeeded','path':path}
         except TimeoutError:
             if handle is not None:self.client.wait(handle.cancel_goal_async(),2.)
@@ -59,7 +61,7 @@ class RosGeometry:
         checks=module.read_motion_geometry(self.client)
         camera={'k':meta['camera_info']['k'],'width':meta['width'],'height':meta['height'],
                 'base_z':meta['robot_pose']['position'][2]}
-        free=lambda p:0<=checks.collision_cost(p)<254 and checks.clearance_at(p)>0.
+        free=lambda p:module.standpoint_free(checks,p)
         result=plan_approach(target,current,self.geometry,camera,self.compute_path,free,backend='nav2')
         result['current_pose']=current;result['observation_image_id']=meta['image_id']
         result['footprint_check']='native_global_and_available_local_costmap';return result

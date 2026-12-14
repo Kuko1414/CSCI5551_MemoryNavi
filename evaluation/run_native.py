@@ -6,7 +6,7 @@ from .contracts import RunLimits,check_backend
 from .supervisor import load_backend,supervise
 from .runner import run_agent_episode
 from .ros_io import RosIO,default_container
-from .scoring_v2 import score_episode
+from .scoring_v2 import score_episode,score_room_photo
 from spatial_memory.snapshot import Snapshot
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -30,8 +30,33 @@ def wait_ready(folder,episode,timeout=20.):
     raise TimeoutError('evaluation_baseline_not_ready')
 
 
+def assess_capture(folder, result, answer, assessment, snapshot, visibility=None):
+    truth = read_truth(folder)
+    ids = answer['acceptable_target_ids']
+    if assessment == 'strict':
+        return score_episode(result, truth, ids, visibility)
+    if assessment != 'room_photo':
+        raise ValueError('unknown_assessment')
+    image = result.get('confirmation_image_id')
+    saw_frame = False
+    if image:
+        for p in folder.glob('agent_run/agent/task-*/context/request*.json'):
+            audit = json.loads(p.read_text())
+            response=p.parent.parent/'responses'/p.name
+            if (response.is_file() and audit.get('purpose') != 'finish_review' and
+                    any(v.get('image_id')==image and v.get('variant') in ('front','left','right')
+                        for v in audit.get('images', []))):
+                saw_frame = True
+                break
+    return score_room_photo(result, truth, ids, snapshot.geometry['rooms'],
+                            {oid:snapshot.objects[oid]['room_id'] for oid in ids}, saw_frame, visibility)
+
+
 def run_case(args):
-    check=check_backend(load_backend(args.backend))
+    mode = 'supplemental' if args.supplemental_model else 'research'
+    if args.supplemental_model:
+        os.environ['ROOM_MEMORY_SUPPLEMENTAL_MODEL'] = args.supplemental_model
+    check=check_backend(load_backend(args.backend), args.supplemental_model or 'Qwen/Qwen3.6-35B-A3B')
     if not check['ready'] or check['execution_kind']!='real':
         out=Path(args.output);out.mkdir(parents=True,exist_ok=False)
         report={'status':'not_started','termination_reason':'agent_contract_not_ready','capabilities':check,'execution_started':False}
@@ -40,6 +65,8 @@ def run_case(args):
     private=json.loads(Path(args.answers).read_text())
     if public['snapshot_id']!=snapshot.manifest['snapshot_id'] or private['snapshot_id']!=public['snapshot_id']:raise ValueError('snapshot_task_version_mismatch')
     task=dict(next(t for t in public['tasks'] if t['id']==args.task));answer=private['answers'][args.task]
+    assessment=task.get('assessment','strict')
+    if assessment!=getattr(args,'assessment','strict'):raise ValueError('task_assessment_mismatch')
     out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=False)
     relative=out.relative_to(ROOT);remote='/project/'+str(relative);io=RosIO(args.container)
     recorder=subprocess.Popen(io.command('/project/evaluation/record_native.py',remote),stdout=(out/'recorder.log').open('w'),stderr=subprocess.STDOUT)
@@ -55,7 +82,7 @@ def run_case(args):
         worker_env = dict(os.environ, ROBOT_DOCKER_CONTAINER=io.container,
                           ROOM_MEMORY_SNAPSHOT=str(Path(args.snapshot).resolve()))
         result=supervise(args.backend,task['instruction'],context,limits,out/'agent_run',io.stop,
-                         worker_env=worker_env)
+                         worker_env=worker_env, mode=mode)
     except Exception as exc:
         # Preserve whether the research worker actually crossed its start boundary.
         # A reset failure can be retried as preflight; failures after clock.json belong to the slot.
@@ -70,8 +97,9 @@ def run_case(args):
         try:recorder.wait(timeout=5)
         except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=5)
     result['cleanup_stop']=cleanup
-    evaluation=score_episode(result,read_truth(out),answer['acceptable_target_ids'])
-    report={'task':task,'result':result,'evaluation':evaluation,'mode':args.command,'snapshot_id':snapshot.manifest['snapshot_id']}
+    evaluation=assess_capture(out,result,answer,assessment,snapshot)
+    report={'task':task,'result':result,'evaluation':evaluation,'mode':mode if args.supplemental_model else args.command,'snapshot_id':snapshot.manifest['snapshot_id']}
+    if assessment!='strict':report['assessment']=assessment
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))
 
 
@@ -83,11 +111,15 @@ def main():
     rescore.add_argument('--answers',default='evaluation/phase2/answers.private.json');rescore.add_argument('--output',required=True)
     worker=sub.add_parser('worker');worker.add_argument('--control',required=True)
     p=sub.add_parser('run')
+    p.add_argument('--supplemental-model', choices=json.loads((ROOT/'configs/model_allowlist.json').read_text())['supplemental_navigation_models'],
+                   help='Run a separate deployment comparison, with its own output directory and model identity.')
+    p.add_argument('--assessment',choices=['strict','room_photo'],default='strict')
     p.add_argument('--task',required=True);p.add_argument('--output',required=True)
     p.add_argument('--tasks',default='evaluation/phase2/tasks.json');p.add_argument('--answers',default='evaluation/phase2/answers.private.json')
     p.add_argument('--snapshot',default='memory/complete_apartment/snapshot_v1');p.add_argument('--container',default=default_container())
     p.add_argument('--backend',default='agent.runner');p.add_argument('--policy',choices=['task_only','complete','selective'],default='selective')
     p.add_argument('--max-requests',type=int,default=RunLimits.max_requests);p.add_argument('--wall-seconds',type=float,default=1200.);p.add_argument('--online-seconds',type=float,default=720.)
+    rescore.add_argument('--snapshot',default='memory/complete_apartment/snapshot_v1')
     a=parser.parse_args()
     if a.command=='check':print(json.dumps(check_backend(load_backend(a.backend)),indent=2));return
     if a.command=='rescore':
@@ -95,7 +127,11 @@ def main():
         answers=json.loads(Path(a.answers).read_text())
         if answers['snapshot_id']!=report['snapshot_id']:raise ValueError('answer_snapshot_mismatch')
         visibility=json.loads(Path(a.visibility).read_text()) if a.visibility else None
-        result=score_episode(report['result'],read_truth(folder),answers['answers'][report['task']['id']]['acceptable_target_ids'],visibility)
+        assessment=report['task'].get('assessment','strict')
+        if report.get('assessment','strict')!=assessment:raise ValueError('report_assessment_mismatch')
+        snapshot=Snapshot(a.snapshot, verify=False) if assessment=='room_photo' else None
+        if snapshot and snapshot.manifest['snapshot_id']!=report['snapshot_id']:raise ValueError('photo_snapshot_mismatch')
+        result=assess_capture(folder,report['result'],answers['answers'][report['task']['id']],assessment,snapshot,visibility)
         with Path(a.output).open('x') as stream:
             json.dump({'source_report':str(folder/'report.json'),'visibility_review':visibility,'evaluation':result},stream,indent=2)
             stream.write('\n')

@@ -23,6 +23,11 @@ def local_target(pose, direction, distance):
                 limited_by_step=distance_m < distance)
 
 
+def standpoint_free(geometry, pose):
+    return (0 <= geometry.collision_cost(pose) < 254
+            and geometry.clearance_at(pose) > geometry.step)
+
+
 def read_motion_geometry(client):
     """Read native global/local costmaps and the configured robot footprint."""
     from geometry_msgs.msg import Point32, Polygon

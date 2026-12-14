@@ -83,6 +83,7 @@ class TaskState:
         self.processes = set()
         self.remote_token = os.urandom(16).hex()
         self.motion_generation = 0
+        self.photo_step_used = False
         self.frozen = False
         self.phase_starts = {}
         self.phase_seconds = {}
