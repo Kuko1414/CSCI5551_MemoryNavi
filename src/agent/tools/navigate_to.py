@@ -112,9 +112,7 @@ async def navigate_to(
         if pose is not None:
             result.update(pose=pose, observation_id=observation.get("observation_id"))
             if result.get("target") is not None:
-                distance_to_target = math.dist(pose[:2], result["target"])
-                result["distance_to_target_m"] = distance_to_target
-                result["arrived"] = result.get("arrived", False) and distance_to_target <= XY_TOLERANCE_M
+                result["distance_to_target_m"] = math.dist(pose[:2], result["target"])
     if state and waypoint:
         if result.get("arrived"):
             state.context.failed_waypoints.pop((x, y), None)
@@ -276,7 +274,8 @@ def navigate_ros(
                 ),
             )
         distance_to_target = math.hypot(x - pose[0], y - pose[1])
-        result["arrived"] = result["arrived"] and distance_to_target <= XY_TOLERANCE_M
+        if local:
+            result["arrived"] = result["arrived"] and distance_to_target <= XY_TOLERANCE_M
     finally:
         client.close()
         rclpy.shutdown()

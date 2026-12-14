@@ -139,7 +139,6 @@ class RosGeometry:
         pose = pose_xyyaw(obs.pose)
         position_error = math.dist(pose[:2], goal[:2])
         yaw_error = abs(angle_difference(pose[2], goal[2]))
-        outcome["arrived"] = outcome["arrived"] and position_error <= 0.03 and yaw_error <= 0.05
         return {
             **outcome,
             "goal_pose": goal,
