@@ -1,7 +1,0 @@
-task,policy,success,status,reason,termination,terminal_distance_m,confirmation_distance_m,path_m,requests,responses,usage_complete,input_tokens,output_tokens,first_input_tokens,online_s,wall_s,contacts,image_id,stop_id,cleanup_stop,approaches,repairs
-T01,selective,True,completed,verified,explicit_finish,0.5694567206863264,0.5694567202575505,13.208960208928874,5,5,True,63348,2064,10188,41.8866068450734,146.9834622979397,0,img_b6fd92e1b00f47ae90ac39c264456275_e9_o6351,6419,stopped,1,0
-T01,task_only,False,budget_exhausted,online_time_limit,online_time_limit,9.80940105606236,,11.766027351603167,10,9,False,73159,15394,6101,720.0286461019423,906.8620290399995,0,,,stopped,0,0
-T01,complete,True,completed,verified,explicit_finish,0.7107675410043054,0.7107675410037304,13.355843461700424,3,3,True,54613,2139,17243,39.9625027871225,157.66155736509245,0,img_b6fd92e1b00f47ae90ac39c264456275_e11_o13588,13672,stopped,1,0
-T02,task_only,False,budget_exhausted,online_time_limit,online_time_limit,0.6788524448572111,,11.633070897626535,14,13,False,108279,8610,6095,720.011622195947,893.288311167038,0,,,stopped,2,0
-T02,complete,False,budget_exhausted,online_time_limit,online_time_limit,0.19303502248501667,,5.715377318132214,6,5,False,94743,26046,17229,720.0178284898866,774.2935344940051,1,,,stopped,1,0
-T02,selective,False,budget_exhausted,online_time_limit,online_time_limit,1.0397185421386603,,3.272731516741857,11,10,False,137988,17709,11656,720.0112108150497,755.6273640790023,0,,,stopped,4,0

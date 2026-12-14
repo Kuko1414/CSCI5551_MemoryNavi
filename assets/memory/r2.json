@@ -1,0 +1,20 @@
+{
+  "room_id": "r2",
+  "label": "garden",
+  "objects": [
+    {"id": "o898244a5916f", "label": "barbecue", "aliases": ["grill"], "position": [-11.70271593567766, -5.086075276359473, 0.6226021287249445], "geometry": {"aabb": [[-11.966676358357374, -5.565680158569157, -0.0035886477567634856], [-11.438755512997945, -4.606470394149788, 1.2487929052066524]]}},
+    {"id": "o2258755d9c45", "label": "window", "position": [-9.9, -7.46, 1.2], "geometry": {"aabb": [[-10.200000121243555, -7.810000103923041, 0.0], [-9.599999878756446, -7.109999896076959, 2.4]]}},
+    {"id": "ob14fc0aad490", "label": "window", "position": [-11.15, -3.48, 1.1999999999999997], "geometry": {"aabb": [[-12.250000201961281, -3.7800007405255456, 0.0], [-10.04999979803872, -3.1799992594744544, 2.3999999999999995]]}},
+    {"id": "oe966fd794aa4", "label": "table", "position": [-11.0871, -6.84245, 0.28500000000000003], "geometry": {"aabb": [[-11.687100407845811, -7.242450611768978, 0.020000000000000028], [-10.487099592154188, -6.442449388231022, 0.55]]}},
+    {"id": "o1a6abf400c6e", "label": "sofa", "aliases": ["couch"], "attributes": {"color_rgb": [0.827451, 0.843137, 0.811765]}, "position": [-11.1117, -8.1052, 0.40701150855496765], "geometry": {"aabb": [[-12.011701836596481, -8.60520330588122, 0.0], [-10.21169816340352, -7.60519669411878, 0.8140230171099353]]}},
+    {"id": "o2aeca3598707", "label": "cypress", "position": [-12.53, -4.26, 0.0], "geometry": {"aabb": null}},
+    {"id": "o712d67d0e548", "label": "cypress", "position": [-12.53, -4.76, 0.0], "geometry": {"aabb": null}},
+    {"id": "od327d6ba4ee4", "label": "cypress", "position": [-12.53, -5.279999999999999, 0.0], "geometry": {"aabb": null}},
+    {"id": "o9d32b2244ac2", "label": "cypress", "position": [-12.53, -5.85, 0.0], "geometry": {"aabb": null}},
+    {"id": "o13ac5ef888e7", "label": "cypress", "position": [-12.53, -6.37, 0.0], "geometry": {"aabb": null}},
+    {"id": "oee13e3eee674", "label": "cypress", "position": [-12.53, -6.85, 0.0], "geometry": {"aabb": null}},
+    {"id": "o44d52e9b78d5", "label": "cypress", "position": [-12.53, -7.319999999999999, 0.0], "geometry": {"aabb": null}},
+    {"id": "o08c6f39ce20e", "label": "cypress", "position": [-12.53, -7.9799999999999995, 0.0], "geometry": {"aabb": null}},
+    {"id": "o77f307eb43f5", "label": "cypress", "position": [-12.53, -8.5, 0.0], "geometry": {"aabb": null}}
+  ]
+}

@@ -1,9 +1,0 @@
----
-bool ready
-uint64 episode
-uint64 observation_id
-geometry_msgs/PoseStamped pose
-geometry_msgs/Twist velocity
-sensor_msgs/Image rgb
-sensor_msgs/Image depth
-sensor_msgs/CameraInfo camera_info

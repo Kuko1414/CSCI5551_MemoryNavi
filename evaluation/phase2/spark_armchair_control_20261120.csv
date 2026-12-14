@@ -1,4 +1,0 @@
-task,policy,success,status,reason,termination,terminal_distance_m,confirmation_distance_m,path_m,requests,responses,usage_complete,input_tokens,output_tokens,first_input_tokens,online_s,wall_s,contacts,image_id,stop_id,cleanup_stop,approaches,repairs
-D01,task_only,False,failed,api_error,api_error,2.374675065498052,,2.822086402576816,8,7,False,48839,6230,6080,681.0859479489736,714.6281557109905,0,,,stopped,1,0
-D01,complete,False,completed,contact,explicit_finish,0.253436665158561,0.25343668258713375,8.109741642552036,6,6,True,120507,5800,17199,95.81535160483327,180.03542314691003,2,img_c710b71130a14b9298d1611c3e23fd8d_e4_o8006,8206,stopped,1,0
-D01,selective,False,completed,contact,explicit_finish,0.18847895876291174,0.18847897026178922,8.540639617362062,5,5,True,70715,3799,11680,63.19013385416474,148.49746477103326,1,img_c710b71130a14b9298d1611c3e23fd8d_e5_o9142,9297,stopped,1,0
