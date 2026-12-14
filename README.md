@@ -10,9 +10,9 @@ MemoryNavi organizes 194 objects across eight regions into room-level JSON recor
 
 ## Demo
 
-[Watch the 70-second navigation video](media/navigation.mp4?raw=1)
+https://github.com/user-attachments/assets/82b1475e-ca76-4cc1-b0a5-99d614f949ef
 
-This Webots replay follows the robot from the kitchen to a potted tree in the west bedroom using complete memory. The two camera frames show the start and finish.
+This 70-second Webots replay follows the robot from the kitchen to a potted tree in the west bedroom using complete memory. The two camera frames show the start and finish.
 
 | Kitchen | West bedroom |
 |:---:|:---:|
