@@ -63,7 +63,7 @@ def candidates(bounds, start, camera, standoff):
                              np.linspace(low[2], high[2], 5), [1.])
     samples = np.array(list(grid)).T
     seen = set()
-    for distance in sorted({standoff, min(.70, standoff + .1)}):
+    for distance in (standoff, standoff + .10):
         for angle in np.linspace(0, 2 * math.pi, 24, endpoint=False):
             direction = np.array([math.cos(angle), math.sin(angle)])
             side = np.where(abs(direction) < 1e-8, 0., np.sign(direction))
@@ -89,7 +89,9 @@ def plan_approach(target, start, geometry, camera, planner, pose_check):
             return dict(status="no_geometry", reason="target_has_no_metric_geometry")
         bounds = [target["surface_point"]] * 2
     limit = target.get("within_distance_m", math.inf)
-    options = sorted(candidates(bounds, start, camera, min(.60, max(.1, limit))))
+    # Leave space for the camera to frame the whole object on photo tasks.
+    standoff = 1.10 if math.isinf(limit) else min(.60, max(.1, limit))
+    options = sorted(candidates(bounds, start, camera, standoff))
     if not options:
         return dict(status="no_view_candidate", reason="no_sampled_pose_satisfies_frustum")
     options = [row for row in options if boundary_distance(row[2][:2], bounds) <= limit]

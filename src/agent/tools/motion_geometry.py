@@ -31,7 +31,8 @@ def local_target(pose, direction, distance):
 
 
 def standpoint_free(geometry, pose):
-    return 0 <= geometry.collision_cost(pose) < 254 and geometry.clearance_at(pose) > geometry.step
+    # Reject off-map footprints before looking up cell costs.
+    return geometry.clearance_at(pose) > geometry.step and 0 <= geometry.collision_cost(pose) < 254
 
 
 def read_motion_geometry(client):

@@ -19,8 +19,11 @@ def approach(backend, target):
         return dict(arrived=False, status=plan["status"], reason=reason)
 
     goal = plan["goal_pose"]
-    limit = target if "within_distance_m" in target else None
-    result = backend.execute(goal, observation_target=limit)
+    # A clear, centered view can be reached before the exact Nav2 goal.
+    subject = None
+    if target.get("aabb"):
+        subject = {"within_distance_m": 1.25, **target}
+    result = backend.execute(goal, observation_target=subject)
     result.setdefault("reason", "arrived" if result["arrived"] else "nav2_goal_not_reached")
     return result
 
