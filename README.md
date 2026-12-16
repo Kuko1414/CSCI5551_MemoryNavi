@@ -10,13 +10,16 @@ MemoryNavi organizes 194 objects across eight regions into room-level JSON recor
 
 ## Demo
 
-https://github.com/user-attachments/assets/82b1475e-ca76-4cc1-b0a5-99d614f949ef
+![MemoryNavi approaches a red refrigerator in the kitchen and a potted tree in the west bedroom.](media/demo.gif)
 
-This 70-second Webots replay follows the robot from the kitchen to a potted tree in the west bedroom using complete memory. The two camera frames show the start and finish.
+The robot starts in the living room. After photographing the refrigerator, it leaves the kitchen to find the potted tree. Each task starts with two of the apartment’s eight room records. The teal line traces the robot’s path and the orange ring marks its target.
 
-| Kitchen | West bedroom |
-|:---:|:---:|
-| ![Kitchen window and red refrigerator](media/start.jpg) | ![Potted tree beside the desk](media/confirmation.jpg) |
+| Webots video | Objects in initial memory | What the robot saw |
+|---|---:|---|
+| [Living room → kitchen · 0:27](media/refrigerator.mp4) | 99 / 194 | The robot reached its viewpoint and photographed the [red refrigerator](media/start.jpg). |
+| [Kitchen → west bedroom · 0:34](media/navigation.mp4) | 75 / 194 | Nav2 timed out 17 cm from the planned viewpoint. The agent identified the [potted tree](media/confirmation.jpg) in the photo taken after stopping. |
+
+Both recordings use Webots R2025a, the `selective` policy and `qwen4-35b-a3b`. Motion plays at 4× speed.
 
 ## Installation
 
