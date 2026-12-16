@@ -10,16 +10,25 @@ MemoryNavi organizes 194 objects across eight regions into room-level JSON recor
 
 ## Demo
 
-![MemoryNavi approaches a red refrigerator in the kitchen and a potted tree in the west bedroom.](media/demo.gif)
+Both Webots runs use the `selective` policy. Each starts with two of the apartment’s eight room records. The teal line traces the robot’s path, and the orange ring marks the target.
 
-The robot starts in the living room. After photographing the refrigerator, it leaves the kitchen to find the potted tree. Each task starts with two of the apartment’s eight room records. The teal line traces the robot’s path and the orange ring marks its target.
+### 1. Find the refrigerator · Living room → kitchen
 
-| Webots video | Objects in initial memory | What the robot saw |
-|---|---:|---|
-| [Living room → kitchen · 0:27](media/refrigerator.mp4) | 99 / 194 | The robot reached its viewpoint and photographed the [red refrigerator](media/start.jpg). |
-| [Kitchen → west bedroom · 0:34](media/navigation.mp4) | 75 / 194 | Nav2 timed out 17 cm from the planned viewpoint. The agent identified the [potted tree](media/confirmation.jpg) in the photo taken after stopping. |
+https://github.com/user-attachments/assets/3c7fa881-bcd7-4a31-bf33-6aca1b433810
 
-Both recordings use Webots R2025a, the `selective` policy and `qwen4-35b-a3b`. Motion plays at 4× speed.
+The robot starts with 99 of 194 object records, reaches its planned viewpoint and photographs the red refrigerator.
+
+[MP4, 0:27](media/refrigerator.mp4) · [View the photo](media/start.jpg)
+
+### 2. Find the potted tree · Kitchen → west bedroom
+
+https://github.com/user-attachments/assets/929657df-c2e9-43f3-8d7e-5682b825976f
+
+Starting from the refrigerator, the robot uses an initial set of 75 object records. Nav2 times out 17 cm from the planned viewpoint. The agent identifies the potted tree in the photo taken after stopping.
+
+[MP4, 0:34](media/navigation.mp4) · [View the photo](media/confirmation.jpg)
+
+Recorded in Webots R2025a with `qwen4-35b-a3b`. Motion plays at 4× speed.
 
 ## Installation
 
